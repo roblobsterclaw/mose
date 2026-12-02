@@ -1,18 +1,14 @@
 {
-  "generated_at": "2026-12-02T07:25:06.649392+00:00",
+  "generated_at": "2026-12-02T11:54:16.734190+00:00",
   "job": "update_live_market_data",
   "status": "partial",
-  "detail": "183 quotes, 5 indices published. 9 symbol(s) failed.",
+  "detail": "183 quotes, 5 indices published. 5 symbol(s) failed.",
   "quote_count": 183,
   "errors": [
     "BK: no data after retry",
     "CERE: no data after retry",
     "CORE: no data after retry",
     "IRBO: no data after retry",
-    "MARV: no data after retry",
-    "history CERE: HTTP Error 404: Not Found",
-    "history CORE: HTTP Error 404: Not Found",
-    "history IRBO: HTTP Error 404: Not Found",
-    "history MARV: HTTP Error 404: Not Found"
+    "MARV: no data after retry"
   ]
 }
