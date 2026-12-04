@@ -230,7 +230,17 @@ def apply_account_map(accounts: dict[str, dict]) -> list[str]:
 
 def pull(token: str, query_id: str, label: str) -> dict[str, dict]:
     ref = request_statement(token, query_id)
-    accounts = parse_accounts(fetch_statement(token, ref))
+    root = fetch_statement(token, ref)
+    # Shape only, never values (this log is public): which query answered, which
+    # sections it carries, and which Open Positions fields are switched on. This is
+    # how a query edit in Client Portal is confirmed to have reached the download.
+    stmts = list(root.iter("FlexStatement"))
+    sections = sorted({c.tag for s in stmts for c in s})
+    pos = next(root.iter("OpenPosition"), None)
+    print(f"  {label}: query '{root.get('queryName')}' period={stmts[0].get('period') if stmts else '?'} "
+          f"statements={len(stmts)} sections={sections}")
+    print(f"  {label}: OpenPosition fields={sorted(pos.attrib) if pos is not None else []}")
+    accounts = parse_accounts(root)
     print(f"  {label}: {len(accounts)} account(s), "
           f"{sum(len(a['positions']) for a in accounts.values())} positions")
     return accounts
