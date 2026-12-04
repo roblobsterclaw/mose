@@ -26,7 +26,7 @@
    "type": "Individual",
    "taxable": true,
    "balance_2026_09_10": 2827.05,
-   "note": "Identified 10 Sep 2026 from the first Flex pull: individual account holding only NVDA 7sh + AAPL 4sh ($2,827) \u2014 the in-flight Charles Schwab transfer. Joe's call: it gets its OWN fourth column in MOSE (targetsData v17, key `schwab`), not folded into joint, because it is solely his and taxable."
+   "note": "Identified 10 Sep 2026 from the first Flex pull: individual account holding only NVDA 7sh + AAPL 4sh ($2,827) — the in-flight Charles Schwab transfer. Joe's call: it gets its OWN fourth column in MOSE (targetsData v17, key `schwab`), not folded into joint, because it is solely his and taxable."
   },
   "U25767390": {
    "key": "hers",
@@ -35,7 +35,15 @@
    "type": "IRA",
    "taxable": false,
    "balance_2026_09_10": 202096.14,
-   "note": "Arrived 11 Sep 2026 via Keli's own Flex token (login 2, query 1633600): 15 positions, $191,304 in equities. Confirmed as the ...7390 account from Joe's aggregator export. Not reachable from Joe's login \u2014 only IBKR_FLEX_TOKEN_2 pulls it."
+   "note": "Arrived 11 Sep 2026 via Keli's own Flex token (login 2, query 1633600): 15 positions, $191,304 in equities. Confirmed as the ...7390 account from Joe's aggregator export. Not reachable from Joe's login — only IBKR_FLEX_TOKEN_2 pulls it."
+  },
+  "U29411569": {
+   "key": "roth",
+   "label": "Joe's Roth IRA",
+   "title": null,
+   "type": "Roth IRA",
+   "taxable": false,
+   "note": "Opened Nov 2026 for the ADP Roth 401(k) rollover. On Joe's login and ticked in query 1633580 on 3 Dec 2026; Flex omits it while unfunded. Key 'roth' is not a MOSE column yet, so the app ignores it until one is added."
   }
  }
 }
