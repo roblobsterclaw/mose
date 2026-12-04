@@ -240,6 +240,11 @@ def pull(token: str, query_id: str, label: str) -> dict[str, dict]:
     print(f"  {label}: query '{root.get('queryName')}' period={stmts[0].get('period') if stmts else '?'} "
           f"statements={len(stmts)} sections={sections}")
     print(f"  {label}: OpenPosition fields={sorted(pos.attrib) if pos is not None else []}")
+    rows = list(root.iter("OpenPosition"))
+    filled = {f: sum(1 for r in rows if (_num(r.get(f)) or 0) != 0)
+              for f in ("costBasisMoney", "costBasisPrice", "openPrice", "fifoPnlUnrealized")}
+    print(f"  {label}: rows={len(rows)} levelOfDetail={sorted({r.get('levelOfDetail') for r in rows})} "
+          f"non-zero counts={filled}")
     accounts = parse_accounts(root)
     print(f"  {label}: {len(accounts)} account(s), "
           f"{sum(len(a['positions']) for a in accounts.values())} positions")
