@@ -198,6 +198,30 @@ def parse_accounts(root: ET.Element) -> dict[str, dict]:
             elif cur == "USD" and ending is not None and target.get("cash") is None:
                 target["cash"] = round(ending, 2)
                 target["cash_settled"] = round(settled, 2) if settled is not None else None
+        # Trades section (added 3 Dec 2026). IBKR's Flex sends 0 for cost basis on
+        # these accounts, so Joe's Mac keeps its own running average from the fills.
+        # One row per execution; ORDER rows are used only when no EXECUTION rows came.
+        trows = [t for t in stmt.iter("Trade") if (t.get("assetCategory") or "STK") == "STK"]
+        levels = {t.get("levelOfDetail") for t in trows}
+        if "EXECUTION" in levels:
+            trows = [t for t in trows if t.get("levelOfDetail") == "EXECUTION"]
+        for t in trows:
+            ticker, qty = _ticker(t.get("symbol")), _num(t.get("quantity"))
+            if not ticker or not qty:
+                continue
+            row_acct = t.get("accountId") or acct_id
+            target = out.setdefault(
+                row_acct,
+                {"alias": None, "type": None, "net_liq": None,
+                 "as_of": stmt.get("toDate"), "positions": {}},
+            )
+            tid = (t.get("tradeID") or t.get("ibExecID") or
+                   f"{t.get('ibOrderID')}-{t.get('tradeDate')}-{ticker}-{qty}")
+            target.setdefault("trades", []).append({
+                "id": str(tid), "date": (t.get("tradeDate") or "")[:8], "ticker": ticker,
+                "qty": qty, "net_cash": _num(t.get("netCash")),
+                "price": _num(t.get("tradePrice")),
+            })
     return out
 
 
@@ -247,7 +271,8 @@ def pull(token: str, query_id: str, label: str) -> dict[str, dict]:
           f"non-zero counts={filled}")
     accounts = parse_accounts(root)
     print(f"  {label}: {len(accounts)} account(s), "
-          f"{sum(len(a['positions']) for a in accounts.values())} positions")
+          f"{sum(len(a['positions']) for a in accounts.values())} positions, "
+          f"{sum(len(a.get('trades', [])) for a in accounts.values())} trades")
     return accounts
 
 
