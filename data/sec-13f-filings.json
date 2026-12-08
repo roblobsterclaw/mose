@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-01T00:30:37.031144+00:00",
+  "generated_at": "2026-12-08T01:01:24.583924+00:00",
   "source": "SEC EDGAR submissions and Archives information tables",
   "quarters_requested": 8,
   "investor_count": 141,
-  "filings_pulled": 1116,
+  "filings_pulled": 1115,
   "failed_investors": [],
   "investors": [
     {
@@ -176000,49 +176000,71 @@
           "form": "13F-HR",
           "company": "Dalal Street, LLC",
           "cik": "1549575",
-          "filing_date": "2025-02-13",
-          "file_name": "edgar/data/1549575/0001549575-25-000002.txt",
-          "accession": "0001549575-25-000002",
-          "period_end": "2024-12-31",
-          "quarter": "2024-Q4",
-          "submission_url": "https://www.sec.gov/Archives/edgar/data/1549575/0001549575-25-000002.txt",
+          "filing_date": "2024-11-13",
+          "file_name": "edgar/data/1549575/0001549575-24-000013.txt",
+          "accession": "0001549575-24-000013",
+          "period_end": "2024-09-30",
+          "quarter": "2024-Q3",
+          "submission_url": "https://www.sec.gov/Archives/edgar/data/1549575/0001549575-24-000013.txt",
           "holdings": [
             {
               "ticker": null,
               "identifier": "CUSIP:020764106",
               "cusip": "020764106",
               "company": "ALPHA METALLURGICAL RESOUR I",
-              "market_value": 97508670000.0,
-              "shares": 487251.0,
+              "market_value": 113295117000.0,
+              "shares": 479698.0,
               "rank": 1,
-              "pct_portfolio": 38.4742
-            },
-            {
-              "ticker": "HCC",
-              "identifier": "HCC",
-              "cusip": "93627C101",
-              "company": "WARRIOR MET COAL INC",
-              "market_value": 92461301000.0,
-              "shares": 1704670.0,
-              "rank": 2,
-              "pct_portfolio": 36.4826
+              "pct_portfolio": 45.8879
             },
             {
               "ticker": null,
               "identifier": "CUSIP:20854L108",
               "cusip": "20854L108",
               "company": "CONSOL ENERGY INC NEW",
-              "market_value": 63469266000.0,
-              "shares": 594950.0,
+              "market_value": 80647685000.0,
+              "shares": 770642.0,
+              "rank": 2,
+              "pct_portfolio": 32.6647
+            },
+            {
+              "ticker": "HCC",
+              "identifier": "HCC",
+              "cusip": "93627C101",
+              "company": "WARRIOR MET COAL INC",
+              "market_value": 44628207000.0,
+              "shares": 698407.0,
               "rank": 3,
-              "pct_portfolio": 25.0432
+              "pct_portfolio": 18.0758
+            },
+            {
+              "ticker": null,
+              "identifier": "CUSIP:03940R107",
+              "cusip": "03940R107",
+              "company": "ARCH RESOURCES INC",
+              "market_value": 4283236000.0,
+              "shares": 31002.0,
+              "rank": 4,
+              "pct_portfolio": 1.7348
+            },
+            {
+              "ticker": null,
+              "identifier": "CUSIP:Y1968P121",
+              "cusip": "Y1968P121",
+              "company": "DANAOS CORPORATION",
+              "market_value": 4041217000.0,
+              "shares": 46590.0,
+              "rank": 5,
+              "pct_portfolio": 1.6368
             }
           ],
-          "total_value": 253439237000.0,
-          "num_holdings": 3
+          "total_value": 246895462000.0,
+          "num_holdings": 5
         }
       ],
-      "filing_errors": []
+      "filing_errors": [
+        "0001549575-25-000002: could not fetch https://www.sec.gov/Archives/edgar/data/1549575/0001549575-25-000002.txt after 4 attempts: HTTP Error 502: Bad Gateway"
+      ]
     },
     {
       "name": "Li Lu",
@@ -295335,221 +295357,6 @@
           "form": "13F-HR",
           "company": "MCDONALD CAPITAL INVESTORS INC/CA",
           "cik": "1033225",
-          "filing_date": "2025-07-31",
-          "file_name": "edgar/data/1033225/0001085146-25-004390.txt",
-          "accession": "0001085146-25-004390",
-          "period_end": "2025-06-30",
-          "quarter": "2025-Q2",
-          "submission_url": "https://www.sec.gov/Archives/edgar/data/1033225/0001085146-25-004390.txt",
-          "holdings": [
-            {
-              "ticker": "PGR",
-              "identifier": "PGR",
-              "cusip": "743315103",
-              "company": "PROGRESSIVE CORP",
-              "market_value": 247965245000.0,
-              "shares": 929196.0,
-              "rank": 1,
-              "pct_portfolio": 15.5634
-            },
-            {
-              "ticker": "BRK-B",
-              "identifier": "BRK-B",
-              "cusip": "084670702",
-              "company": "BERKSHIRE HATHAWAY INC DEL",
-              "market_value": 158719518000.0,
-              "shares": 326738.0,
-              "rank": 2,
-              "pct_portfolio": 9.9619
-            },
-            {
-              "ticker": "NFLX",
-              "identifier": "NFLX",
-              "cusip": "64110L106",
-              "company": "NETFLIX INC",
-              "market_value": 152146594000.0,
-              "shares": 113616.0,
-              "rank": 3,
-              "pct_portfolio": 9.5494
-            },
-            {
-              "ticker": "PAYX",
-              "identifier": "PAYX",
-              "cusip": "704326107",
-              "company": "PAYCHEX INC",
-              "market_value": 127199824000.0,
-              "shares": 874466.0,
-              "rank": 4,
-              "pct_portfolio": 7.9836
-            },
-            {
-              "ticker": "BN",
-              "identifier": "BN",
-              "cusip": "11271J107",
-              "company": "BROOKFIELD CORP",
-              "market_value": 120056540000.0,
-              "shares": 1941092.0,
-              "rank": 5,
-              "pct_portfolio": 7.5353
-            },
-            {
-              "ticker": "AMZN",
-              "identifier": "AMZN",
-              "cusip": "023135106",
-              "company": "AMAZON COM INC",
-              "market_value": 119641046000.0,
-              "shares": 545335.0,
-              "rank": 6,
-              "pct_portfolio": 7.5092
-            },
-            {
-              "ticker": "REGN",
-              "identifier": "REGN",
-              "cusip": "75886F107",
-              "company": "REGENERON PHARMACEUTICALS",
-              "market_value": 114473625000.0,
-              "shares": 218045.0,
-              "rank": 7,
-              "pct_portfolio": 7.1849
-            },
-            {
-              "ticker": "MLM",
-              "identifier": "MLM",
-              "cusip": "573284106",
-              "company": "MARTIN MARIETTA MATLS INC",
-              "market_value": 88696016000.0,
-              "shares": 161571.0,
-              "rank": 8,
-              "pct_portfolio": 5.5669
-            },
-            {
-              "ticker": "ECL",
-              "identifier": "ECL",
-              "cusip": "278865100",
-              "company": "ECOLAB INC",
-              "market_value": 85175912000.0,
-              "shares": 316122.0,
-              "rank": 9,
-              "pct_portfolio": 5.346
-            },
-            {
-              "ticker": "JPM",
-              "identifier": "JPM",
-              "cusip": "46625H100",
-              "company": "JPMORGAN CHASE & CO.",
-              "market_value": 83980259000.0,
-              "shares": 289677.0,
-              "rank": 10,
-              "pct_portfolio": 5.271
-            },
-            {
-              "ticker": "NKE",
-              "identifier": "NKE",
-              "cusip": "654106103",
-              "company": "NIKE INC",
-              "market_value": 61154074000.0,
-              "shares": 860840.0,
-              "rank": 11,
-              "pct_portfolio": 3.8383
-            },
-            {
-              "ticker": null,
-              "identifier": "CUSIP:949746101",
-              "cusip": "949746101",
-              "company": "WELLS FARGO CO NEW",
-              "market_value": 61046152000.0,
-              "shares": 761934.0,
-              "rank": 12,
-              "pct_portfolio": 3.8315
-            },
-            {
-              "ticker": "UNP",
-              "identifier": "UNP",
-              "cusip": "907818108",
-              "company": "UNION PAC CORP",
-              "market_value": 56600600000.0,
-              "shares": 246004.0,
-              "rank": 13,
-              "pct_portfolio": 3.5525
-            },
-            {
-              "ticker": "GOOGL",
-              "identifier": "GOOGL",
-              "cusip": "02079K305",
-              "company": "ALPHABET INC",
-              "market_value": 48263405000.0,
-              "shares": 273866.0,
-              "rank": 14,
-              "pct_portfolio": 3.0292
-            },
-            {
-              "ticker": "FAST",
-              "identifier": "FAST",
-              "cusip": "311900104",
-              "company": "FASTENAL CO",
-              "market_value": 40236168000.0,
-              "shares": 958004.0,
-              "rank": 15,
-              "pct_portfolio": 2.5254
-            },
-            {
-              "ticker": null,
-              "identifier": "CUSIP:113004105",
-              "cusip": "113004105",
-              "company": "BROOKFIELD ASSET MANAGMT LTD",
-              "market_value": 20265372000.0,
-              "shares": 366595.0,
-              "rank": 16,
-              "pct_portfolio": 1.2719
-            },
-            {
-              "ticker": null,
-              "identifier": "CUSIP:036752103",
-              "cusip": "036752103",
-              "company": "ELEVANCE HEALTH INC",
-              "market_value": 5503395000.0,
-              "shares": 14149.0,
-              "rank": 17,
-              "pct_portfolio": 0.3454
-            },
-            {
-              "ticker": null,
-              "identifier": "CUSIP:302130109",
-              "cusip": "302130109",
-              "company": "EXPEDITORS INTL WASH INC",
-              "market_value": 1479537000.0,
-              "shares": 12950.0,
-              "rank": 18,
-              "pct_portfolio": 0.0929
-            },
-            {
-              "ticker": "GOOG",
-              "identifier": "GOOG",
-              "cusip": "02079K107",
-              "company": "ALPHABET INC",
-              "market_value": 443475000.0,
-              "shares": 2500.0,
-              "rank": 19,
-              "pct_portfolio": 0.0278
-            },
-            {
-              "ticker": "RSP",
-              "identifier": "RSP",
-              "cusip": "46137V357",
-              "company": "INVESCO EXCHANGE TRADED FD T",
-              "market_value": 217179000.0,
-              "shares": 1195.0,
-              "rank": 20,
-              "pct_portfolio": 0.0136
-            }
-          ],
-          "total_value": 1593263936000.0,
-          "num_holdings": 20
-        },
-        {
-          "form": "13F-HR",
-          "company": "MCDONALD CAPITAL INVESTORS INC/CA",
-          "cik": "1033225",
           "filing_date": "2025-04-30",
           "file_name": "edgar/data/1033225/0001085146-25-002491.txt",
           "accession": "0001085146-25-002491",
@@ -295985,9 +295792,236 @@
           ],
           "total_value": 1592009101000.0,
           "num_holdings": 21
+        },
+        {
+          "form": "13F-HR",
+          "company": "MCDONALD CAPITAL INVESTORS INC/CA",
+          "cik": "1033225",
+          "filing_date": "2024-10-31",
+          "file_name": "edgar/data/1033225/0001085146-24-005270.txt",
+          "accession": "0001085146-24-005270",
+          "period_end": "2024-09-30",
+          "quarter": "2024-Q3",
+          "submission_url": "https://www.sec.gov/Archives/edgar/data/1033225/0001085146-24-005270.txt",
+          "holdings": [
+            {
+              "ticker": "PGR",
+              "identifier": "PGR",
+              "cusip": "743315103",
+              "company": "PROGRESSIVE CORP",
+              "market_value": 264810740000.0,
+              "shares": 1043548.0,
+              "rank": 1,
+              "pct_portfolio": 16.2506
+            },
+            {
+              "ticker": "BRK-B",
+              "identifier": "BRK-B",
+              "cusip": "084670702",
+              "company": "BERKSHIRE HATHAWAY INC DEL",
+              "market_value": 158668191000.0,
+              "shares": 344736.0,
+              "rank": 2,
+              "pct_portfolio": 9.737
+            },
+            {
+              "ticker": "NFLX",
+              "identifier": "NFLX",
+              "cusip": "64110L106",
+              "company": "NETFLIX INC",
+              "market_value": 151560360000.0,
+              "shares": 213685.0,
+              "rank": 3,
+              "pct_portfolio": 9.3008
+            },
+            {
+              "ticker": "REGN",
+              "identifier": "REGN",
+              "cusip": "75886F107",
+              "company": "REGENERON PHARMACEUTICALS",
+              "market_value": 143444852000.0,
+              "shares": 136453.0,
+              "rank": 4,
+              "pct_portfolio": 8.8028
+            },
+            {
+              "ticker": "PAYX",
+              "identifier": "PAYX",
+              "cusip": "704326107",
+              "company": "PAYCHEX INC",
+              "market_value": 123777393000.0,
+              "shares": 922404.0,
+              "rank": 5,
+              "pct_portfolio": 7.5958
+            },
+            {
+              "ticker": "BN",
+              "identifier": "BN",
+              "cusip": "11271J107",
+              "company": "BROOKFIELD CORP",
+              "market_value": 108699085000.0,
+              "shares": 2045138.0,
+              "rank": 6,
+              "pct_portfolio": 6.6705
+            },
+            {
+              "ticker": "AMZN",
+              "identifier": "AMZN",
+              "cusip": "023135106",
+              "company": "AMAZON COM INC",
+              "market_value": 107122235000.0,
+              "shares": 574906.0,
+              "rank": 7,
+              "pct_portfolio": 6.5738
+            },
+            {
+              "ticker": "ECL",
+              "identifier": "ECL",
+              "cusip": "278865100",
+              "company": "ECOLAB INC",
+              "market_value": 85010081000.0,
+              "shares": 332942.0,
+              "rank": 8,
+              "pct_portfolio": 5.2168
+            },
+            {
+              "ticker": "NKE",
+              "identifier": "NKE",
+              "cusip": "654106103",
+              "company": "NIKE INC",
+              "market_value": 77569055000.0,
+              "shares": 877478.0,
+              "rank": 9,
+              "pct_portfolio": 4.7602
+            },
+            {
+              "ticker": "FAST",
+              "identifier": "FAST",
+              "cusip": "311900104",
+              "company": "FASTENAL CO",
+              "market_value": 73918486000.0,
+              "shares": 1034983.0,
+              "rank": 10,
+              "pct_portfolio": 4.5361
+            },
+            {
+              "ticker": null,
+              "identifier": "CUSIP:036752103",
+              "cusip": "036752103",
+              "company": "ELEVANCE HEALTH INC",
+              "market_value": 66497080000.0,
+              "shares": 127879.0,
+              "rank": 11,
+              "pct_portfolio": 4.0807
+            },
+            {
+              "ticker": "MLM",
+              "identifier": "MLM",
+              "cusip": "573284106",
+              "company": "MARTIN MARIETTA MATLS INC",
+              "market_value": 54421919000.0,
+              "shares": 101109.0,
+              "rank": 12,
+              "pct_portfolio": 3.3397
+            },
+            {
+              "ticker": "JPM",
+              "identifier": "JPM",
+              "cusip": "46625H100",
+              "company": "JPMORGAN CHASE & CO.",
+              "market_value": 50923744000.0,
+              "shares": 241505.0,
+              "rank": 13,
+              "pct_portfolio": 3.125
+            },
+            {
+              "ticker": null,
+              "identifier": "CUSIP:949746101",
+              "cusip": "949746101",
+              "company": "WELLS FARGO CO NEW",
+              "market_value": 50858568000.0,
+              "shares": 900311.0,
+              "rank": 14,
+              "pct_portfolio": 3.121
+            },
+            {
+              "ticker": "GOOGL",
+              "identifier": "GOOGL",
+              "cusip": "02079K305",
+              "company": "ALPHABET INC",
+              "market_value": 45750552000.0,
+              "shares": 275855.0,
+              "rank": 15,
+              "pct_portfolio": 2.8076
+            },
+            {
+              "ticker": "UNP",
+              "identifier": "UNP",
+              "cusip": "907818108",
+              "company": "UNION PAC CORP",
+              "market_value": 45170911000.0,
+              "shares": 183264.0,
+              "rank": 16,
+              "pct_portfolio": 2.772
+            },
+            {
+              "ticker": null,
+              "identifier": "CUSIP:113004105",
+              "cusip": "113004105",
+              "company": "BROOKFIELD ASSET MANAGMT LTD",
+              "market_value": 18564446000.0,
+              "shares": 392566.0,
+              "rank": 17,
+              "pct_portfolio": 1.1392
+            },
+            {
+              "ticker": null,
+              "identifier": "CUSIP:302130109",
+              "cusip": "302130109",
+              "company": "EXPEDITORS INTL WASH INC",
+              "market_value": 1701630000.0,
+              "shares": 12950.0,
+              "rank": 18,
+              "pct_portfolio": 0.1044
+            },
+            {
+              "ticker": null,
+              "identifier": "CUSIP:902973304",
+              "cusip": "902973304",
+              "company": "US BANCORP DEL",
+              "market_value": 441249000.0,
+              "shares": 9649.0,
+              "rank": 19,
+              "pct_portfolio": 0.0271
+            },
+            {
+              "ticker": "GOOG",
+              "identifier": "GOOG",
+              "cusip": "02079K107",
+              "company": "ALPHABET INC",
+              "market_value": 417975000.0,
+              "shares": 2500.0,
+              "rank": 20,
+              "pct_portfolio": 0.0256
+            },
+            {
+              "ticker": "RSP",
+              "identifier": "RSP",
+              "cusip": "46137V357",
+              "company": "INVESCO EXCHANGE TRADED FD T",
+              "market_value": 214096000.0,
+              "shares": 1195.0,
+              "rank": 21,
+              "pct_portfolio": 0.0131
+            }
+          ],
+          "total_value": 1629542648000.0,
+          "num_holdings": 21
         }
       ],
-      "filing_errors": []
+      "filing_errors": [
+        "0001085146-25-004390: could not fetch https://www.sec.gov/Archives/edgar/data/1033225/0001085146-25-004390.txt after 4 attempts: HTTP Error 504: Gateway Time-out"
+      ]
     },
     {
       "name": "RV Capital AG",
@@ -311485,241 +311519,6 @@
           "form": "13F-HR",
           "company": "Seilern Investment Management Ltd",
           "cik": "1817797",
-          "filing_date": "2025-07-07",
-          "file_name": "edgar/data/1817797/0001817797-25-000007.txt",
-          "accession": "0001817797-25-000007",
-          "period_end": "2025-06-30",
-          "quarter": "2025-Q2",
-          "submission_url": "https://www.sec.gov/Archives/edgar/data/1817797/0001817797-25-000007.txt",
-          "holdings": [
-            {
-              "ticker": "MSFT",
-              "identifier": "MSFT",
-              "cusip": "594918104",
-              "company": "MICROSOFT CORP",
-              "market_value": 159795947000.0,
-              "shares": 321256.0,
-              "rank": 1,
-              "pct_portfolio": 10.5431
-            },
-            {
-              "ticker": "MA",
-              "identifier": "MA",
-              "cusip": "57636Q104",
-              "company": "MASTERCARD INCORPORATED",
-              "market_value": 146993951000.0,
-              "shares": 261583.0,
-              "rank": 2,
-              "pct_portfolio": 9.6985
-            },
-            {
-              "ticker": "UNH",
-              "identifier": "UNH",
-              "cusip": "91324P102",
-              "company": "UNITEDHEALTH GROUP INC",
-              "market_value": 122504692000.0,
-              "shares": 392681.0,
-              "rank": 3,
-              "pct_portfolio": 8.0827
-            },
-            {
-              "ticker": "IDXX",
-              "identifier": "IDXX",
-              "cusip": "45168D104",
-              "company": "IDEXX LABS INC",
-              "market_value": 113798476000.0,
-              "shares": 212176.0,
-              "rank": 4,
-              "pct_portfolio": 7.5083
-            },
-            {
-              "ticker": "EW",
-              "identifier": "EW",
-              "cusip": "28176E108",
-              "company": "EDWARDS LIFESCIENCES CORP",
-              "market_value": 96892414000.0,
-              "shares": 1238875.0,
-              "rank": 5,
-              "pct_portfolio": 6.3928
-            },
-            {
-              "ticker": "VEEV",
-              "identifier": "VEEV",
-              "cusip": "922475108",
-              "company": "VEEVA SYS INC",
-              "market_value": 96775391000.0,
-              "shares": 336049.0,
-              "rank": 6,
-              "pct_portfolio": 6.3851
-            },
-            {
-              "ticker": "GOOGL",
-              "identifier": "GOOGL",
-              "cusip": "02079K305",
-              "company": "ALPHABET INC",
-              "market_value": 95042425000.0,
-              "shares": 539309.0,
-              "rank": 7,
-              "pct_portfolio": 6.2708
-            },
-            {
-              "ticker": null,
-              "identifier": "CUSIP:955306105",
-              "cusip": "955306105",
-              "company": "WEST PHARMACEUTICAL SVSC INC",
-              "market_value": 94425547000.0,
-              "shares": 431561.0,
-              "rank": 8,
-              "pct_portfolio": 6.2301
-            },
-            {
-              "ticker": "ADBE",
-              "identifier": "ADBE",
-              "cusip": "00724F101",
-              "company": "ADOBE INC",
-              "market_value": 92136246000.0,
-              "shares": 238152.0,
-              "rank": 9,
-              "pct_portfolio": 6.079
-            },
-            {
-              "ticker": "TYL",
-              "identifier": "TYL",
-              "cusip": "902252105",
-              "company": "TYLER TECHNOLOGIES INC",
-              "market_value": 86265927000.0,
-              "shares": 145513.0,
-              "rank": 10,
-              "pct_portfolio": 5.6917
-            },
-            {
-              "ticker": "MTD",
-              "identifier": "MTD",
-              "cusip": "592688105",
-              "company": "METTLER TOLEDO INTERNATIONAL",
-              "market_value": 75520399000.0,
-              "shares": 64288.0,
-              "rank": 11,
-              "pct_portfolio": 4.9827
-            },
-            {
-              "ticker": "CDNS",
-              "identifier": "CDNS",
-              "cusip": "127387108",
-              "company": "CADENCE DESIGN SYSTEM INC",
-              "market_value": 74627767000.0,
-              "shares": 242180.0,
-              "rank": 12,
-              "pct_portfolio": 4.9239
-            },
-            {
-              "ticker": "ISRG",
-              "identifier": "ISRG",
-              "cusip": "46120E602",
-              "company": "INTUITIVE SURGICAL INC",
-              "market_value": 67660523000.0,
-              "shares": 124511.0,
-              "rank": 13,
-              "pct_portfolio": 4.4642
-            },
-            {
-              "ticker": "ADSK",
-              "identifier": "ADSK",
-              "cusip": "052769106",
-              "company": "AUTODESK INC",
-              "market_value": 67260893000.0,
-              "shares": 217272.0,
-              "rank": 14,
-              "pct_portfolio": 4.4378
-            },
-            {
-              "ticker": "ACN",
-              "identifier": "ACN",
-              "cusip": "G1151C101",
-              "company": "ACCENTURE PLC IRELAND",
-              "market_value": 63981290000.0,
-              "shares": 214063.0,
-              "rank": 15,
-              "pct_portfolio": 4.2214
-            },
-            {
-              "ticker": "BKNG",
-              "identifier": "BKNG",
-              "cusip": "09857L108",
-              "company": "BOOKING HOLDINGS INC",
-              "market_value": 10935874000.0,
-              "shares": 1889.0,
-              "rank": 16,
-              "pct_portfolio": 0.7215
-            },
-            {
-              "ticker": "ADP",
-              "identifier": "ADP",
-              "cusip": "053015103",
-              "company": "AUTOMATIC DATA PROCESSING IN",
-              "market_value": 10439032000.0,
-              "shares": 33849.0,
-              "rank": 17,
-              "pct_portfolio": 0.6888
-            },
-            {
-              "ticker": "ZTS",
-              "identifier": "ZTS",
-              "cusip": "98978V103",
-              "company": "ZOETIS INC",
-              "market_value": 9768240000.0,
-              "shares": 62637.0,
-              "rank": 18,
-              "pct_portfolio": 0.6445
-            },
-            {
-              "ticker": "MCO",
-              "identifier": "MCO",
-              "cusip": "615369105",
-              "company": "MOODYS CORP",
-              "market_value": 8405144000.0,
-              "shares": 16757.0,
-              "rank": 19,
-              "pct_portfolio": 0.5546
-            },
-            {
-              "ticker": "GGG",
-              "identifier": "GGG",
-              "cusip": "384109104",
-              "company": "GRACO INC",
-              "market_value": 7864278000.0,
-              "shares": 91477.0,
-              "rank": 20,
-              "pct_portfolio": 0.5189
-            },
-            {
-              "ticker": "CME",
-              "identifier": "CME",
-              "cusip": "12572Q105",
-              "company": "CME GROUP INC",
-              "market_value": 7527182000.0,
-              "shares": 27310.0,
-              "rank": 21,
-              "pct_portfolio": 0.4966
-            },
-            {
-              "ticker": "V",
-              "identifier": "V",
-              "cusip": "92826C839",
-              "company": "VISA INC",
-              "market_value": 7016143000.0,
-              "shares": 19761.0,
-              "rank": 22,
-              "pct_portfolio": 0.4629
-            }
-          ],
-          "total_value": 1515637781000.0,
-          "num_holdings": 22
-        },
-        {
-          "form": "13F-HR",
-          "company": "Seilern Investment Management Ltd",
-          "cik": "1817797",
           "filing_date": "2025-04-14",
           "file_name": "edgar/data/1817797/0001817797-25-000006.txt",
           "accession": "0001817797-25-000006",
@@ -312187,7 +311986,9 @@
           "num_holdings": 21
         }
       ],
-      "filing_errors": []
+      "filing_errors": [
+        "0001817797-25-000007: could not fetch https://www.sec.gov/Archives/edgar/data/1817797/0001817797-25-000007.txt after 4 attempts: HTTP Error 504: Gateway Time-out"
+      ]
     },
     {
       "name": "PineStone Asset Management Inc.",
