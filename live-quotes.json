@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:44:16.343485+00:00",
+  "generated_at": "2026-12-10T08:44:53.460206+00:00",
   "source": "yahoo",
   "market_status": "closed",
   "indices": [
@@ -38,8 +38,8 @@
     {
       "name": "VIX",
       "ticker": "^VIX",
-      "price": 20.73,
-      "change_pct": -5.038937242327064,
+      "price": 21.93,
+      "change_pct": 5.78871201157742,
       "vs_exit": null,
       "source": "yahoo"
     }
@@ -485,7 +485,7 @@
       "change_pct": 0.5647348628781751,
       "date": "2026-12-09",
       "time": "16:00:00",
-      "volume": 39934,
+      "volume": 39334,
       "week52_high": 3565.0,
       "week52_low": 2196.0
     },
@@ -739,7 +739,7 @@
       "time": "16:00:03",
       "volume": 13732422,
       "week52_high": 68.37,
-      "week52_low": 24.448
+      "week52_low": 24.445
     },
     {
       "ticker": "FN",
