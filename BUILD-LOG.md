@@ -6,6 +6,13 @@
 
 ---
 
+## Session 22 — December 15, 2026 (Claude) — cash in the IBKR feed, four deep dives refreshed
+Joe added the Cash Report section to both Flex queries; the sync ran green (3 + 1 statements, CashReport present on both). Keli's query returned zero positions, so `applyIbkrSnapshot` got a guard (build `2026-12-15a`): an account reporting no positions AND no cash keeps its previous values instead of being zeroed, and the sync note names it. Position counts have moved since September (Joe's IRA 21 vs 53) — flagged to Joe, not assumed.
+
+**Deep dives refreshed (dated 2026-12-15, June versions kept on disk):** SPGI — ACCUMULATE, Q3 beat-and-raise, Mobility spun (MBGL), Capital IQ review, base IV $475 vs $447. MELI — BUY, revenue +45% / TPV +53% / credit +62% with NPLs flat at 7%, margin 6.3% on deliberate spend, stock down 30% YTD to $1,424 vs $1,900 base (at the MOS line). COST — WATCH, Q1 FY27 comps +11% (7.7% ex gas/FX), 84.6M members, EPS $5.66 incl. tariff refund, base $836 vs $1,037. WMT — WATCH, Q3 FY27 guidance raised again, US e-com +23%, ads +25%, base $90 vs $122.60. Valuation method for COST/WMT switched from the non-credible DCF ($261 / $35) to forward earnings × fair multiple, stated in each report. Library entries updated with holders from the 121-voter roster.
+
+---
+
 ## Session 21 — September 14, 2026 (Claude) — the roster rebuilt: 121 voters, Core vs Bench, conviction-weighted top 15
 Joe reviewed every filer in the Voter Roster Review artifact and made the calls: **139 entries / 121 voting — 41 Core, 80 Bench, 17 out** (9 pruned this round: Gavin Baker, Gerstner, Laffont, Coleman, Niles, Halvorsen, Foxhaven, Manitou, JIA; Bancroft dormant). 89 filers added. After reading dossiers he moved Giverny, Dorsey and Ruane Cunniff to Core and kept MayTech Core despite the flag that it is a self-described global-growth shop. `cik-map.json` now carries `wing`.
 
