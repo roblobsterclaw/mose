@@ -1,0 +1,56 @@
+name: Generate deep dives
+
+# Joe ticks ☐ Update on the Research tab and hits "Generate checked"; the app
+# writes the queue to Firebase (mose/ddRequests). This job drains it with
+# Claude + web search, renders the house template, updates the library,
+# commits to main and publishes to gh-pages. Empty queue = exits in seconds.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Optional comma-separated tickers (skips the queue)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deep-dives
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MOSE_DD_MODEL: ${{ vars.MOSE_DD_MODEL || 'claude-opus-5' }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::warning::ANTHROPIC_API_KEY secret is not set — add it in Settings → Secrets → Actions"; exit 0; fi
+          if [ -n "${{ github.event.inputs.tickers }}" ]; then
+            python scripts/generate_deep_dives.py --tickers "${{ github.event.inputs.tickers }}"
+          else
+            python scripts/generate_deep_dives.py
+          fi
+      - name: Commit and publish
+        run: |
+          if [ ! -s .dd-generated ]; then echo "nothing generated"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deep-dives/*.html research-library.json
+          git commit -m "Deep dives: $(tr '\n' ' ' < .dd-generated)(generated)" || exit 0
+          git pull --rebase origin main
+          git push origin main
+          git push origin HEAD:gh-pages --force

@@ -228,6 +228,25 @@ means three authorization swaps, or Joe entering the other two by hand.
   the opposite until 13 Sep 2026.
 
 ## Research library
+- **Research tab (reworked 15 Dec 2026, Joe's call):** top section **⭐ Forever stocks** = `researchSections.forever`
+  (synced state, seeded `RESEARCH_FOREVER_SEED` = VOO GOOGL AMZN SPCX TSLA META LLY WMT GE COST MELI SPGI V;
+  Joe adds/removes on the tab). Everything else sits below by industry. Every card has a **☐ Update**
+  box; **🔄 Generate checked** writes `{ticker, requestedAt, status:'requested', via:'research-tab', section}`
+  into `ddRequestsData.requests` (synced to Firebase `mose/ddRequests`). **Only `via:'research-tab'`
+  entries count** — the old auto-queue / watchlist buttons left hundreds of untagged "requested" rows that
+  both the UI and the generator ignore; `runAutoDeepDiveQueueIfReady` is a no-op now. "Add a stock" (with a
+  Forever/Library selector) replaces the old Request-a-Deep-Dive box and queues a first report automatically.
+  **Card prices are live** (`liveQuotes`, re-rendered on every quote refresh), not the DCF/library snapshot.
+- **Generator pipeline:** `.github/workflows/generate-deep-dives.yml` (every 30 min + dispatch with optional
+  `tickers`) runs `scripts/generate_deep_dives.py`: reads the Firebase queue, marks `generating`, calls the
+  Claude API (`MOSE_DD_MODEL`, default claude-opus-5) **with the web_search tool**, renders the house template
+  (CSS copied from the newest report), updates `research-library.json`, commits to main, force-pushes
+  gh-pages, marks `done` (+reportDate/reportUrl) or `failed`. **Needs the `ANTHROPIC_API_KEY` repo secret**
+  — without it the job exits with a warning. Status chips: ⏳ queued → ⚙️ generating → ✓ updated (kept 3 days)
+  / ⚠️ failed. A same-day request stays "queued" until the pipeline marks done. Ad hoc: `--tickers V,GE`;
+  `--dry-run` prints the prompt.
+- **Valuation house rule since Dec 2026:** forward earnings × a fair multiple (Bear/Base/Bull), MOS = 75%
+  of base; no DCF. State the assumptions in every report.
 Deep dives are hand-authored HTML in `deep-dives/`, indexed in
 `research-library.json` (versioned per ticker). ~77 reports. Write full,
 GOOGL-quality reports; group the library by broad industry. Never publish broken

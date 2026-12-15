@@ -2093,36 +2093,44 @@ async function checkPw(){
   <div id="tab-research" class="tab-panel">
     <div class="toolbar">
       <h2>📄 Deep-Dive Research Library</h2>
-      <span style="font-size:12px;color:var(--muted)">Full intrinsic value analysis · Owner Earnings method · Buffett/Munger framework</span>
-      <button class="watchlist-add-btn" style="margin-left:auto" onclick="requestAllDDUpdates()">🔄 Update All Reports</button>
+      <span style="font-size:12px;color:var(--muted)" id="research-asof">prices live from the MOSE feed</span>
+      <button class="watchlist-add-btn" style="margin-left:auto" id="research-generate-btn" onclick="researchGenerateChecked()">🔄 Generate checked (0)</button>
     </div>
     <div class="info-blurb" style="margin:0 0 12px;font-size:12px;border-color:var(--accent)">
-      <strong>How it works:</strong> Every stock here gets a full deep dive. Add one below (or hit a report's 🔄 to refresh it) — it lands in <strong>Pending</strong>, then tell me "generate the queued research" and I'll publish the deep dive.
+      <strong>How it works:</strong> tick <strong>☐ Update</strong> on any stock (or add a new one below), then hit <strong>Generate checked</strong>. The research pipeline reads the latest filings and quotes, writes a fresh deep dive and publishes it — usually within 30 minutes. Each card shows ⏳ queued → ⚙️ generating → ✓ updated.
       <span id="dd-queue-status" style="color:var(--accent);font-weight:700"></span>
     </div>
 
-    <div class="reentry-section">
-      <h3 style="margin-top:0">➕ Request a Deep Dive</h3>
-      <div class="sub">Add any watchlist stock — or type a ticker/company. It goes to Pending below; I publish the full deep dive when you tell me to.</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
-        <input type="text" id="research-add" class="targ-input" style="width:230px" placeholder="Add ticker or company…" autocomplete="off"
+    <div class="reentry-section" id="research-forever" style="border:2px solid var(--accent)">
+      <h3 style="margin-top:0">⭐ Forever stocks <span id="research-forever-count" style="color:var(--muted);font-weight:600;font-size:13px"></span></h3>
+      <div class="sub">The names Joe holds for keeps. Prices are live; intrinsic value and verdict come from each name's latest deep dive. Everything else in the library sits below.</div>
+      <div id="research-forever-cards" class="research-industry-grid" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
+        <span style="font-weight:700">➕ Add a stock</span>
+        <input type="text" id="research-add" class="targ-input" style="width:220px" placeholder="Ticker or company…" autocomplete="off"
           oninput="researchAddSuggest(this.value)" onblur="targHideSuggest()"
           onkeydown="if(event.key==='Enter'){event.preventDefault();researchAddStock(this.value);this.value='';targHideSuggest();}">
-        <button class="watchlist-add-btn" onclick="var i=document.getElementById('research-add');researchAddStock(i.value);i.value='';targHideSuggest();">Add</button>
-        <span style="font-size:12px;color:var(--muted)">finds any US-listed stock or ETF</span>
+        <select id="research-add-section" class="bucket-dropdown">
+          <option value="forever" selected>→ Forever stocks</option>
+          <option value="library">→ Library (filed by industry)</option>
+        </select>
+        <button class="watchlist-add-btn" onclick="var i=document.getElementById('research-add');researchAddStock(i.value);i.value='';targHideSuggest();">Add &amp; queue deep dive</button>
+        <span style="font-size:12px;color:var(--muted)">finds any US-listed stock or ETF; a new name is queued for its first deep dive automatically</span>
       </div>
-      <div id="research-pending" style="margin-top:12px"></div>
     </div>
 
-    <h3 style="margin:20px 0 10px">📄 Deep Dives — by Industry</h3>
+    <div class="targ-divider" style="margin-top:26px">
+      <div class="targ-divider-title">📚 Everything else — by industry</div>
+      <div class="targ-divider-sub">Every other deep dive in the library. Same ☐ Update box on each card.</div>
+    </div>
     <div id="research-cards" style="margin-bottom:20px">
       <div class="no-data">Loading research library…</div>
     </div>
 
     <div class="info-blurb">
-      Deep-dive reports combine DCF intrinsic value, competitive moat analysis, super investor backing,
+      Deep-dive reports combine intrinsic value (forward earnings × a fair multiple since Dec 2026), competitive moat analysis, super investor backing,
       and a final verdict. MOS Price = Intrinsic Value × 75% (25% margin of safety).<br>
-      ⚠️ Reports are point-in-time snapshots. Prices change — reassess before acting. Not financial advice.
+      ⚠️ Reports are point-in-time snapshots; the price on each card is live. Reassess before acting. Not financial advice.
     </div>
   </div>
 
@@ -2138,7 +2146,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-15a';
+const APP_BUILD = '2026-12-15b';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -2634,8 +2642,16 @@ let reportMap = {};      // ticker -> latest report object
 let reportHistory = {};  // ticker -> all report versions, newest first
 // Per-ticker deep-dive refresh cadence ('quarterly' default, or 'monthly').
 let researchCadence = JSON.parse(localStorage.getItem('mose_research_cadence') || '{}');
+// Research tab sections (Joe, 15 Dec 2026): the Forever list is his own, seeded
+// from the Forever compounders bucket as it stood that day; he adds/removes on
+// the Research tab. Synced like every other preference.
+const RESEARCH_FOREVER_SEED = ['VOO', 'GOOGL', 'AMZN', 'SPCX', 'TSLA', 'META', 'LLY', 'WMT', 'GE', 'COST', 'MELI', 'SPGI', 'V'];
+let researchSections = JSON.parse(localStorage.getItem('mose_research_sections') || 'null') || { forever: RESEARCH_FOREVER_SEED.slice() };
+if (!Array.isArray(researchSections.forever)) researchSections.forever = RESEARCH_FOREVER_SEED.slice();
+let researchChecked = new Set();   // ☐ Update boxes ticked but not yet generated
 let liveMarketData = null;
 let liveQuotes = {};
+let liveQuotesAsOf = '';
 let symbolSnapshots = {};
 let priceHistoryData = {};
 let activeSymbolTicker = null;
@@ -2822,6 +2838,7 @@ function getMoseState() {
     removed: watchlistRemoved,
     researchItems: researchItems,
     researchCadence: researchCadence,
+    researchSections: researchSections,
     ddRequests: ddRequestsData,
     reentry: reentryData,
     targets: targetsData,
@@ -2849,6 +2866,7 @@ function hydrateMoseState(state) {
   if (Array.isArray(state.removed) && JSON.stringify(state.removed) !== JSON.stringify(watchlistRemoved)) { watchlistRemoved = state.removed; changed = true; }
   if (state.researchItems && JSON.stringify(state.researchItems) !== JSON.stringify(researchItems)) { researchItems = state.researchItems; changed = true; }
   if (state.researchCadence && JSON.stringify(state.researchCadence) !== JSON.stringify(researchCadence)) { researchCadence = state.researchCadence; changed = true; }
+  if (state.researchSections && Array.isArray(state.researchSections.forever) && JSON.stringify(state.researchSections) !== JSON.stringify(researchSections)) { researchSections = state.researchSections; changed = true; }
   if (state.ddRequests && JSON.stringify(state.ddRequests) !== JSON.stringify(ddRequestsData)) { ddRequestsData = state.ddRequests; changed = true; }
   if (state.universeDecisions && typeof state.universeDecisions === 'object' && JSON.stringify(state.universeDecisions) !== JSON.stringify(universeDecisions)) { universeDecisions = state.universeDecisions; changed = true; if (typeof renderUniverse === 'function') renderUniverse(); }
   if (state.reentry && state.reentry.plans && JSON.stringify(state.reentry) !== JSON.stringify(reentryData)) { reentryData = migrateReentry(state.reentry); changed = true; }
@@ -2881,6 +2899,7 @@ function saveLocalOnly() {
   localStorage.setItem('mose_watchlist_removed', JSON.stringify(watchlistRemoved));
   localStorage.setItem('mose_research_items', JSON.stringify(researchItems));
   localStorage.setItem('mose_research_cadence', JSON.stringify(researchCadence));
+  localStorage.setItem('mose_research_sections', JSON.stringify(researchSections));
   localStorage.setItem('mose_dd_requests_local', JSON.stringify(ddRequestsData));
   localStorage.setItem('mose_reentry_local', JSON.stringify(reentryData));
   localStorage.setItem('mose_targets_local', JSON.stringify(targetsData));
@@ -3023,15 +3042,92 @@ function researchAddStock(value) {
   const match = findStockMatch(value);
   const ticker = match ? match.ticker : canonicalTicker(value);
   if (!ticker || !/^[A-Z0-9.^-]{1,12}$/.test(ticker)) { showWatchlistToast('Type a valid ticker or company'); return; }
-  if (reportTickers.has(ticker)) { showWatchlistToast(`${ticker} already has a deep dive — use its 🔄 to refresh`); return; }
-  if (!ddRequestsData.requests.find(r => canonicalTicker(r.ticker || r) === ticker)) {
-    ddRequestsData.requests.push({ ticker, requestedAt: new Date().toISOString(), status: 'requested' });
+  const sel = document.getElementById('research-add-section');
+  const section = sel && sel.value === 'library' ? 'library' : 'forever';
+  if (section === 'forever' && !researchSections.forever.includes(ticker)) researchSections.forever.push(ticker);
+  // A new name goes straight into the queue — its first deep dive is the point of adding it.
+  // A name that already has a report is only queued if Joe ticks it.
+  if (!reportTickers.has(ticker)) researchQueue([ticker], section);
+  else saveWatchlistLocalState(`${ticker} added to ${section === 'forever' ? 'Forever stocks' : 'the library'}`);
+  renderResearchLibrary();
+  showWatchlistToast(reportTickers.has(ticker) ? `${ticker} added — tick ☐ Update to refresh its deep dive` : `${ticker} added and queued for its first deep dive`);
+}
+function researchRemoveForever(t) {
+  researchSections.forever = (researchSections.forever || []).filter(x => x !== t);
+  saveWatchlistLocalState(`${t} removed from Forever stocks`);
+  renderResearchLibrary();
+}
+// ---- The ☐ Update boxes and the Generate button ----
+// Only requests made from the Research tab count (via: 'research-tab'). The old
+// auto-queue and watchlist buttons left hundreds of stale "requested" entries
+// behind; the generator ignores those and so does the UI.
+function researchRequestOf(t) {
+  t = canonicalTicker(t);
+  return (ddRequestsData.requests || []).find(r => r && r.via === 'research-tab' && canonicalTicker(r.ticker || r) === t) || null;
+}
+// Status of a ticker's deep-dive pipeline: queued / generating / updated / failed / none.
+function researchStatusOf(t) {
+  const r = researchRequestOf(t);
+  if (!r) return { state: 'none' };
+  const latest = reportMap[canonicalTicker(t)] || reportMap[t];
+  const st = r.status || 'requested';
+  // Updated when the pipeline says so, or when a report dated AFTER the request
+  // day exists (a same-day refresh stays "queued" until the pipeline marks done).
+  const reqDay = r.requestedAt ? String(r.requestedAt).slice(0, 10) : '';
+  if (st === 'done' || (latest && latest.reportDate && reqDay && latest.reportDate > reqDay)) {
+    return { state: 'updated', when: r.reportDate || (latest && latest.reportDate) };
   }
-  markUnsaved();
+  if (st === 'generating') return { state: 'generating', since: r.startedAt };
+  if (st === 'failed') return { state: 'failed', error: r.error };
+  return { state: 'queued', since: r.requestedAt };
+}
+function researchStatusChip(t) {
+  const s = researchStatusOf(t);
+  const chip = (txt, color) => `<span style="font-size:11px;font-weight:800;color:${color};border:1px solid ${color};border-radius:999px;padding:2px 8px;white-space:nowrap">${txt}</span>`;
+  if (s.state === 'queued') return chip('⏳ queued', 'var(--yellow)');
+  if (s.state === 'generating') return chip('⚙️ generating…', 'var(--blue)');
+  if (s.state === 'updated') return chip('✓ updated ' + fmtReportDate(s.when), 'var(--green)');
+  if (s.state === 'failed') return chip('⚠️ failed — tick to retry', 'var(--red)');
+  return '';
+}
+function researchToggleCheck(t, on) {
+  t = canonicalTicker(t);
+  if (on) researchChecked.add(t); else researchChecked.delete(t);
+  const b = document.getElementById('research-generate-btn');
+  if (b) b.textContent = `🔄 Generate checked (${researchChecked.size})`;
+}
+function researchQueue(tickers, section) {
+  const now = new Date().toISOString();
+  ddRequestsData.requests = ddRequestsData.requests || [];
+  tickers.forEach(t => {
+    t = canonicalTicker(t);
+    ddRequestsData.requests = ddRequestsData.requests.filter(r => canonicalTicker(r.ticker || r) !== t);
+    ddRequestsData.requests.push({ ticker: t, requestedAt: now, status: 'requested', via: 'research-tab', section: section || (researchSections.forever.includes(t) ? 'forever' : 'library') });
+  });
+  saveWatchlistLocalState(`Queued ${tickers.length} deep dive${tickers.length === 1 ? '' : 's'}`);
   updateDDCounter();
-  renderResearchPending();
-  if (typeof renderResearchQueue === 'function') renderResearchQueue();
-  showWatchlistToast(`Added ${ticker} — pending deep dive`);
+}
+function researchGenerateChecked() {
+  const list = [...researchChecked];
+  if (!list.length) { showWatchlistToast('Tick ☐ Update on the stocks you want refreshed first'); return; }
+  researchQueue(list);
+  researchChecked.clear();
+  renderResearchLibrary();
+  const status = document.getElementById('dd-queue-status');
+  if (status) status.textContent = ` · Queued ${list.length} at ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} — the pipeline runs every 30 minutes; cards flip to ✓ updated when the new report is live (reload to refresh).`;
+  showWatchlistToast(`Queued ${list.length} deep dive${list.length === 1 ? '' : 's'} — generating within ~30 min`);
+}
+// Requests whose report has since been published are finished — drop them so the
+// chip clears and the ☐ box is free for the next refresh.
+function researchSweepDone() {
+  const before = (ddRequestsData.requests || []).length;
+  ddRequestsData.requests = (ddRequestsData.requests || []).filter(r => {
+    const s = researchStatusOf(r.ticker || r);
+    if (s.state !== 'updated') return true;
+    const when = r.doneAt || (s.when ? s.when + 'T23:59:59' : null);
+    return when ? (Date.now() - new Date(when).getTime()) < 3 * 86400000 : false;   // keep "✓ updated" visible for 3 days
+  });
+  if ((ddRequestsData.requests || []).length !== before) saveWatchlistLocalState('Research queue tidied');
 }
 function researchRemovePending(t) {
   t = canonicalTicker(t);
@@ -3059,32 +3155,13 @@ function renderResearchPending() {
 }
 
 // Queue every watched/reported stock for a fresh deep dive.
-function requestAllDDUpdates() {
-  const tickers = new Set();
-  (typeof getWatchlistStocks === 'function' ? getWatchlistStocks() : []).forEach(p => { const t = canonicalTicker(p.ticker); if (t && !p.private) tickers.add(t); });
-  (allReports || []).forEach(r => { const t = canonicalTicker(r.ticker); if (t) tickers.add(t); });
-  let added = 0;
-  tickers.forEach(t => {
-    if (!ddRequestsData.requests.find(r => canonicalTicker(r.ticker || r) === t)) {
-      ddRequestsData.requests.push({ ticker: t, requestedAt: new Date().toISOString(), status: 'requested' });
-      added++;
-    }
-  });
-  markUnsaved();
-  updateDDCounter();
-  renderCockpit();
-  renderResearchQueue();
-  if (typeof renderResearchLibrary === 'function') renderResearchLibrary();
-  const status = document.getElementById('dd-queue-status');
-  const total = (ddRequestsData.requests || []).filter(r => (r.status || 'requested') === 'requested').length;
-  if (status) status.textContent = ` · Queued ${added} new (${total} awaiting a deep dive). Tell me to "generate the queued research".`;
-  showWatchlistToast(`Queued ${added} stock(s) for a deep dive — ${total} now awaiting research`);
-}
+function requestAllDDUpdates() { researchChecked = new Set((allReports || []).map(r => canonicalTicker(r.ticker))); researchGenerateChecked(); }
 
 function runAutoDeepDiveQueueIfReady() {
-  if (autoDeepDiveQueueRan || !allHoldings.length || !allDCF.length || !allReports.length) return;
+  // Retired 15 Dec 2026: the auto-queue used to push dozens of "requested"
+  // entries into the request list on every fresh device. Deep dives are now
+  // requested only from the Research tab's ☐ Update boxes.
   autoDeepDiveQueueRan = true;
-  autoQueueEliteDeepDives(false);
 }
 function updateDDCounter() {
   const reports = allReports.length;
@@ -3255,6 +3332,7 @@ async function loadLiveMarketData(showToast) {
     const data = await r.json();
     liveMarketData = data;
     liveQuotes = {};
+    liveQuotesAsOf = (data && (data.generated_at || data.as_of)) ? new Date(data.generated_at || data.as_of).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
     (data.quotes || []).forEach(q => {
       const key = canonicalTicker(q.ticker || q.symbol || '');
       if (key && Number.isFinite(q.price)) liveQuotes[key] = q;
@@ -3264,6 +3342,7 @@ async function loadLiveMarketData(showToast) {
     renderWatchlist();
     renderCockpit();
     renderResearchQueue();
+    if (typeof renderResearchLibrary === 'function') renderResearchLibrary();   // live prices on the Research cards
     if (typeof renderBuyZone === 'function') renderBuyZone();
     // Buy Targets shows live-quote-derived columns (52w range, sparkline), so it
     // has to re-render when quotes land or those cells stay blank all session.
@@ -4569,6 +4648,7 @@ function saveWatchlistLocalState(message) {
   localStorage.setItem('mose_watchlist_notes_local', JSON.stringify(watchlistNotes));
   localStorage.setItem('mose_research_items', JSON.stringify(researchItems));
   localStorage.setItem('mose_research_cadence', JSON.stringify(researchCadence));
+  localStorage.setItem('mose_research_sections', JSON.stringify(researchSections));
   localStorage.setItem('mose_dd_requests_local', JSON.stringify(ddRequestsData));
   markSaved(message || 'Auto-saved');
   moseFbPutDebounced();
@@ -5878,98 +5958,108 @@ function researchIndustry(t) { return INDUSTRY[canonicalTicker(t)] || 'Other'; }
 
 async function renderResearchLibrary() {
   const container = document.getElementById('research-cards');
+  const foreverEl = document.getElementById('research-forever-cards');
+  if (!container || !foreverEl) return;
   renderResearchQueue();
-  renderResearchPending();
-  if (!allReports.length) {
-    container.innerHTML = '<div class="no-data">No deep-dive reports yet.</div>';
-    return;
-  }
+  researchSweepDone();
+  const asof = document.getElementById('research-asof');
+  if (asof) asof.textContent = liveQuotesAsOf ? `prices live · quotes ${liveQuotesAsOf}` : 'prices live from the MOSE feed';
+  const b = document.getElementById('research-generate-btn');
+  if (b) b.textContent = `🔄 Generate checked (${researchChecked.size})`;
 
-  // Get current prices from allDCF
   const dcfMap = {};
   allDCF.forEach(d => { dcfMap[d.ticker] = d; });
+  // Live price first (MOSE feed, refreshed every 5 minutes), then the DCF file, then the report's own snapshot.
+  const priceOf = (t) => {
+    const q = liveQuotes[canonicalTicker(t)];
+    if (q && Number.isFinite(q.price)) return { price: q.price, change: Number(q.change_pct) || 0, live: true };
+    const d = dcfMap[t]; if (d && d.current_price) return { price: d.current_price, change: null, live: false };
+    const r = reportMap[canonicalTicker(t)]; if (r && r.currentPrice) return { price: r.currentPrice, change: null, live: false };
+    return { price: null, change: null, live: false };
+  };
+  const checkbox = (t) => {
+    const st = researchStatusOf(t).state;
+    const busy = st === 'queued' || st === 'generating';
+    return `<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:${busy ? 'var(--muted)' : 'var(--text)'};cursor:${busy ? 'default' : 'pointer'}"><input type="checkbox" ${researchChecked.has(canonicalTicker(t)) ? 'checked' : ''} ${busy ? 'disabled' : ''} onchange="researchToggleCheck('${t}', this.checked)"> Update</label>`;
+  };
 
-  const now = new Date();
-
-  // One card per ticker (latest report), sorted newest first.
-  const latestReports = Object.values(reportHistory).map(list => list[0])
-    .sort((a, b) => new Date(b.reportDate || 0) - new Date(a.reportDate || 0));
-
-  const researchCardOf = (r) => {
-    const dcf = dcfMap[r.ticker];
-    const currentPrice = dcf ? dcf.current_price : null;
-    const priceStr = currentPrice ? `$${currentPrice.toFixed(2)}` : '—';
-    const mosPct = currentPrice && r.intrinsicValue
-      ? ((r.intrinsicValue - currentPrice) / r.intrinsicValue * 100).toFixed(1)
-      : null;
-    const signal = mosPct !== null
-      ? (mosPct > 25 ? '🟢 BUY' : mosPct >= 0 ? '🟡 FAIR' : '🔴 OVERVALUED')
-      : '⚪ NO DATA';
+  const researchCardOf = (r, opts = {}) => {
+    const p = priceOf(r.ticker);
+    const priceStr = p.price ? `$${p.price.toFixed(2)}` : '—';
+    const chg = p.live && p.change !== null ? `<span style="font-size:11px;color:${p.change >= 0 ? 'var(--green)' : 'var(--red)'}">${p.change >= 0 ? '+' : ''}${p.change.toFixed(1)}%</span>` : (p.price ? '<span style="font-size:10px;color:var(--muted)">last close</span>' : '');
+    const mosPct = p.price && r.intrinsicValue ? ((r.intrinsicValue - p.price) / r.intrinsicValue * 100) : null;
+    const signal = mosPct !== null ? (mosPct > 25 ? '🟢 BUY' : mosPct >= 0 ? '🟡 FAIR' : '🔴 OVERVALUED') : '⚪ NO DATA';
     const signalColor = signal.includes('BUY') ? 'var(--green)' : signal.includes('FAIR') ? 'var(--yellow)' : signal.includes('OVER') ? 'var(--red)' : 'var(--muted)';
+    const upside = p.price && r.intrinsicValue ? `<span style="font-size:11px;color:${signalColor}">${((r.intrinsicValue / p.price - 1) * 100).toFixed(0)}% to IV</span>` : '';
     const verdictColor = r.verdictClass === 'buy' ? 'var(--green)' : r.verdictClass === 'fair' ? 'var(--yellow)' : r.verdictClass === 'sell' ? 'var(--red)' : 'var(--muted)';
-    const reportDate = r.reportDate ? new Date(r.reportDate) : null;
-    const formattedDate = fmtReportDate(r.reportDate);
     const dueInfo = reportDueInfo(r.ticker);
-    const isStale = dueInfo.due;
-    const staleBadge = isStale ? `<span class="stale-badge">⚠️ ${dueInfo.cadence === 'monthly' ? 'Monthly' : 'Quarterly'} update due (${dueInfo.daysSince}d old)</span>` : '';
+    const staleBadge = dueInfo.due ? `<span class="stale-badge">⚠️ ${dueInfo.cadence === 'monthly' ? 'Monthly' : 'Quarterly'} update due (${dueInfo.daysSince}d old)</span>` : '';
     const history = reportHistory[canonicalTicker(r.ticker)] || [];
     const versionBadge = history.length > 1 ? `<span style="font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2px 6px">${history.length} versions</span>` : '';
     const cadenceSel = `<select class="watchlist-control" style="font-size:11px;padding:3px 6px" onchange="setResearchCadence('${r.ticker}', this.value)" title="How often this deep dive should be refreshed">
         <option value="quarterly"${dueInfo.cadence === 'quarterly' ? ' selected' : ''}>Refresh: Quarterly</option>
         <option value="monthly"${dueInfo.cadence === 'monthly' ? ' selected' : ''}>Refresh: Monthly</option>
       </select>`;
-    const updateBtnText = isRequested(r.ticker) ? '✅ Requested' : '🔄 Request Update';
-    const updateBtnCls = isRequested(r.ticker) ? 'dd-request-btn requested' : 'dd-request-btn';
-    const updateBtnDisabled = isRequested(r.ticker) ? 'disabled' : '';
-    const updateBtn = isStale
-      ? `<button class="${updateBtnCls}" data-update-ticker="${r.ticker}" ${updateBtnDisabled} onclick="requestDDUpdate('${r.ticker}')">${updateBtnText}</button>`
-      : '';
-    return `<div style="background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:8px;padding:16px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+    const remove = opts.forever ? `<a onclick="researchRemoveForever('${r.ticker}')" title="Remove from Forever stocks (the report stays in the library)" style="cursor:pointer;color:var(--muted);font-size:12px;margin-left:auto">✕ remove</a>` : '';
+    return `<div style="background:var(--surface);border:1px solid var(--border);border-top:3px solid ${opts.forever ? 'var(--accent)' : 'var(--border)'};border-radius:8px;padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:8px">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="ticker" style="font-size:18px">${r.ticker}</span>
-            <span style="font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2px 6px">${formattedDate}</span>
-            ${versionBadge}
-            ${staleBadge}
+            <span style="font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:2px 6px" title="Report date">${fmtReportDate(r.reportDate)}</span>
+            ${versionBadge}${staleBadge}${researchStatusChip(r.ticker)}
           </div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px">${r.company}</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px">${escapeHtml(r.company || '')}</div>
         </div>
-        <span style="font-size:14px;font-weight:700;color:${signalColor}">${signal}</span>
+        <div style="text-align:right;white-space:nowrap"><div style="font-size:14px;font-weight:700;color:${signalColor}">${signal}</div>${checkbox(r.ticker)}</div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
-        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center">
-          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Intrinsic Value</div>
-          <div style="font-size:18px;font-weight:800;color:var(--text)">$${r.intrinsicValue}</div>
-        </div>
-        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center">
-          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">MOS Price (25%)</div>
-          <div style="font-size:18px;font-weight:800;color:var(--green)">$${r.mosPrice}</div>
-        </div>
-        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center">
-          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Current Price</div>
-          <div style="font-size:18px;font-weight:800;color:var(--blue)">${priceStr}</div>
-        </div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Intrinsic Value</div><div style="font-size:18px;font-weight:800;color:var(--text)">$${r.intrinsicValue}</div>${upside}</div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">MOS Price (25%)</div><div style="font-size:18px;font-weight:800;color:var(--green)">$${r.mosPrice}</div></div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Price ${p.live ? '· live' : ''}</div><div style="font-size:18px;font-weight:800;color:var(--blue)">${priceStr}</div>${chg}</div>
       </div>
-      <div style="font-size:12px;color:${verdictColor};margin-bottom:12px;font-style:italic">"📄 ${r.verdict}"</div>
+      <div style="font-size:12px;color:${verdictColor};margin-bottom:12px;font-style:italic">"📄 ${escapeHtml(r.verdict || '')}"</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <a href="${r.reportUrl}" target="_blank" style="display:inline-block;background:var(--accent);color:#fff;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600">
-          Open Full Report →
-        </a>
-        ${updateBtn}
-        ${cadenceSel}
+        <a href="${r.reportUrl}" target="_blank" style="display:inline-block;background:var(--accent);color:#fff;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600">Open Full Report →</a>
+        ${cadenceSel}${remove}
       </div>
       ${reportHistoryHtml(history)}
     </div>`;
   };
-  // Group the deep-dive cards by broad industry.
+  // A Forever name with no report yet: a stub card with the same ☐ box.
+  const stubCardOf = (t) => {
+    const p = priceOf(t);
+    return `<div style="background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div><span class="ticker" style="font-size:18px">${t}</span> ${researchStatusChip(t)}<div style="font-size:13px;color:var(--muted);margin-top:4px">${p.price ? `$${p.price.toFixed(2)} live` : 'No quote in the feed — check the ticker'}</div></div>
+        <div style="text-align:right">${checkbox(t)}</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:10px">No deep dive yet${researchStatusOf(t).state === 'none' ? ' — tick ☐ Update and Generate' : ''}.</div>
+      <a onclick="researchRemoveForever('${t}')" style="cursor:pointer;color:var(--muted);font-size:12px">✕ remove</a>
+    </div>`;
+  };
+
+  // ---- Forever stocks: Joe's list, in his order ----
+  const forever = (researchSections.forever || []).map(canonicalTicker);
+  const fset = new Set(forever);
+  foreverEl.innerHTML = forever.length
+    ? forever.map(t => { const r = reportMap[t]; return r ? researchCardOf(r, { forever: true }) : stubCardOf(t); }).join('')
+    : '<div class="no-data">No Forever stocks yet — add one below.</div>';
+  const fc = document.getElementById('research-forever-count');
+  if (fc) fc.textContent = `${forever.length} names · ${forever.filter(t => reportMap[t]).length} with a deep dive`;
+
+  // ---- Everything else, by industry ----
+  if (!allReports.length) { container.innerHTML = '<div class="no-data">No deep-dive reports yet.</div>'; return; }
+  const latestReports = Object.values(reportHistory).map(list => list[0])
+    .filter(r => !fset.has(canonicalTicker(r.ticker)))
+    .sort((a, b) => new Date(b.reportDate || 0) - new Date(a.reportDate || 0));
   const order = ['Technology', 'Communication Services', 'Financials', 'Consumer', 'Healthcare', 'Energy', 'Industrials', 'Index / ETF', 'Other'];
   const groups = {};
   latestReports.forEach(r => { const ind = researchIndustry(r.ticker); (groups[ind] = groups[ind] || []).push(r); });
   container.innerHTML = order.filter(ind => groups[ind] && groups[ind].length).map(ind =>
     `<h4 class="research-industry">${escapeHtml(ind)} <span style="color:var(--muted);font-weight:600;font-size:13px">${groups[ind].length}</span></h4>`
-    + `<div class="research-industry-grid">${groups[ind].map(researchCardOf).join('')}</div>`
-  ).join('');
+    + `<div class="research-industry-grid">${groups[ind].map(r => researchCardOf(r)).join('')}</div>`
+  ).join('') || '<div class="no-data">Every report in the library is a Forever stock.</div>';
 }
 
 // ============================================================

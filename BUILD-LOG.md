@@ -6,6 +6,15 @@
 
 ---
 
+## Session 23 — December 15, 2026 (Claude) — the Research tab rebuilt around Joe's Forever list, with a generator
+Joe: make a **Forever stocks** section with exactly his Forever bucket (VOO GOOGL AMZN SPCX TSLA META LLY WMT GE COST MELI SPGI V — ANT was in the bucket but has no quote and no filer, so it was left out and flagged), push everything else below, put a **☐ Update** checkbox on every stock with one **Generate** button that shows progress, replace the broken add-a-deep-dive box with something that adds a stock to a section, make sure every Forever name has fresh research, and stop the card prices going stale.
+
+**Built (`2026-12-15b`):** Research tab = ⭐ Forever stocks (synced `researchSections.forever`, add/remove on the tab) + 📚 everything else by industry; ☐ Update on every card and stub cards for Forever names without a report; **Generate checked** queues `{via:'research-tab'}` requests to Firebase; chips ⏳ queued → ⚙️ generating → ✓ updated / ⚠️ failed; "Add a stock" with a Forever/Library selector queues a first deep dive; card prices come from the live quote feed and re-render on every refresh. The old auto-queue (which flooded the request list on every fresh device) is retired. **Generator:** `scripts/generate_deep_dives.py` + `generate-deep-dives.yml` (every 30 min) — Claude API with web search, house template, library update, commit + publish, queue status. Needs `ANTHROPIC_API_KEY` as a repo secret (Joe to add).
+
+**Eight Forever reports written in parallel by research subagents from a shared brief, reviewed and merged** (dated 2026-12-15): GOOGL BUY ($319 vs $267), AMZN ACCUMULATE ($300 vs $253), META HOLD ($693 vs $659), V HOLD ($420 vs $429), GE WATCH ($279 vs $338), LLY FAIR ($1,400 vs $1,363), TSLA PASS ($180 vs $363, low confidence), SPCX HOLD ($130 vs $147, low confidence). With SPGI, MELI, COST, WMT and VOO from earlier today, all 13 Forever names carry a December 2026 report.
+
+---
+
 ## Session 22 — December 15, 2026 (Claude) — cash in the IBKR feed, four deep dives refreshed
 Joe added the Cash Report section to both Flex queries; the sync ran green (3 + 1 statements, CashReport present on both). Keli's query returned zero positions, so `applyIbkrSnapshot` got a guard (build `2026-12-15a`): an account reporting no positions AND no cash keeps its previous values instead of being zeroed, and the sync note names it. Position counts have moved since September (Joe's IRA 21 vs 53) — flagged to Joe, not assumed.
 
