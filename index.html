@@ -2138,7 +2138,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-09-16d';
+const APP_BUILD = '2026-12-15a';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -7252,6 +7252,16 @@ function applyIbkrSnapshot() {
 
   keys.forEach(key => {
     const positions = byKey[key].positions || {};
+    // Guard (15 Dec 2026): an account that reports NO positions and NO cash is
+    // almost certainly a broken Flex query (Keli's came back empty the day the
+    // Cash Report section was added), not a real liquidation — a real one would
+    // still show cash. Treat it like an account missing from the run: keep the
+    // previous values, never zero them.
+    const cashRaw = Number(byKey[key].cash);
+    if (!Object.keys(positions).length && !(Number.isFinite(cashRaw) && cashRaw > 0)) {
+      byKey[key]._skippedEmpty = true;
+      return;
+    }
     // Replace this account's owned values wholesale — the snapshot is the full
     // position list for it, so a ticker missing here really was sold.
     Object.keys(targetsData.owned || {}).forEach(k => {
@@ -7307,7 +7317,7 @@ function ibkrSyncNote() {
   const names = Object.keys(byKey).map(k => targetsData.ira.accounts[k] ? targetsData.ira.accounts[k].label : k);
   const asOf = (Object.values(byKey)[0] || {}).as_of || '';
   const d = /^\d{8}$/.test(asOf) ? `${asOf.slice(4,6)}/${asOf.slice(6,8)}/${asOf.slice(0,4)}` : asOf;
-  const missing = TARG_ACCTS.filter(k => !byKey[k]).map(k => targetsData.ira.accounts[k].label);
+  const missing = TARG_ACCTS.filter(k => !byKey[k] || byKey[k]._skippedEmpty).map(k => targetsData.ira.accounts[k].label + (byKey[k] && byKey[k]._skippedEmpty ? ' (query returned no positions and no cash — check its Open Positions section)' : ''));
   return `🔄 <strong>Owned synced from IBKR</strong>${d ? ` — positions at ${escapeHtml(d)} close` : ''}. `
        + `${names.length} account${names.length === 1 ? '' : 's'}: ${escapeHtml(names.join(', '))}.`
        + (missing.length ? ` <span style="color:var(--orange)">Not reported this run: ${escapeHtml(missing.join(', '))} — their values are unchanged, not zeroed.</span>` : '')
