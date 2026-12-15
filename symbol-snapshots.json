@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T11:02:01.861666+00:00",
+  "generated_at": "2026-12-15T11:55:27.907397+00:00",
   "source": "mose-live-quote-snapshot",
   "symbols": {
     "AAPL": {
@@ -1095,7 +1095,7 @@
         "change_pct": -0.9262715027313194,
         "date": "2026-12-14",
         "time": "16:00:00",
-        "volume": 101225,
+        "volume": 103825,
         "week52_high": 3565.0,
         "week52_low": 2196.0
       },
@@ -1695,11 +1695,11 @@
         "date": "2026-12-14",
         "time": "16:00:02",
         "volume": 749002,
-        "week52_high": 1851.67,
+        "week52_high": 1830.05,
         "week52_low": 586.05
       },
       "metrics": {
-        "week52High": 1851.67,
+        "week52High": 1830.05,
         "week52Low": 586.05,
         "marketCap": 23834101760,
         "peRatio": 23.059563448020715
@@ -2001,11 +2001,11 @@
         "time": "16:00:01",
         "volume": 2363053,
         "week52_high": 381.34,
-        "week52_low": 282.97
+        "week52_low": 283.25
       },
       "metrics": {
         "week52High": 381.34,
-        "week52Low": 282.97,
+        "week52Low": 283.25,
         "marketCap": 76957147136,
         "peRatio": 59.04909983633388
       },
@@ -2150,11 +2150,11 @@
         "time": "16:00:02",
         "volume": 1845719,
         "week52_high": 95.27,
-        "week52_low": 62.9
+        "week52_low": 63.96
       },
       "metrics": {
         "week52High": 95.27,
-        "week52Low": 62.9
+        "week52Low": 63.96
       },
       "profile": {
         "company": null,
@@ -3333,11 +3333,11 @@
         "time": "16:00:02",
         "volume": 1675235,
         "week52_high": 170.46,
-        "week52_low": 133.67
+        "week52_low": 134.4
       },
       "metrics": {
         "week52High": 170.46,
-        "week52Low": 133.67
+        "week52Low": 134.4
       },
       "profile": {
         "company": "Novartis AG",
@@ -4248,11 +4248,11 @@
         "time": "16:00:02",
         "volume": 892631,
         "week52_high": 60.67,
-        "week52_low": 42.47
+        "week52_low": 42.52
       },
       "metrics": {
         "week52High": 60.67,
-        "week52Low": 42.47
+        "week52Low": 42.52
       },
       "profile": {
         "company": null,
@@ -5519,8 +5519,8 @@
       "type": "Index",
       "quote": {
         "ticker": "^VIX",
-        "price": 24.18,
-        "change_pct": -1.7472572125152366,
+        "price": 23.91,
+        "change_pct": -2.8443722064201515,
         "source": "yahoo"
       },
       "metrics": {},
