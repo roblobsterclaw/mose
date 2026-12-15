@@ -1231,6 +1231,24 @@
    ],
    "convergenceScore": 76,
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/axp-deep-dive-2026-05-22.html"
+  },
+  {
+   "ticker": "VOO",
+   "company": "Vanguard S&P 500 ETF",
+   "reportDate": "2026-12-15",
+   "intrinsicValue": 686,
+   "mosPrice": 515,
+   "currentPrice": 641.02,
+   "verdict": "CORE SLEEVE — buy on a schedule. S&P 500 at 6,985 is ~19× 2026E / ~17× 2027E earnings (fair) but CAPE ~38 and top-10 ~38% of the fund (expensive, concentrated). Base fair value $686 (S&P 7,470) vs $641. Fixed monthly tranche out of the cash bucket; double it on a 20% drawdown. Expect 6–8%/yr over ten years.",
+   "verdictClass": "buy",
+   "superInvestors": [
+    "Oakmont 6.4%",
+    "Park Presidio 2.4%",
+    "Joel Greenblatt 1.3%",
+    "Barton 0.5%"
+   ],
+   "convergenceScore": 40,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/voo-deep-dive-2026-12-15.html"
   }
  ]
 }
