@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:00:43.370997+00:00",
+  "generated_at": "2026-12-15T12:02:32.534773+00:00",
   "source": "mose-live-quote-snapshot",
   "symbols": {
     "AAPL": {
@@ -1095,7 +1095,7 @@
         "change_pct": -0.9262715027313194,
         "date": "2026-12-14",
         "time": "16:00:00",
-        "volume": 103825,
+        "volume": 101225,
         "week52_high": 3565.0,
         "week52_low": 2196.0
       },
@@ -5170,9 +5170,9 @@
         "week52Low": 578.46
       },
       "profile": {
-        "company": null,
+        "company": "Vanguard S&P 500 ETF",
         "owned": null,
-        "hasResearch": false
+        "hasResearch": true
       },
       "source": "yahoo"
     },
@@ -5519,8 +5519,8 @@
       "type": "Index",
       "quote": {
         "ticker": "^VIX",
-        "price": 23.92,
-        "change_pct": -2.8037383177570003,
+        "price": 23.94,
+        "change_pct": -2.7224705404307117,
         "source": "yahoo"
       },
       "metrics": {},
