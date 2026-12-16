@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T13:30:00+00:00",
+ "generated_at": "2026-12-16T12:00:00+00:00",
  "reports": [
   {
    "ticker": "NFLX",
@@ -1000,19 +1000,6 @@
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/brkb-deep-dive-2026-04-20.html"
   },
   {
-   "ticker": "NVDA",
-   "company": "NVIDIA Corporation",
-   "reportDate": "2026-04-25",
-   "intrinsicValue": 195,
-   "mosPrice": 156,
-   "currentPrice": 208.27,
-   "verdict": "PASS — Zero super investor convergence, no margin of safety, hypergrowth priced in",
-   "verdictClass": "overvalued",
-   "superInvestors": [],
-   "convergenceScore": 0,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/nvda-deep-dive-2026-04-20.html"
-  },
-  {
    "ticker": "MSFT",
    "company": "Microsoft Corporation",
    "reportDate": "2026-04-16",
@@ -1246,6 +1233,26 @@
    ],
    "convergenceScore": 90,
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/v-deep-dive-2026-12-15.html"
+  },
+  {
+   "ticker": "NVDA",
+   "company": "NVIDIA Corporation",
+   "reportDate": "2026-12-16",
+   "intrinsicValue": 224,
+   "mosPrice": 168,
+   "currentPrice": 119.22,
+   "verdict": "BUY — down 51% from the October high to 7× FY28 consensus EPS ($16.24) while Q3 revenue ran $115.8B (+103%) and FY28 growth is guided ~75%; base IV $224 (=$14 × 16), MOS $168. Governance, export-control fines and a peak-cycle multiple are the real risks — size it, don't skip it.",
+   "verdictClass": "buy",
+   "superInvestors": [
+    "MayTech 19.8%",
+    "Oakmont 10.3%",
+    "L1 Capital 9.3%",
+    "Hyperion 7.9%",
+    "Daniel Loeb 7.5%",
+    "WindAcre 6.0%"
+   ],
+   "convergenceScore": 70,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/nvda-deep-dive-2026-12-16.html"
   }
  ]
 }
