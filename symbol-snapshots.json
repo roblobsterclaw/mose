@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:08:45.949522+00:00",
+  "generated_at": "2026-12-16T11:19:21.317479+00:00",
   "source": "mose-live-quote-snapshot",
   "symbols": {
     "AAPL": {
@@ -169,11 +169,11 @@
         "date": "2026-12-15",
         "time": "16:00:01",
         "volume": 172121633,
-        "week52_high": 131.82,
+        "week52_high": 131.84,
         "week52_low": 73.85
       },
       "metrics": {
-        "week52High": 131.82,
+        "week52High": 131.84,
         "week52Low": 73.85
       },
       "profile": {
@@ -5548,8 +5548,8 @@
       "type": "Index",
       "quote": {
         "ticker": "^VIX",
-        "price": 24.37,
-        "change_pct": -4.0551181102362115,
+        "price": 24.7,
+        "change_pct": -2.755905511811021,
         "source": "yahoo"
       },
       "metrics": {},
