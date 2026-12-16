@@ -2146,7 +2146,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-15b';
+const APP_BUILD = '2026-12-16a';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -3084,7 +3084,12 @@ function researchStatusOf(t) {
 function researchStatusChip(t) {
   const s = researchStatusOf(t);
   const chip = (txt, color) => `<span style="font-size:11px;font-weight:800;color:${color};border:1px solid ${color};border-radius:999px;padding:2px 8px;white-space:nowrap">${txt}</span>`;
-  if (s.state === 'queued') return chip('⏳ queued', 'var(--yellow)');
+  if (s.state === 'queued') {
+    const mins = s.since ? Math.floor((Date.now() - new Date(s.since).getTime()) / 60000) : 0;
+    const age = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : mins > 0 ? `${mins}m` : '';
+    // The pipeline runs every 30 minutes; past 45 the likely cause is the missing API key.
+    return chip(`⏳ queued${age ? ' ' + age : ''}${mins > 45 ? ' — pipeline has not picked it up (API key set?)' : ''}`, mins > 45 ? 'var(--orange)' : 'var(--yellow)');
+  }
   if (s.state === 'generating') return chip('⚙️ generating…', 'var(--blue)');
   if (s.state === 'updated') return chip('✓ updated ' + fmtReportDate(s.when), 'var(--green)');
   if (s.state === 'failed') return chip('⚠️ failed — tick to retry', 'var(--red)');
