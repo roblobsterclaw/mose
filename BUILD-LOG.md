@@ -6,6 +6,11 @@
 
 ---
 
+## Session 26 — December 17, 2026 (Claude) — Super Investors data audit, Q3 consensus, QSR
+Joe asked when the Super Investors data was last updated. Audit: 13F filings for the 141 roster filers were fresh (weekly tracker, 8 Dec, Q3 2026) and so were the Investors cards; the **Consensus tab was stuck on Q2 since 17 Sep** because the tracker never ran the consensus/cusip builders; the 15 Dec run had failed on a push race. Fixed both in `update-13f-tracker.yml`, dispatched it (a local pull cannot finish inside the 10-minute cap): 1,116 filings, 0 failures, **first Q3 2026 Core 25** — in NVDA/VEEV/MELI, out FICO/BKNG/SUNB, META #3 with 19 core holders. Universe tab (Q1 data, 7 Sep) and dossiers (Sep) noted as the remaining stale pieces. Also: **QSR** added to Forever at Joe's request with a first deep dive (FAIR, $84 base vs $77; Ackman's "new" flag was a filer-CIK artifact — he has held since 2012).
+
+---
+
 ## Session 25 — December 17, 2026 (Claude) — eight requested deep dives, Move-to on every card
 Joe's Generate checked finally reached Firebase (MSFT NFLX MA FICO BRK-B DASH UBER MCO at 12:22); the pipeline still has no API key, so eight research subagents wrote them in parallel and I merged/published (`2026-12-17b`): MSFT FAIR $460 vs $422 (OpenAI stall, outages); NFLX BUY $83 vs $59.60 (post-split, below MOS); MA HOLD $667 vs $643; FICO STARTER $790 vs $658 (−44% since June on FHFA/VantageScore); BRK.B HOLD $554 vs $558 (Buffett died 1 Dec 2026 — verified against Berkshire's release; Abel bought $9.6B at ~$504); DASH FAIR $183 vs $166 (Instacart deal, breach); UBER BUY $81 vs $58.30 (robotaxi selloff, below MOS); MCO HOLD $470 vs $464. Joe said drag didn't work for him on the iPad, so every card now has a **⇄ Move to…** dropdown (`rsMoveTo`) alongside the handle; moved UBER BRK-B MA FICO MSFT into Forever for him via Firebase. Firebase requests marked done.
 
