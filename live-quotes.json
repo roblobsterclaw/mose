@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:32:55.666984+00:00",
+  "generated_at": "2026-12-17T12:52:16.902843+00:00",
   "source": "yahoo",
   "market_status": "closed",
   "indices": [
@@ -38,8 +38,8 @@
     {
       "name": "VIX",
       "ticker": "^VIX",
-      "price": 21.95,
-      "change_pct": -7.6567101388304595,
+      "price": 21.98,
+      "change_pct": -7.530500631047536,
       "vs_exit": null,
       "source": "yahoo"
     }
@@ -497,7 +497,7 @@
       "change_pct": -4.514482758620693,
       "date": "2026-12-16",
       "time": "16:00:00",
-      "volume": 95364,
+      "volume": 95464,
       "week52_high": 3565.0,
       "week52_low": 2196.0
     },
@@ -1580,6 +1580,18 @@
       "volume": 48516405,
       "week52_high": 762.86,
       "week52_low": 555.6
+    },
+    {
+      "ticker": "QSR",
+      "symbol": "QSR",
+      "price": 77.15,
+      "prev_close": 78.38,
+      "change_pct": -1.569277877009428,
+      "date": "2026-12-16",
+      "time": "16:00:02",
+      "volume": 2574281,
+      "week52_high": 81.96,
+      "week52_low": 65.425
     },
     {
       "ticker": "RACE",
