@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:46:04.362961+00:00",
+  "generated_at": "2026-12-17T18:32:04.939119+00:00",
   "source": "mose-live-quote-snapshot",
   "symbols": {
     "AAPL": {
@@ -11,12 +11,12 @@
       "quote": {
         "ticker": "AAPL",
         "symbol": "AAPL",
-        "price": 326.72,
+        "price": 329.495,
         "prev_close": 326.57,
-        "change_pct": 0.045931959457400896,
+        "change_pct": 0.8956732094191172,
         "date": "2026-12-17",
-        "time": "09:44:38",
-        "volume": 3906395,
+        "time": "13:30:57",
+        "volume": 23342890,
         "week52_high": 360.83,
         "week52_low": 243.42
       },
@@ -24,7 +24,7 @@
         "week52High": 360.83,
         "week52Low": 243.42,
         "marketCap": 3979469914112,
-        "peRatio": 41.409378960709766
+        "peRatio": 41.76108998732573
       },
       "profile": {
         "company": "Apple Inc.",
@@ -42,12 +42,12 @@
       "quote": {
         "ticker": "AEIS",
         "symbol": "AEIS",
-        "price": 229.335,
+        "price": 233.475,
         "prev_close": 219.28,
-        "change_pct": 4.585461510397669,
+        "change_pct": 6.473458591754831,
         "date": "2026-12-17",
-        "time": "09:44:22",
-        "volume": 104577,
+        "time": "13:30:17",
+        "volume": 358524,
         "week52_high": 397.44,
         "week52_low": 178.37
       },
@@ -71,12 +71,12 @@
       "quote": {
         "ticker": "ALL",
         "symbol": "ALL",
-        "price": 247.26,
-        "prev_close": 244.86,
-        "change_pct": 0.9801519235481406,
+        "price": 253.065,
+        "prev_close": 244.88,
+        "change_pct": 3.342453446586084,
         "date": "2026-12-17",
-        "time": "09:44:23",
-        "volume": 65152,
+        "time": "13:30:05",
+        "volume": 1032453,
         "week52_high": 281.11,
         "week52_low": 191.13
       },
@@ -100,12 +100,12 @@
       "quote": {
         "ticker": "AMD",
         "symbol": "AMD",
-        "price": 481.725,
+        "price": 501.07,
         "prev_close": 454.45,
-        "change_pct": 6.00176036967764,
+        "change_pct": 10.258554296402247,
         "date": "2026-12-17",
-        "time": "09:44:40",
-        "volume": 4273123,
+        "time": "13:30:57",
+        "volume": 16718506,
         "week52_high": 658.52,
         "week52_low": 188.22
       },
@@ -129,12 +129,12 @@
       "quote": {
         "ticker": "AMZN",
         "symbol": "AMZN",
-        "price": 255.99,
+        "price": 259.1,
         "prev_close": 250.29,
-        "change_pct": 2.2773582644132877,
+        "change_pct": 3.519916896400188,
         "date": "2026-12-17",
-        "time": "09:44:40",
-        "volume": 4182801,
+        "time": "13:30:57",
+        "volume": 21250222,
         "week52_high": 287.2,
         "week52_low": 196.0
       },
@@ -142,7 +142,7 @@
         "week52High": 287.2,
         "week52Low": 196.0,
         "marketCap": 2839014801408,
-        "peRatio": 35.65320334261839
+        "peRatio": 36.08635097493037
       },
       "profile": {
         "company": "Amazon.com, Inc.",
@@ -163,17 +163,17 @@
       "quote": {
         "ticker": "ANT",
         "symbol": "ANT",
-        "price": 132.6,
+        "price": 135.9,
         "prev_close": 131.4,
-        "change_pct": 0.9132420091324114,
+        "change_pct": 3.4246575342465753,
         "date": "2026-12-17",
-        "time": "09:44:40",
-        "volume": 16038374,
-        "week52_high": 135.15,
+        "time": "13:30:58",
+        "volume": 80222538,
+        "week52_high": 136.6,
         "week52_low": 73.85
       },
       "metrics": {
-        "week52High": 135.15,
+        "week52High": 136.6,
         "week52Low": 73.85
       },
       "profile": {
@@ -192,12 +192,12 @@
       "quote": {
         "ticker": "APO",
         "symbol": "APO",
-        "price": 109.85,
-        "prev_close": 106.34,
-        "change_pct": 3.30073349633251,
+        "price": 114.06,
+        "prev_close": 106.35,
+        "change_pct": 7.249647390691122,
         "date": "2026-12-17",
-        "time": "09:44:34",
-        "volume": 151855,
+        "time": "13:30:52",
+        "volume": 2352442,
         "week52_high": 153.29,
         "week52_low": 99.56
       },
@@ -221,12 +221,12 @@
       "quote": {
         "ticker": "APP",
         "symbol": "APP",
-        "price": 451.39,
+        "price": 445.97,
         "prev_close": 448.21,
-        "change_pct": 0.7094888556703346,
+        "change_pct": -0.4997657348117963,
         "date": "2026-12-17",
-        "time": "09:44:35",
-        "volume": 285784,
+        "time": "13:30:55",
+        "volume": 1949530,
         "week52_high": 738.01,
         "week52_low": 225.19
       },
@@ -250,12 +250,12 @@
       "quote": {
         "ticker": "ARM",
         "symbol": "ARM",
-        "price": 189.88,
+        "price": 189.64,
         "prev_close": 170.79,
-        "change_pct": 11.177469406873941,
+        "change_pct": 11.036945957023242,
         "date": "2026-12-17",
-        "time": "09:44:42",
-        "volume": 1573319,
+        "time": "13:30:48",
+        "volume": 6567328,
         "week52_high": 452.7,
         "week52_low": 100.02
       },
@@ -279,12 +279,12 @@
       "quote": {
         "ticker": "ASM",
         "symbol": "ASM",
-        "price": 3.78,
-        "prev_close": 3.67,
-        "change_pct": 2.9972752043596698,
+        "price": 3.924,
+        "prev_close": 3.68,
+        "change_pct": 6.630434782608689,
         "date": "2026-12-17",
-        "time": "09:44:40",
-        "volume": 219076,
+        "time": "13:30:56",
+        "volume": 1802230,
         "week52_high": 11.99,
         "week52_low": 3.22
       },
@@ -308,12 +308,12 @@
       "quote": {
         "ticker": "ASML",
         "symbol": "ASML",
-        "price": 1388.43,
+        "price": 1396.585,
         "prev_close": 1329.46,
-        "change_pct": 4.435635521189056,
+        "change_pct": 5.049042468370617,
         "date": "2026-12-17",
-        "time": "09:44:42",
-        "volume": 224052,
+        "time": "13:30:45",
+        "volume": 914399,
         "week52_high": 1999.96,
         "week52_low": 1035.15
       },
@@ -321,7 +321,7 @@
         "week52High": 1999.96,
         "week52Low": 1035.15,
         "marketCap": 561823285248,
-        "peRatio": 45.79254617414248
+        "peRatio": 46.06151055408971
       },
       "profile": {
         "company": "ASML Holding N.V.",
@@ -339,12 +339,12 @@
       "quote": {
         "ticker": "ATO",
         "symbol": "ATO",
-        "price": 161.08,
-        "prev_close": 160.89,
-        "change_pct": 0.11809310709181811,
+        "price": 162.335,
+        "prev_close": 160.9,
+        "change_pct": 0.8918582970789324,
         "date": "2026-12-17",
-        "time": "09:41:14",
-        "volume": 11630,
+        "time": "13:30:16",
+        "volume": 284218,
         "week52_high": 192.51,
         "week52_low": 154.72
       },
@@ -368,12 +368,12 @@
       "quote": {
         "ticker": "AVGO",
         "symbol": "AVGO",
-        "price": 373.995,
+        "price": 385.27,
         "prev_close": 360.68,
-        "change_pct": 3.6916380170788505,
+        "change_pct": 6.817677719862475,
         "date": "2026-12-17",
-        "time": "09:44:44",
-        "volume": 3193698,
+        "time": "13:30:57",
+        "volume": 19186105,
         "week52_high": 495.0,
         "week52_low": 278.0
       },
@@ -397,12 +397,12 @@
       "quote": {
         "ticker": "AXP",
         "symbol": "AXP",
-        "price": 291.095,
-        "prev_close": 289.04,
-        "change_pct": 0.7109742596180482,
+        "price": 299.09,
+        "prev_close": 289.07,
+        "change_pct": 3.4662884422458164,
         "date": "2026-12-17",
-        "time": "09:44:38",
-        "volume": 158467,
+        "time": "13:30:53",
+        "volume": 1211155,
         "week52_high": 386.26,
         "week52_low": 286.0
       },
@@ -410,7 +410,7 @@
         "week52High": 386.26,
         "week52Low": 286.0,
         "marketCap": 214305079296,
-        "peRatio": 18.1707240948814
+        "peRatio": 18.669787765293382
       },
       "profile": {
         "company": "American Express Company",
@@ -428,12 +428,12 @@
       "quote": {
         "ticker": "AZN",
         "symbol": "AZN",
-        "price": 172.36,
-        "prev_close": 173.59,
-        "change_pct": -0.7085661616452502,
+        "price": 175.53,
+        "prev_close": 173.58,
+        "change_pct": 1.1234013135153753,
         "date": "2026-12-17",
-        "time": "09:44:39",
-        "volume": 233859,
+        "time": "13:30:52",
+        "volume": 1303965,
         "week52_high": 212.71,
         "week52_low": 153.41
       },
@@ -441,7 +441,7 @@
         "week52High": 212.71,
         "week52Low": 153.41,
         "marketCap": 294166298624,
-        "peRatio": 26.314503816793895
+        "peRatio": 26.79847328244275
       },
       "profile": {
         "company": "AstraZeneca PLC",
@@ -459,12 +459,12 @@
       "quote": {
         "ticker": "BABA",
         "symbol": "BABA",
-        "price": 83.86,
-        "prev_close": 82.915,
-        "change_pct": 1.1397214014351964,
+        "price": 84.02,
+        "prev_close": 82.92,
+        "change_pct": 1.326579835986486,
         "date": "2026-12-17",
-        "time": "09:44:40",
-        "volume": 981124,
+        "time": "13:31:00",
+        "volume": 5123426,
         "week52_high": 181.1,
         "week52_low": 80.96
       },
@@ -472,7 +472,7 @@
         "week52High": 181.1,
         "week52Low": 80.96,
         "marketCap": 335146942464,
-        "peRatio": 14.764084507042254
+        "peRatio": 14.79225352112676
       },
       "profile": {
         "company": "Alibaba Group Holding Limited",
@@ -490,12 +490,12 @@
       "quote": {
         "ticker": "BAC",
         "symbol": "BAC",
-        "price": 45.1,
-        "prev_close": 44.765,
-        "change_pct": 0.7483525075393742,
+        "price": 46.055,
+        "prev_close": 44.78,
+        "change_pct": 2.847253238052699,
         "date": "2026-12-17",
-        "time": "09:44:45",
-        "volume": 3301748,
+        "time": "13:31:00",
+        "volume": 27472420,
         "week52_high": 65.23,
         "week52_low": 43.55
       },
@@ -522,12 +522,12 @@
       "quote": {
         "ticker": "BBY",
         "symbol": "BBY",
-        "price": 93.895,
-        "prev_close": 93.38,
-        "change_pct": 0.5515099593060618,
+        "price": 93.296,
+        "prev_close": 93.37,
+        "change_pct": -0.07925457855842141,
         "date": "2026-12-17",
-        "time": "09:43:56",
-        "volume": 104908,
+        "time": "13:30:46",
+        "volume": 852198,
         "week52_high": 107.54,
         "week52_low": 55.1
       },
@@ -551,12 +551,12 @@
       "quote": {
         "ticker": "BE",
         "symbol": "BE",
-        "price": 209.125,
-        "prev_close": 191.935,
-        "change_pct": 8.956157032328651,
+        "price": 214.54,
+        "prev_close": 192.02,
+        "change_pct": 11.72794500572856,
         "date": "2026-12-17",
-        "time": "09:44:44",
-        "volume": 2450403,
+        "time": "13:31:01",
+        "volume": 9429730,
         "week52_high": 351.28,
         "week52_low": 78.73
       },
@@ -580,12 +580,12 @@
       "quote": {
         "ticker": "BIL",
         "symbol": "BIL",
-        "price": 91.548,
+        "price": 91.545,
         "prev_close": 91.54,
-        "change_pct": 0.008739348918500728,
+        "change_pct": 0.005462093074061014,
         "date": "2026-12-17",
-        "time": "09:44:39",
-        "volume": 940546,
+        "time": "13:31:00",
+        "volume": 7416167,
         "week52_high": 91.71,
         "week52_low": 91.26
       },
@@ -609,12 +609,12 @@
       "quote": {
         "ticker": "BLK",
         "symbol": "BLK",
-        "price": 1091.45,
-        "prev_close": 1082.32,
-        "change_pct": 0.843558282208599,
+        "price": 1089.82,
+        "prev_close": 1082.6,
+        "change_pct": 0.6669129872529123,
         "date": "2026-12-17",
-        "time": "09:44:42",
-        "volume": 23488,
+        "time": "13:30:56",
+        "volume": 279410,
         "week52_high": 1242.12,
         "week52_low": 917.39
       },
@@ -638,12 +638,12 @@
       "quote": {
         "ticker": "BMY",
         "symbol": "BMY",
-        "price": 53.16,
-        "prev_close": 53.42,
-        "change_pct": -0.48670909771622073,
+        "price": 54.04,
+        "prev_close": 53.46,
+        "change_pct": 1.0849233071455262,
         "date": "2026-12-17",
-        "time": "09:44:46",
-        "volume": 832601,
+        "time": "13:31:03",
+        "volume": 7516888,
         "week52_high": 68.64,
         "week52_low": 52.06
       },
@@ -651,7 +651,7 @@
         "week52High": 68.64,
         "week52Low": 52.06,
         "marketCap": 119870283776,
-        "peRatio": 15.364161849710982
+        "peRatio": 15.61849710982659
       },
       "profile": {
         "company": "Bristol-Myers Squibb Company",
@@ -669,12 +669,12 @@
       "quote": {
         "ticker": "BN",
         "symbol": "BN",
-        "price": 40.87,
+        "price": 40.75,
         "prev_close": 40.39,
-        "change_pct": 1.1884129735082865,
+        "change_pct": 0.8913097301312192,
         "date": "2026-12-17",
-        "time": "09:44:45",
-        "volume": 87917,
+        "time": "13:30:59",
+        "volume": 1401660,
         "week52_high": 49.57,
         "week52_low": 35.61
       },
@@ -682,7 +682,7 @@
         "week52High": 49.57,
         "week52Low": 35.61,
         "marketCap": 101744623616,
-        "peRatio": 83.40816326530611
+        "peRatio": 83.16326530612245
       },
       "profile": {
         "company": "Brookfield Corporation",
@@ -700,12 +700,12 @@
       "quote": {
         "ticker": "BRK-B",
         "symbol": "BRK-B",
-        "price": 557.332,
-        "prev_close": 557.78,
-        "change_pct": -0.080318405105952,
+        "price": 563.835,
+        "prev_close": 558.17,
+        "change_pct": 1.0149237687443033,
         "date": "2026-12-17",
-        "time": "09:44:45",
-        "volume": 306761,
+        "time": "13:31:02",
+        "volume": 2350942,
         "week52_high": 596.92,
         "week52_low": 464.01
       },
@@ -713,7 +713,7 @@
         "week52High": 596.92,
         "week52Low": 464.01,
         "marketCap": 1012262699008,
-        "peRatio": 17.966860090264344
+        "peRatio": 18.176499032882013
       },
       "profile": {
         "company": "Berkshire Hathaway Inc.",
@@ -731,12 +731,12 @@
       "quote": {
         "ticker": "C",
         "symbol": "C",
-        "price": 106.585,
-        "prev_close": 105.45,
-        "change_pct": 1.0763394973921203,
+        "price": 108.49,
+        "prev_close": 105.46,
+        "change_pct": 2.873127252038689,
         "date": "2026-12-17",
-        "time": "09:44:45",
-        "volume": 592627,
+        "time": "13:31:03",
+        "volume": 5520107,
         "week52_high": 147.96,
         "week52_low": 102.01
       },
@@ -744,7 +744,7 @@
         "week52High": 147.96,
         "week52Low": 102.01,
         "marketCap": 223877857280,
-        "peRatio": 13.174907292954265
+        "peRatio": 13.410383189122372
       },
       "profile": {
         "company": "Citigroup Inc.",
@@ -762,12 +762,12 @@
       "quote": {
         "ticker": "CBRS",
         "symbol": "CBRS",
-        "price": 136.389,
+        "price": 140.129,
         "prev_close": 127.61,
-        "change_pct": 6.879554893817106,
+        "change_pct": 9.810359689679485,
         "date": "2026-12-17",
-        "time": "09:44:50",
-        "volume": 1980388,
+        "time": "13:31:04",
+        "volume": 7644413,
         "week52_high": 386.34,
         "week52_low": 77.84
       },
@@ -791,12 +791,12 @@
       "quote": {
         "ticker": "CEG",
         "symbol": "CEG",
-        "price": 257.05,
+        "price": 265.01,
         "prev_close": 252.0,
-        "change_pct": 2.003968253968259,
+        "change_pct": 5.1626984126984095,
         "date": "2026-12-17",
-        "time": "09:44:50",
-        "volume": 203060,
+        "time": "13:30:40",
+        "volume": 2318551,
         "week52_high": 378.5,
         "week52_low": 225.43
       },
@@ -820,12 +820,12 @@
       "quote": {
         "ticker": "CIEN",
         "symbol": "CIEN",
-        "price": 291.1,
-        "prev_close": 279.37,
-        "change_pct": 4.198732863227984,
+        "price": 293.73,
+        "prev_close": 279.42,
+        "change_pct": 5.121322739961349,
         "date": "2026-12-17",
-        "time": "09:44:50",
-        "volume": 296134,
+        "time": "13:30:59",
+        "volume": 1949305,
         "week52_high": 637.51,
         "week52_low": 209.0
       },
@@ -849,12 +849,12 @@
       "quote": {
         "ticker": "CLS",
         "symbol": "CLS",
-        "price": 236.24,
-        "prev_close": 229.98,
-        "change_pct": 2.7219758239847027,
+        "price": 238.76,
+        "prev_close": 230.11,
+        "change_pct": 3.759071748294284,
         "date": "2026-12-17",
-        "time": "09:44:38",
-        "volume": 347798,
+        "time": "13:31:01",
+        "volume": 1674639,
         "week52_high": 474.03,
         "week52_low": 169.54
       },
@@ -878,12 +878,12 @@
       "quote": {
         "ticker": "CMCSA",
         "symbol": "CMCSA",
-        "price": 25.16,
+        "price": 25.465,
         "prev_close": 25.59,
-        "change_pct": -1.6803438843298153,
+        "change_pct": -0.48847205939820243,
         "date": "2026-12-17",
-        "time": "09:44:50",
-        "volume": 1710630,
+        "time": "13:31:05",
+        "volume": 11318116,
         "week52_high": 32.86,
         "week52_low": 20.48
       },
@@ -907,12 +907,12 @@
       "quote": {
         "ticker": "COF",
         "symbol": "COF",
-        "price": 165.62,
-        "prev_close": 163.47,
-        "change_pct": 1.3152260353581733,
+        "price": 169.32,
+        "prev_close": 163.51,
+        "change_pct": 3.5532994923857886,
         "date": "2026-12-17",
-        "time": "09:44:50",
-        "volume": 534846,
+        "time": "13:31:06",
+        "volume": 2809823,
         "week52_high": 259.64,
         "week52_low": 162.32
       },
@@ -920,7 +920,7 @@
         "week52High": 259.64,
         "week52Low": 162.32,
         "marketCap": 121378750464,
-        "peRatio": 50.96
+        "peRatio": 52.098461538461535
       },
       "profile": {
         "company": "Capital One Financial Corporation",
@@ -938,12 +938,12 @@
       "quote": {
         "ticker": "COHR",
         "symbol": "COHR",
-        "price": 269.63,
-        "prev_close": 258.85,
-        "change_pct": 4.164574077651138,
+        "price": 284.28,
+        "prev_close": 258.98,
+        "change_pct": 9.7690941385435,
         "date": "2026-12-17",
-        "time": "09:44:52",
-        "volume": 884458,
+        "time": "13:30:57",
+        "volume": 4284538,
         "week52_high": 440.0,
         "week52_low": 160.23
       },
@@ -967,12 +967,12 @@
       "quote": {
         "ticker": "COP",
         "symbol": "COP",
-        "price": 125.64,
-        "prev_close": 123.52,
-        "change_pct": 1.7163212435233197,
+        "price": 126.77,
+        "prev_close": 123.54,
+        "change_pct": 2.6145378015217657,
         "date": "2026-12-17",
-        "time": "09:44:52",
-        "volume": 350961,
+        "time": "13:31:00",
+        "volume": 2200361,
         "week52_high": 154.28,
         "week52_low": 90.75
       },
@@ -996,12 +996,12 @@
       "quote": {
         "ticker": "COST",
         "symbol": "COST",
-        "price": 1010.05,
+        "price": 1016.69,
         "prev_close": 1013.51,
-        "change_pct": -0.34138785014455075,
+        "change_pct": 0.31376108770511035,
         "date": "2026-12-17",
-        "time": "09:44:42",
-        "volume": 103293,
+        "time": "13:30:49",
+        "volume": 768271,
         "week52_high": 1123.67,
         "week52_low": 846.8
       },
@@ -1009,7 +1009,7 @@
         "week52High": 1123.67,
         "week52Low": 846.8,
         "marketCap": 448599293952,
-        "peRatio": 52.57938573659552
+        "peRatio": 52.92503904216554
       },
       "profile": {
         "company": "Costco Wholesale Corporation",
@@ -1027,12 +1027,12 @@
       "quote": {
         "ticker": "CP",
         "symbol": "CP",
-        "price": 86.77,
-        "prev_close": 86.69,
-        "change_pct": 0.0922828469258257,
+        "price": 87.5,
+        "prev_close": 86.68,
+        "change_pct": 0.9460083064143898,
         "date": "2026-12-17",
-        "time": "09:44:52",
-        "volume": 85891,
+        "time": "13:30:47",
+        "volume": 637055,
         "week52_high": 96.9,
         "week52_low": 70.01
       },
@@ -1040,7 +1040,7 @@
         "week52High": 96.9,
         "week52Low": 70.01,
         "marketCap": 77966712832,
-        "peRatio": 26.293939393939393
+        "peRatio": 26.515151515151516
       },
       "profile": {
         "company": "Canadian Pacific Kansas City Limited",
@@ -1058,12 +1058,12 @@
       "quote": {
         "ticker": "CRWV",
         "symbol": "CRWV",
-        "price": 51.467,
+        "price": 51.265,
         "prev_close": 47.16,
-        "change_pct": 9.13273960983885,
+        "change_pct": 8.704410517387625,
         "date": "2026-12-17",
-        "time": "09:44:53",
-        "volume": 10471818,
+        "time": "13:31:08",
+        "volume": 38932855,
         "week52_high": 138.25,
         "week52_low": 37.4
       },
@@ -1087,12 +1087,12 @@
       "quote": {
         "ticker": "CSCO",
         "symbol": "CSCO",
-        "price": 122.235,
+        "price": 124.81,
         "prev_close": 120.15,
-        "change_pct": 1.7353308364544269,
+        "change_pct": 3.8784852267998304,
         "date": "2026-12-17",
-        "time": "09:44:47",
-        "volume": 1645420,
+        "time": "13:31:08",
+        "volume": 15979747,
         "week52_high": 130.37,
         "week52_low": 72.8
       },
@@ -1119,12 +1119,12 @@
       "quote": {
         "ticker": "CSU",
         "symbol": "CSU.TO",
-        "price": 2778.98,
+        "price": 2812.51,
         "prev_close": 2769.08,
-        "change_pct": 0.3575194649486505,
+        "change_pct": 1.568390945729278,
         "date": "2026-12-17",
-        "time": "09:44:22",
-        "volume": 4621,
+        "time": "13:30:45",
+        "volume": 37029,
         "week52_high": 3565.0,
         "week52_low": 2196.0
       },
@@ -1148,12 +1148,12 @@
       "quote": {
         "ticker": "CTVA",
         "symbol": "CTVA",
-        "price": 7.63,
-        "prev_close": 7.575,
-        "change_pct": 0.7260726072607223,
+        "price": 7.85,
+        "prev_close": 7.58,
+        "change_pct": 3.562005277044849,
         "date": "2026-12-17",
-        "time": "09:44:49",
-        "volume": 341774,
+        "time": "13:31:04",
+        "volume": 6397496,
         "week52_high": 14.62,
         "week52_low": 7.54
       },
@@ -1177,12 +1177,12 @@
       "quote": {
         "ticker": "CVNA",
         "symbol": "CVNA",
-        "price": 78.13,
+        "price": 77.89,
         "prev_close": 76.74,
-        "change_pct": 1.8113109199895763,
+        "change_pct": 1.4985665884805912,
         "date": "2026-12-17",
-        "time": "09:44:55",
-        "volume": 447065,
+        "time": "13:31:09",
+        "volume": 3427611,
         "week52_high": 97.378,
         "week52_low": 54.464
       },
@@ -1190,7 +1190,7 @@
         "week52High": 97.378,
         "week52Low": 54.464,
         "marketCap": 58495893504,
-        "peRatio": 9.224321133412042
+        "peRatio": 9.195985832349468
       },
       "profile": {
         "company": "Carvana Co.",
@@ -1208,12 +1208,12 @@
       "quote": {
         "ticker": "CVS",
         "symbol": "CVS",
-        "price": 76.34,
-        "prev_close": 76.695,
-        "change_pct": -0.46287241671554835,
+        "price": 77.055,
+        "prev_close": 76.74,
+        "change_pct": 0.4104769351055668,
         "date": "2026-12-17",
-        "time": "09:44:56",
-        "volume": 421428,
+        "time": "13:31:09",
+        "volume": 4895192,
         "week52_high": 110.68,
         "week52_low": 69.51
       },
@@ -1237,12 +1237,12 @@
       "quote": {
         "ticker": "CVX",
         "symbol": "CVX",
-        "price": 195.34,
-        "prev_close": 192.61,
-        "change_pct": 1.4173718913867346,
+        "price": 196.4,
+        "prev_close": 192.81,
+        "change_pct": 1.8619366215445274,
         "date": "2026-12-17",
-        "time": "09:44:55",
-        "volume": 994444,
+        "time": "13:31:10",
+        "volume": 3176571,
         "week52_high": 236.48,
         "week52_low": 147.08
       },
@@ -1250,7 +1250,7 @@
         "week52High": 236.48,
         "week52Low": 147.08,
         "marketCap": 368919576576,
-        "peRatio": 29.463046757164406
+        "peRatio": 29.62292609351433
       },
       "profile": {
         "company": "Chevron Corporation",
@@ -1268,12 +1268,12 @@
       "quote": {
         "ticker": "D",
         "symbol": "D",
-        "price": 63.71,
-        "prev_close": 63.4,
-        "change_pct": 0.4889589905362812,
+        "price": 63.925,
+        "prev_close": 63.41,
+        "change_pct": 0.812174735846082,
         "date": "2026-12-17",
-        "time": "09:44:56",
-        "volume": 135621,
+        "time": "13:30:54",
+        "volume": 1707273,
         "week52_high": 72.99,
         "week52_low": 55.85
       },
@@ -1297,12 +1297,12 @@
       "quote": {
         "ticker": "DASH",
         "symbol": "DASH",
-        "price": 166.925,
+        "price": 169.15,
         "prev_close": 166.06,
-        "change_pct": 0.5208960616644641,
+        "change_pct": 1.8607732145007847,
         "date": "2026-12-17",
-        "time": "09:44:51",
-        "volume": 228508,
+        "time": "13:31:08",
+        "volume": 1918764,
         "week52_high": 239.0,
         "week52_low": 143.3
       },
@@ -1326,12 +1326,12 @@
       "quote": {
         "ticker": "DE",
         "symbol": "DE",
-        "price": 603.39,
-        "prev_close": 603.57,
-        "change_pct": -0.029822555793042008,
+        "price": 613.365,
+        "prev_close": 604.01,
+        "change_pct": 1.5488154169632984,
         "date": "2026-12-17",
-        "time": "09:44:56",
-        "volume": 28633,
+        "time": "13:31:01",
+        "volume": 445647,
         "week52_high": 721.22,
         "week52_low": 458.92
       },
@@ -1355,12 +1355,12 @@
       "quote": {
         "ticker": "DELL",
         "symbol": "DELL",
-        "price": 345.99,
-        "prev_close": 322.68,
-        "change_pct": 7.2238750464856825,
+        "price": 349.12,
+        "prev_close": 322.7,
+        "change_pct": 8.18717074682368,
         "date": "2026-12-17",
-        "time": "09:44:57",
-        "volume": 1028332,
+        "time": "13:31:11",
+        "volume": 3997985,
         "week52_high": 595.51,
         "week52_low": 110.22
       },
@@ -1384,12 +1384,12 @@
       "quote": {
         "ticker": "DG",
         "symbol": "DG",
-        "price": 137.115,
-        "prev_close": 137.24,
-        "change_pct": -0.09108131740017486,
+        "price": 140.41,
+        "prev_close": 137.27,
+        "change_pct": 2.2874626648211454,
         "date": "2026-12-17",
-        "time": "09:44:53",
-        "volume": 193480,
+        "time": "13:31:10",
+        "volume": 887011,
         "week52_high": 158.23,
         "week52_low": 99.57
       },
@@ -1413,12 +1413,12 @@
       "quote": {
         "ticker": "DIS",
         "symbol": "DIS",
-        "price": 125.445,
-        "prev_close": 126.23,
-        "change_pct": -0.6218806939713307,
+        "price": 126.495,
+        "prev_close": 126.24,
+        "change_pct": 0.20199619771863886,
         "date": "2026-12-17",
-        "time": "09:44:57",
-        "volume": 570186,
+        "time": "13:31:12",
+        "volume": 4377402,
         "week52_high": 134.39,
         "week52_low": 92.19
       },
@@ -1426,7 +1426,7 @@
         "week52High": 134.39,
         "week52Low": 92.19,
         "marketCap": 181757935616,
-        "peRatio": 18.47496318114875
+        "peRatio": 18.62960235640648
       },
       "profile": {
         "company": "The Walt Disney Company",
@@ -1444,12 +1444,12 @@
       "quote": {
         "ticker": "DOW",
         "symbol": "DOW",
-        "price": 25.475,
-        "prev_close": 25.035,
-        "change_pct": 1.7575394447773167,
+        "price": 25.82,
+        "prev_close": 25.03,
+        "change_pct": 3.156212544946061,
         "date": "2026-12-17",
-        "time": "09:44:53",
-        "volume": 642740,
+        "time": "13:31:01",
+        "volume": 3541269,
         "week52_high": 42.74,
         "week52_low": 22.75
       },
@@ -1473,12 +1473,12 @@
       "quote": {
         "ticker": "DVA",
         "symbol": "DVA",
-        "price": 155.515,
-        "prev_close": 155.44,
-        "change_pct": 0.04825012866700246,
+        "price": 161.2,
+        "prev_close": 155.45,
+        "change_pct": 3.698938565455131,
         "date": "2026-12-17",
-        "time": "09:42:48",
-        "volume": 15999,
+        "time": "13:31:09",
+        "volume": 181470,
         "week52_high": 247.49,
         "week52_low": 101.0
       },
@@ -1486,7 +1486,7 @@
         "week52High": 247.49,
         "week52Low": 101.0,
         "marketCap": 10013648896,
-        "peRatio": 16.3527865404837
+        "peRatio": 16.950578338590955
       },
       "profile": {
         "company": "DaVita Inc.",
@@ -1504,12 +1504,12 @@
       "quote": {
         "ticker": "DVN",
         "symbol": "DVN",
-        "price": 39.84,
-        "prev_close": 39.425,
-        "change_pct": 1.0526315789473843,
+        "price": 39.91,
+        "prev_close": 39.43,
+        "change_pct": 1.2173471975652976,
         "date": "2026-12-17",
-        "time": "09:45:00",
-        "volume": 523040,
+        "time": "13:31:04",
+        "volume": 4901387,
         "week52_high": 52.71,
         "week52_low": 34.23
       },
@@ -1565,12 +1565,12 @@
       "quote": {
         "ticker": "ELV",
         "symbol": "ELV",
-        "price": 357.845,
-        "prev_close": 357.49,
-        "change_pct": 0.09930347702034133,
+        "price": 364.16,
+        "prev_close": 357.59,
+        "change_pct": 1.8372997007746443,
         "date": "2026-12-17",
-        "time": "09:45:00",
-        "volume": 36065,
+        "time": "13:31:08",
+        "volume": 612343,
         "week52_high": 450.69,
         "week52_low": 274.84
       },
@@ -1578,7 +1578,7 @@
         "week52High": 450.69,
         "week52Low": 274.84,
         "marketCap": 74868908032,
-        "peRatio": 15.15008467400508
+        "peRatio": 15.41744284504657
       },
       "profile": {
         "company": "Elevance Health, Inc.",
@@ -1596,12 +1596,12 @@
       "quote": {
         "ticker": "ETN",
         "symbol": "ETN",
-        "price": 328.09,
-        "prev_close": 315.15,
-        "change_pct": 4.105981278756148,
+        "price": 330.58,
+        "prev_close": 315.24,
+        "change_pct": 4.866133739373168,
         "date": "2026-12-17",
-        "time": "09:44:58",
-        "volume": 221761,
+        "time": "13:31:13",
+        "volume": 1670791,
         "week52_high": 478.0,
         "week52_low": 301.43
       },
@@ -1625,12 +1625,12 @@
       "quote": {
         "ticker": "F",
         "symbol": "F",
-        "price": 11.51,
+        "price": 11.635,
         "prev_close": 11.43,
-        "change_pct": 0.6999125109361336,
+        "change_pct": 1.7935258092738413,
         "date": "2026-12-17",
-        "time": "09:44:58",
-        "volume": 2757667,
+        "time": "13:31:13",
+        "volume": 21771346,
         "week52_high": 17.78,
         "week52_low": 11.05
       },
@@ -1657,12 +1657,12 @@
       "quote": {
         "ticker": "FCX",
         "symbol": "FCX",
-        "price": 49.65,
-        "prev_close": 48.09,
-        "change_pct": 3.2439176543979937,
+        "price": 50.285,
+        "prev_close": 48.11,
+        "change_pct": 4.520889627935974,
         "date": "2026-12-17",
-        "time": "09:44:57",
-        "volume": 1176565,
+        "time": "13:31:15",
+        "volume": 6473740,
         "week52_high": 80.24,
         "week52_low": 45.39
       },
@@ -1686,12 +1686,12 @@
       "quote": {
         "ticker": "FDX",
         "symbol": "FDX",
-        "price": 297.095,
-        "prev_close": 292.19,
-        "change_pct": 1.678702214312615,
+        "price": 300.65,
+        "prev_close": 292.2,
+        "change_pct": 2.8918548939082784,
         "date": "2026-12-17",
-        "time": "09:45:00",
-        "volume": 70389,
+        "time": "13:31:11",
+        "volume": 509733,
         "week52_high": 345.37,
         "week52_low": 218.211
       },
@@ -1718,12 +1718,12 @@
       "quote": {
         "ticker": "FICO",
         "symbol": "FICO",
-        "price": 661.42,
-        "prev_close": 657.45,
-        "change_pct": 0.6038482013841224,
+        "price": 645.755,
+        "prev_close": 658.01,
+        "change_pct": -1.8624337016154762,
         "date": "2026-12-17",
-        "time": "09:41:48",
-        "volume": 14441,
+        "time": "13:30:06",
+        "volume": 226394,
         "week52_high": 1785.75,
         "week52_low": 586.05
       },
@@ -1731,7 +1731,7 @@
         "week52High": 1785.75,
         "week52Low": 586.05,
         "marketCap": 23834101760,
-        "peRatio": 24.469848316685162
+        "peRatio": 23.890307066222714
       },
       "profile": {
         "company": "Fair Isaac Corporation",
@@ -1749,12 +1749,12 @@
       "quote": {
         "ticker": "FIS",
         "symbol": "FIS",
-        "price": 23.38,
-        "prev_close": 22.97,
-        "change_pct": 1.7849368741837186,
+        "price": 24.091,
+        "prev_close": 22.98,
+        "change_pct": 4.834638816362056,
         "date": "2026-12-17",
-        "time": "09:45:01",
-        "volume": 382151,
+        "time": "13:31:16",
+        "volume": 4378870,
         "week52_high": 68.37,
         "week52_low": 22.41
       },
@@ -1762,7 +1762,7 @@
         "week52High": 68.37,
         "week52Low": 22.41,
         "marketCap": 23681314816,
-        "peRatio": 32.02739726027397
+        "peRatio": 33.0013698630137
       },
       "profile": {
         "company": "Fidelity National Information Services, Inc.",
@@ -1780,12 +1780,12 @@
       "quote": {
         "ticker": "FN",
         "symbol": "FN",
-        "price": 380.195,
-        "prev_close": 361.355,
-        "change_pct": 5.213709510038597,
+        "price": 391.055,
+        "prev_close": 361.38,
+        "change_pct": 8.211577840500308,
         "date": "2026-12-17",
-        "time": "09:44:53",
-        "volume": 69643,
+        "time": "13:30:38",
+        "volume": 621438,
         "week52_high": 748.89,
         "week52_low": 264.25
       },
@@ -1809,12 +1809,12 @@
       "quote": {
         "ticker": "FROG",
         "symbol": "FROG",
-        "price": 114.3,
+        "price": 117.015,
         "prev_close": 111.47,
-        "change_pct": 2.538799677043149,
+        "change_pct": 4.974432582757695,
         "date": "2026-12-17",
-        "time": "09:44:54",
-        "volume": 67632,
+        "time": "13:30:54",
+        "volume": 926589,
         "week52_high": 122.67,
         "week52_low": 34.05
       },
@@ -1838,12 +1838,12 @@
       "quote": {
         "ticker": "GE",
         "symbol": "GE",
-        "price": 322.29,
-        "prev_close": 320.09,
-        "change_pct": 0.6873066949920478,
+        "price": 330.135,
+        "prev_close": 320.2,
+        "change_pct": 3.1027482823235486,
         "date": "2026-12-17",
-        "time": "09:45:01",
-        "volume": 138390,
+        "time": "13:31:17",
+        "volume": 2655182,
         "week52_high": 388.84,
         "week52_low": 268.91
       },
@@ -1851,7 +1851,7 @@
         "week52High": 388.84,
         "week52Low": 268.91,
         "marketCap": 297358524416,
-        "peRatio": 40.036024844720494
+        "peRatio": 41.010559006211174
       },
       "profile": {
         "company": "GE Aerospace",
@@ -1869,12 +1869,12 @@
       "quote": {
         "ticker": "GM",
         "symbol": "GM",
-        "price": 82.91,
+        "price": 83.38,
         "prev_close": 82.55,
-        "change_pct": 0.43609933373712834,
+        "change_pct": 1.005451241671712,
         "date": "2026-12-17",
-        "time": "09:45:01",
-        "volume": 242417,
+        "time": "13:31:13",
+        "volume": 3002171,
         "week52_high": 93.7,
         "week52_low": 70.43
       },
@@ -1898,12 +1898,12 @@
       "quote": {
         "ticker": "GOOGL",
         "symbol": "GOOGL",
-        "price": 273.545,
+        "price": 278.81,
         "prev_close": 266.0,
-        "change_pct": 2.83646616541354,
+        "change_pct": 4.8157894736842115,
         "date": "2026-12-17",
-        "time": "09:45:01",
-        "volume": 3442451,
+        "time": "13:31:15",
+        "volume": 15921849,
         "week52_high": 408.61,
         "week52_low": 259.0
       },
@@ -1911,7 +1911,7 @@
         "week52High": 408.61,
         "week52Low": 259.0,
         "marketCap": 4166206881792,
-        "peRatio": 25.304810360777058
+        "peRatio": 25.79185938945421
       },
       "profile": {
         "company": "Alphabet Inc.",
@@ -1932,12 +1932,12 @@
       "quote": {
         "ticker": "GS",
         "symbol": "GS",
-        "price": 808.18,
-        "prev_close": 793.1474,
-        "change_pct": 1.8953097494866658,
+        "price": 816.96,
+        "prev_close": 792.94,
+        "change_pct": 3.029232981057833,
         "date": "2026-12-17",
-        "time": "09:45:01",
-        "volume": 149591,
+        "time": "13:31:09",
+        "volume": 881632,
         "week52_high": 1153.99,
         "week52_low": 770.09
       },
@@ -1945,7 +1945,7 @@
         "week52High": 1153.99,
         "week52Low": 770.09,
         "marketCap": 275063242752,
-        "peRatio": 14.75319459656809
+        "peRatio": 14.913472070098576
       },
       "profile": {
         "company": "The Goldman Sachs Group, Inc.",
@@ -1963,12 +1963,12 @@
       "quote": {
         "ticker": "HD",
         "symbol": "HD",
-        "price": 325.23,
-        "prev_close": 328.49,
-        "change_pct": -0.9924198605741394,
+        "price": 328.51,
+        "prev_close": 328.54,
+        "change_pct": -0.009131308212098848,
         "date": "2026-12-17",
-        "time": "09:45:01",
-        "volume": 308441,
+        "time": "13:31:16",
+        "volume": 1801028,
         "week52_high": 397.63,
         "week52_low": 277.15
       },
@@ -1976,7 +1976,7 @@
         "week52High": 397.63,
         "week52Low": 277.15,
         "marketCap": 334555742208,
-        "peRatio": 22.83918539325843
+        "peRatio": 23.069522471910112
       },
       "profile": {
         "company": "The Home Depot, Inc.",
@@ -1994,12 +1994,12 @@
       "quote": {
         "ticker": "HHH",
         "symbol": "HHH",
-        "price": 70.6,
-        "prev_close": 68.17,
-        "change_pct": 3.564617867096952,
+        "price": 73.1,
+        "prev_close": 68.1,
+        "change_pct": 7.342143906020558,
         "date": "2026-12-17",
-        "time": "09:44:01",
-        "volume": 68698,
+        "time": "13:31:14",
+        "volume": 301619,
         "week52_high": 87.0,
         "week52_low": 60.09
       },
@@ -2023,12 +2023,12 @@
       "quote": {
         "ticker": "HLT",
         "symbol": "HLT",
-        "price": 350.545,
+        "price": 350.52,
         "prev_close": 350.29,
-        "change_pct": 0.07279682548745195,
+        "change_pct": 0.0656598818122017,
         "date": "2026-12-17",
-        "time": "09:45:00",
-        "volume": 54801,
+        "time": "13:30:55",
+        "volume": 949527,
         "week52_high": 381.34,
         "week52_low": 285.11
       },
@@ -2036,7 +2036,7 @@
         "week52High": 381.34,
         "week52Low": 285.11,
         "marketCap": 76957147136,
-        "peRatio": 57.37234042553192
+        "peRatio": 57.36824877250409
       },
       "profile": {
         "company": "Hilton Worldwide Holdings Inc.",
@@ -2054,12 +2054,12 @@
       "quote": {
         "ticker": "HPQ",
         "symbol": "HPQ",
-        "price": 28.825,
-        "prev_close": 28.365,
-        "change_pct": 1.6217169046359983,
+        "price": 28.885,
+        "prev_close": 28.36,
+        "change_pct": 1.851198871650219,
         "date": "2026-12-17",
-        "time": "09:45:03",
-        "volume": 395621,
+        "time": "13:31:15",
+        "volume": 4589547,
         "week52_high": 36.23,
         "week52_low": 17.56
       },
@@ -2067,7 +2067,7 @@
         "week52High": 36.23,
         "week52Low": 17.56,
         "marketCap": 18166915072,
-        "peRatio": 10.918560606060606
+        "peRatio": 10.941287878787879
       },
       "profile": {
         "company": "HP Inc.",
@@ -2085,12 +2085,12 @@
       "quote": {
         "ticker": "IBM",
         "symbol": "IBM",
-        "price": 266.44,
-        "prev_close": 267.75,
-        "change_pct": -0.48926237161531366,
+        "price": 270.8,
+        "prev_close": 267.77,
+        "change_pct": 1.131568136833861,
         "date": "2026-12-17",
-        "time": "09:44:56",
-        "volume": 343824,
+        "time": "13:30:57",
+        "volume": 2173861,
         "week52_high": 332.46,
         "week52_low": 199.19
       },
@@ -2114,12 +2114,12 @@
       "quote": {
         "ticker": "IDGT",
         "symbol": "IDGT",
-        "price": 106.6,
+        "price": 108.0,
         "prev_close": 104.57,
-        "change_pct": 1.9412833508654501,
+        "change_pct": 3.2800994549105926,
         "date": "2026-12-17",
-        "time": "09:37:12",
-        "volume": 609,
+        "time": "12:54:27",
+        "volume": 6596,
         "week52_high": 133.05,
         "week52_low": 84.04
       },
@@ -2143,12 +2143,12 @@
       "quote": {
         "ticker": "IDU",
         "symbol": "IDU",
-        "price": 107.04,
-        "prev_close": 106.67,
-        "change_pct": 0.3468641604949888,
+        "price": 107.76,
+        "prev_close": 106.66,
+        "change_pct": 1.0313144571535802,
         "date": "2026-12-17",
-        "time": "09:41:21",
-        "volume": 12749,
+        "time": "13:30:26",
+        "volume": 48915,
         "week52_high": 120.82,
         "week52_low": 100.0
       },
@@ -2172,12 +2172,12 @@
       "quote": {
         "ticker": "IFF",
         "symbol": "IFF",
-        "price": 77.795,
-        "prev_close": 77.97,
-        "change_pct": -0.2244452994741531,
+        "price": 79.175,
+        "prev_close": 77.98,
+        "change_pct": 1.5324442164657515,
         "date": "2026-12-17",
-        "time": "09:44:59",
-        "volume": 36817,
+        "time": "13:31:00",
+        "volume": 494838,
         "week52_high": 95.27,
         "week52_low": 64.4
       },
@@ -2230,12 +2230,12 @@
       "quote": {
         "ticker": "INTC",
         "symbol": "INTC",
-        "price": 56.71,
+        "price": 57.895,
         "prev_close": 53.65,
-        "change_pct": 5.703634669151915,
+        "change_pct": 7.912395153774472,
         "date": "2026-12-17",
-        "time": "09:45:03",
-        "volume": 13938597,
+        "time": "13:31:22",
+        "volume": 51858335,
         "week52_high": 142.35,
         "week52_low": 34.95
       },
@@ -2259,12 +2259,12 @@
       "quote": {
         "ticker": "IR",
         "symbol": "IR",
-        "price": 82.0,
-        "prev_close": 82.49,
-        "change_pct": -0.5940113953206387,
+        "price": 82.69,
+        "prev_close": 82.51,
+        "change_pct": 0.21815537510603877,
         "date": "2026-12-17",
-        "time": "09:44:38",
-        "volume": 104919,
+        "time": "13:31:22",
+        "volume": 2501593,
         "week52_high": 100.96,
         "week52_low": 68.07
       },
@@ -2288,12 +2288,12 @@
       "quote": {
         "ticker": "IWD",
         "symbol": "IWD",
-        "price": 244.425,
-        "prev_close": 242.42,
-        "change_pct": 0.8270769738470521,
+        "price": 246.76,
+        "prev_close": 242.44,
+        "change_pct": 1.7818841775284577,
         "date": "2026-12-17",
-        "time": "09:45:10",
-        "volume": 139055,
+        "time": "13:31:22",
+        "volume": 1551744,
         "week52_high": 267.24,
         "week52_low": 208.63
       },
@@ -2317,12 +2317,12 @@
       "quote": {
         "ticker": "JCI",
         "symbol": "JCI",
-        "price": 140.335,
-        "prev_close": 136.83,
-        "change_pct": 2.5615727545128957,
+        "price": 140.04,
+        "prev_close": 136.8,
+        "change_pct": 2.3684210526315645,
         "date": "2026-12-17",
-        "time": "09:45:10",
-        "volume": 235088,
+        "time": "13:31:18",
+        "volume": 2008878,
         "week52_high": 160.41,
         "week52_low": 108.41
       },
@@ -2346,12 +2346,12 @@
       "quote": {
         "ticker": "JNJ",
         "symbol": "JNJ",
-        "price": 250.84,
-        "prev_close": 253.46,
-        "change_pct": -1.0336936794760532,
+        "price": 252.25,
+        "prev_close": 253.5,
+        "change_pct": -0.4930966469428008,
         "date": "2026-12-17",
-        "time": "09:45:11",
-        "volume": 465594,
+        "time": "13:31:22",
+        "volume": 3487218,
         "week52_high": 290.25,
         "week52_low": 200.91
       },
@@ -2375,12 +2375,12 @@
       "quote": {
         "ticker": "JPM",
         "symbol": "JPM",
-        "price": 294.42,
-        "prev_close": 291.75,
-        "change_pct": 0.9151670951156867,
+        "price": 301.134,
+        "prev_close": 292.01,
+        "change_pct": 3.124550529091478,
         "date": "2026-12-17",
-        "time": "09:45:11",
-        "volume": 639054,
+        "time": "13:31:21",
+        "volume": 4013508,
         "week52_high": 366.5,
         "week52_low": 279.1
       },
@@ -2388,7 +2388,7 @@
         "week52High": 366.5,
         "week52Low": 279.1,
         "marketCap": 826036256768,
-        "peRatio": 14.08708133971292
+        "peRatio": 14.408325358851677
       },
       "profile": {
         "company": "JPMorgan Chase & Co.",
@@ -2406,12 +2406,12 @@
       "quote": {
         "ticker": "KHC",
         "symbol": "KHC",
-        "price": 23.095,
+        "price": 23.13,
         "prev_close": 23.31,
-        "change_pct": -0.9223509223509218,
+        "change_pct": -0.772200772200771,
         "date": "2026-12-17",
-        "time": "09:45:02",
-        "volume": 623011,
+        "time": "13:31:17",
+        "volume": 5825971,
         "week52_high": 28.09,
         "week52_low": 21.035
       },
@@ -2419,7 +2419,7 @@
         "week52High": 28.09,
         "week52Low": 21.035,
         "marketCap": 25971361792,
-        "peRatio": -4.6845841784989855
+        "peRatio": -4.691683569979716
       },
       "profile": {
         "company": "The Kraft Heinz Company",
@@ -2437,12 +2437,12 @@
       "quote": {
         "ticker": "KMX",
         "symbol": "KMX",
-        "price": 51.565,
-        "prev_close": 49.45,
-        "change_pct": 4.277047522750242,
+        "price": 56.46,
+        "prev_close": 49.42,
+        "change_pct": 14.245244840145688,
         "date": "2026-12-17",
-        "time": "09:45:10",
-        "volume": 856658,
+        "time": "13:31:16",
+        "volume": 3929664,
         "week52_high": 65.28,
         "week52_low": 35.17
       },
@@ -2450,7 +2450,7 @@
         "week52High": 65.28,
         "week52Low": 35.17,
         "marketCap": 5427479040,
-        "peRatio": 30.69345238095238
+        "peRatio": 33.60714285714286
       },
       "profile": {
         "company": "CarMax, Inc.",
@@ -2468,12 +2468,12 @@
       "quote": {
         "ticker": "KO",
         "symbol": "KO",
-        "price": 92.67,
-        "prev_close": 93.11,
-        "change_pct": -0.4725593384169237,
+        "price": 92.76,
+        "prev_close": 93.14,
+        "change_pct": -0.4079879750912556,
         "date": "2026-12-17",
-        "time": "09:45:07",
-        "volume": 1024683,
+        "time": "13:31:19",
+        "volume": 6259618,
         "week52_high": 100.56,
         "week52_low": 67.27
       },
@@ -2497,12 +2497,12 @@
       "quote": {
         "ticker": "KVYO",
         "symbol": "KVYO",
-        "price": 18.51,
-        "prev_close": 18.52,
-        "change_pct": -0.05399568034556161,
+        "price": 18.56,
+        "prev_close": 18.53,
+        "change_pct": 0.16189962223420173,
         "date": "2026-12-17",
-        "time": "09:45:01",
-        "volume": 114336,
+        "time": "13:31:16",
+        "volume": 1861993,
         "week52_high": 33.355,
         "week52_low": 12.53
       },
@@ -2526,12 +2526,12 @@
       "quote": {
         "ticker": "LLY",
         "symbol": "LLY",
-        "price": 1323.59,
-        "prev_close": 1326.61,
-        "change_pct": -0.22764791460941664,
+        "price": 1323.49,
+        "prev_close": 1331.11,
+        "change_pct": -0.5724545679921187,
         "date": "2026-12-17",
-        "time": "09:45:13",
-        "volume": 207603,
+        "time": "13:31:24",
+        "volume": 1174004,
         "week52_high": 1475.25,
         "week52_low": 850.51
       },
@@ -2555,12 +2555,12 @@
       "quote": {
         "ticker": "LNC",
         "symbol": "LNC",
-        "price": 37.365,
-        "prev_close": 36.195,
-        "change_pct": 3.232490675507672,
+        "price": 37.714,
+        "prev_close": 36.2,
+        "change_pct": 4.182320441988939,
         "date": "2026-12-17",
-        "time": "09:45:04",
-        "volume": 56164,
+        "time": "13:31:02",
+        "volume": 854900,
         "week52_high": 47.67,
         "week52_low": 32.18
       },
@@ -2584,12 +2584,12 @@
       "quote": {
         "ticker": "LOAR",
         "symbol": "LOAR",
-        "price": 77.935,
-        "prev_close": 77.55,
-        "change_pct": 0.49645390070922646,
+        "price": 77.26,
+        "prev_close": 77.53,
+        "change_pct": -0.3482522894363421,
         "date": "2026-12-17",
-        "time": "09:44:55",
-        "volume": 15758,
+        "time": "13:30:38",
+        "volume": 384832,
         "week52_high": 82.49,
         "week52_low": 53.15
       },
@@ -2613,12 +2613,12 @@
       "quote": {
         "ticker": "LRCX",
         "symbol": "LRCX",
-        "price": 194.605,
+        "price": 198.74,
         "prev_close": 184.87,
-        "change_pct": 5.265862497971539,
+        "change_pct": 7.502569373072973,
         "date": "2026-12-17",
-        "time": "09:45:10",
-        "volume": 1519771,
+        "time": "13:31:18",
+        "volume": 5635919,
         "week52_high": 438.5,
         "week52_low": 162.0
       },
@@ -2642,12 +2642,12 @@
       "quote": {
         "ticker": "LUMN",
         "symbol": "LUMN",
-        "price": 4.8,
+        "price": 4.785,
         "prev_close": 4.75,
-        "change_pct": 1.0526315789473648,
+        "change_pct": 0.736842105263161,
         "date": "2026-12-17",
-        "time": "09:45:15",
-        "volume": 510462,
+        "time": "13:31:21",
+        "volume": 4437322,
         "week52_high": 11.3,
         "week52_low": 3.44
       },
@@ -2671,12 +2671,12 @@
       "quote": {
         "ticker": "LUV",
         "symbol": "LUV",
-        "price": 40.76,
-        "prev_close": 41.04,
-        "change_pct": -0.6822612085770009,
+        "price": 41.135,
+        "prev_close": 41.05,
+        "change_pct": 0.20706455542022134,
         "date": "2026-12-17",
-        "time": "09:45:02",
-        "volume": 199196,
+        "time": "13:31:25",
+        "volume": 2593494,
         "week52_high": 55.11,
         "week52_low": 35.73
       },
@@ -2700,12 +2700,12 @@
       "quote": {
         "ticker": "MA",
         "symbol": "MA",
-        "price": 641.135,
-        "prev_close": 642.28,
-        "change_pct": -0.17827115899607365,
+        "price": 644.52,
+        "prev_close": 642.64,
+        "change_pct": 0.29254325905639167,
         "date": "2026-12-17",
-        "time": "09:45:08",
-        "volume": 134524,
+        "time": "13:31:28",
+        "volume": 1140454,
         "week52_high": 682.16,
         "week52_low": 464.52
       },
@@ -2713,7 +2713,7 @@
         "week52High": 682.16,
         "week52Low": 464.52,
         "marketCap": 449940324352,
-        "peRatio": 38.76269649334946
+        "peRatio": 38.96735187424426
       },
       "profile": {
         "company": "Mastercard Incorporated",
@@ -2731,12 +2731,12 @@
       "quote": {
         "ticker": "MBGL",
         "symbol": "MBGL",
-        "price": 24.28,
-        "prev_close": 24.105,
-        "change_pct": 0.725990458411121,
+        "price": 24.435,
+        "prev_close": 24.1,
+        "change_pct": 1.3900414937759222,
         "date": "2026-12-17",
-        "time": "09:45:12",
-        "volume": 96634,
+        "time": "13:31:26",
+        "volume": 962218,
         "week52_high": 26.0,
         "week52_low": 16.95
       },
@@ -2760,12 +2760,12 @@
       "quote": {
         "ticker": "MCK",
         "symbol": "MCK",
-        "price": 1021.72,
-        "prev_close": 1035.8,
-        "change_pct": -1.359335779107929,
+        "price": 1022.51,
+        "prev_close": 1036.58,
+        "change_pct": -1.3573482027436317,
         "date": "2026-12-17",
-        "time": "09:45:17",
-        "volume": 29138,
+        "time": "13:31:16",
+        "volume": 362979,
         "week52_high": 1121.5,
         "week52_low": 723.68
       },
@@ -2789,12 +2789,12 @@
       "quote": {
         "ticker": "MCO",
         "symbol": "MCO",
-        "price": 466.755,
-        "prev_close": 464.04,
-        "change_pct": 0.585078872510985,
+        "price": 466.57,
+        "prev_close": 464.01,
+        "change_pct": 0.5517122475808717,
         "date": "2026-12-17",
-        "time": "09:45:21",
-        "volume": 54997,
+        "time": "13:31:12",
+        "volume": 334373,
         "week52_high": 546.88,
         "week52_low": 402.28
       },
@@ -2802,7 +2802,7 @@
         "week52High": 546.88,
         "week52Low": 402.28,
         "marketCap": 79661187072,
-        "peRatio": 33.435171919770774
+        "peRatio": 33.421919770773634
       },
       "profile": {
         "company": "Moody's Corporation",
@@ -2820,12 +2820,12 @@
       "quote": {
         "ticker": "MDB",
         "symbol": "MDB",
-        "price": 268.815,
+        "price": 271.89,
         "prev_close": 259.25,
-        "change_pct": 3.6894889103182247,
+        "change_pct": 4.875602700096427,
         "date": "2026-12-17",
-        "time": "09:45:17",
-        "volume": 79614,
+        "time": "13:31:28",
+        "volume": 825541,
         "week52_high": 473.1,
         "week52_low": 215.68
       },
@@ -2849,12 +2849,12 @@
       "quote": {
         "ticker": "MDT",
         "symbol": "MDT",
-        "price": 94.24,
-        "prev_close": 94.47,
-        "change_pct": -0.24346353339684979,
+        "price": 94.285,
+        "prev_close": 94.45,
+        "change_pct": -0.17469560614082186,
         "date": "2026-12-17",
-        "time": "09:45:19",
-        "volume": 341691,
+        "time": "13:31:25",
+        "volume": 3257663,
         "week52_high": 106.2,
         "week52_low": 73.31
       },
@@ -2878,12 +2878,12 @@
       "quote": {
         "ticker": "MELI",
         "symbol": "MELI",
-        "price": 1418.545,
+        "price": 1450.79,
         "prev_close": 1418.38,
-        "change_pct": 0.011632989748865862,
+        "change_pct": 2.285001198550449,
         "date": "2026-12-17",
-        "time": "09:45:04",
-        "volume": 32121,
+        "time": "13:31:28",
+        "volume": 297338,
         "week52_high": 2342.0,
         "week52_low": 1333.54
       },
@@ -2891,7 +2891,7 @@
         "week52High": 2342.0,
         "week52Low": 1333.54,
         "marketCap": 93040484352,
-        "peRatio": 35.948935631018756
+        "peRatio": 36.766092245311704
       },
       "profile": {
         "company": "MercadoLibre, Inc.",
@@ -2909,12 +2909,12 @@
       "quote": {
         "ticker": "MET",
         "symbol": "MET",
-        "price": 86.93,
+        "price": 88.88,
         "prev_close": 85.99,
-        "change_pct": 1.0931503663216793,
+        "change_pct": 3.3608559134783125,
         "date": "2026-12-17",
-        "time": "09:45:14",
-        "volume": 465265,
+        "time": "13:31:07",
+        "volume": 2282745,
         "week52_high": 106.72,
         "week52_low": 67.33
       },
@@ -2938,12 +2938,12 @@
       "quote": {
         "ticker": "META",
         "symbol": "META",
-        "price": 702.0,
+        "price": 708.43,
         "prev_close": 677.91,
-        "change_pct": 3.553569057839541,
+        "change_pct": 4.5020725465032205,
         "date": "2026-12-17",
-        "time": "09:45:21",
-        "volume": 1981962,
+        "time": "13:31:31",
+        "volume": 10038971,
         "week52_high": 779.82,
         "week52_low": 520.26
       },
@@ -2951,7 +2951,7 @@
         "week52High": 779.82,
         "week52Low": 520.26,
         "marketCap": 1713511989248,
-        "peRatio": 29.88505747126437
+        "peRatio": 30.15879097488293
       },
       "profile": {
         "company": "Meta Platforms, Inc.",
@@ -2969,12 +2969,12 @@
       "quote": {
         "ticker": "MKSI",
         "symbol": "MKSI",
-        "price": 216.17,
+        "price": 217.5,
         "prev_close": 205.33,
-        "change_pct": 5.279306482248076,
+        "change_pct": 5.927044270199185,
         "date": "2026-12-17",
-        "time": "09:45:21",
-        "volume": 52689,
+        "time": "13:31:24",
+        "volume": 628425,
         "week52_high": 447.62,
         "week52_low": 153.55
       },
@@ -2998,12 +2998,12 @@
       "quote": {
         "ticker": "MRK",
         "symbol": "MRK",
-        "price": 137.43,
-        "prev_close": 134.17,
-        "change_pct": 2.429753298054721,
+        "price": 138.4,
+        "prev_close": 134.27,
+        "change_pct": 3.0758918596857043,
         "date": "2026-12-17",
-        "time": "09:45:21",
-        "volume": 3361821,
+        "time": "13:31:29",
+        "volume": 8097112,
         "week52_high": 156.92,
         "week52_low": 98.86
       },
@@ -3027,12 +3027,12 @@
       "quote": {
         "ticker": "MRVL",
         "symbol": "MRVL",
-        "price": 167.0,
+        "price": 174.657,
         "prev_close": 159.15,
-        "change_pct": 4.932453660069113,
+        "change_pct": 9.743638077285583,
         "date": "2026-12-17",
-        "time": "09:45:22",
-        "volume": 4106186,
+        "time": "13:31:26",
+        "volume": 17888451,
         "week52_high": 329.88,
         "week52_low": 70.69
       },
@@ -3056,12 +3056,12 @@
       "quote": {
         "ticker": "MSFT",
         "symbol": "MSFT",
-        "price": 435.195,
+        "price": 441.16,
         "prev_close": 422.29,
-        "change_pct": 3.055956806933617,
+        "change_pct": 4.468493215562766,
         "date": "2026-12-17",
-        "time": "09:45:23",
-        "volume": 3005000,
+        "time": "13:31:31",
+        "volume": 14843539,
         "week52_high": 559.15,
         "week52_low": 349.2
       },
@@ -3069,7 +3069,7 @@
         "week52High": 559.15,
         "week52Low": 349.2,
         "marketCap": 3155936149504,
-        "peRatio": 27.25078271759549
+        "peRatio": 27.624295554164057
       },
       "profile": {
         "company": "Microsoft Corporation",
@@ -3087,12 +3087,12 @@
       "quote": {
         "ticker": "MTSI",
         "symbol": "MTSI",
-        "price": 259.9,
+        "price": 269.55,
         "prev_close": 247.8,
-        "change_pct": 4.882970137207411,
+        "change_pct": 8.7772397094431,
         "date": "2026-12-17",
-        "time": "09:45:24",
-        "volume": 84199,
+        "time": "13:31:13",
+        "volume": 421026,
         "week52_high": 418.9,
         "week52_low": 163.89
       },
@@ -3116,12 +3116,12 @@
       "quote": {
         "ticker": "MU",
         "symbol": "MU",
-        "price": 816.34,
+        "price": 837.745,
         "prev_close": 801.79,
-        "change_pct": 1.814689631948524,
+        "change_pct": 4.484341286371748,
         "date": "2026-12-17",
-        "time": "09:45:25",
-        "volume": 7649696,
+        "time": "13:31:32",
+        "volume": 24819017,
         "week52_high": 1255.0,
         "week52_low": 245.0
       },
@@ -3145,12 +3145,12 @@
       "quote": {
         "ticker": "NEE",
         "symbol": "NEE",
-        "price": 80.27,
-        "prev_close": 80.05,
-        "change_pct": 0.2748282323547768,
+        "price": 80.829,
+        "prev_close": 80.09,
+        "change_pct": 0.9227119490572983,
         "date": "2026-12-17",
-        "time": "09:45:22",
-        "volume": 473800,
+        "time": "13:31:29",
+        "volume": 3990093,
         "week52_high": 98.75,
         "week52_low": 74.41
       },
@@ -3174,12 +3174,12 @@
       "quote": {
         "ticker": "NFLX",
         "symbol": "NFLX",
-        "price": 59.525,
+        "price": 60.265,
         "prev_close": 59.6,
-        "change_pct": -0.1258389261745014,
+        "change_pct": 1.1157718120805353,
         "date": "2026-12-17",
-        "time": "09:45:23",
-        "volume": 3570835,
+        "time": "13:31:31",
+        "volume": 21680482,
         "week52_high": 108.95,
         "week52_low": 56.56
       },
@@ -3187,7 +3187,7 @@
         "week52High": 108.95,
         "week52Low": 56.56,
         "marketCap": 389246222336,
-        "peRatio": 19.201612903225804
+        "peRatio": 19.440322580645162
       },
       "profile": {
         "company": "Netflix, Inc.",
@@ -3205,12 +3205,12 @@
       "quote": {
         "ticker": "NOC",
         "symbol": "NOC",
-        "price": 546.22,
-        "prev_close": 544.841,
-        "change_pct": 0.2531013635170663,
+        "price": 544.998,
+        "prev_close": 544.36,
+        "change_pct": 0.1172018517157825,
         "date": "2026-12-17",
-        "time": "09:45:11",
-        "volume": 22973,
+        "time": "13:30:38",
+        "volume": 269541,
         "week52_high": 774.0,
         "week52_low": 470.06
       },
@@ -3234,12 +3234,12 @@
       "quote": {
         "ticker": "NRG",
         "symbol": "NRG",
-        "price": 106.3,
-        "prev_close": 103.77,
-        "change_pct": 2.4380842247277648,
+        "price": 106.95,
+        "prev_close": 103.8,
+        "change_pct": 3.0346820809248607,
         "date": "2026-12-17",
-        "time": "09:45:16",
-        "volume": 126537,
+        "time": "13:31:14",
+        "volume": 1235429,
         "week52_high": 189.96,
         "week52_low": 79.65
       },
@@ -3263,12 +3263,12 @@
       "quote": {
         "ticker": "NUE",
         "symbol": "NUE",
-        "price": 248.66,
-        "prev_close": 243.6,
-        "change_pct": 2.077175697865354,
+        "price": 250.865,
+        "prev_close": 243.66,
+        "change_pct": 2.956989247311833,
         "date": "2026-12-17",
-        "time": "09:45:21",
-        "volume": 156699,
+        "time": "13:31:00",
+        "volume": 979817,
         "week52_high": 287.7,
         "week52_low": 155.0
       },
@@ -3292,12 +3292,12 @@
       "quote": {
         "ticker": "NVDA",
         "symbol": "NVDA",
-        "price": 133.9,
+        "price": 138.01,
         "prev_close": 123.28,
-        "change_pct": 8.614536015574306,
+        "change_pct": 11.948410123296552,
         "date": "2026-12-17",
-        "time": "09:45:21",
-        "volume": 74667232,
+        "time": "13:31:34",
+        "volume": 234351344,
         "week52_high": 243.37,
         "week52_low": 118.25
       },
@@ -3305,7 +3305,7 @@
         "week52High": 243.37,
         "week52Low": 118.25,
         "marketCap": 5062002737152,
-        "peRatio": 27.382413087934562
+        "peRatio": 28.222903885480573
       },
       "profile": {
         "company": "NVIDIA Corporation",
@@ -3326,12 +3326,12 @@
       "quote": {
         "ticker": "NVO",
         "symbol": "NVO",
-        "price": 39.67,
-        "prev_close": 39.5956,
-        "change_pct": 0.18789966561942298,
+        "price": 40.135,
+        "prev_close": 39.61,
+        "change_pct": 1.3254228730118622,
         "date": "2026-12-17",
-        "time": "09:45:24",
-        "volume": 645094,
+        "time": "13:31:35",
+        "volume": 3687153,
         "week52_high": 64.16,
         "week52_low": 35.12
       },
@@ -3355,12 +3355,12 @@
       "quote": {
         "ticker": "NVS",
         "symbol": "NVS",
-        "price": 148.02,
-        "prev_close": 148.37,
-        "change_pct": -0.23589674462492033,
+        "price": 149.27,
+        "prev_close": 148.38,
+        "change_pct": 0.5998112953228297,
         "date": "2026-12-17",
-        "time": "09:45:19",
-        "volume": 151992,
+        "time": "13:31:31",
+        "volume": 860153,
         "week52_high": 170.46,
         "week52_low": 134.82
       },
@@ -3384,12 +3384,12 @@
       "quote": {
         "ticker": "ORCL",
         "symbol": "ORCL",
-        "price": 118.42,
+        "price": 120.32,
         "prev_close": 112.42,
-        "change_pct": 5.337128624799858,
+        "change_pct": 7.027219355986472,
         "date": "2026-12-17",
-        "time": "09:45:24",
-        "volume": 5621127,
+        "time": "13:31:35",
+        "volume": 27135687,
         "week52_high": 250.25,
         "week52_low": 92.27
       },
@@ -3413,12 +3413,12 @@
       "quote": {
         "ticker": "ORLY",
         "symbol": "ORLY",
-        "price": 86.12,
+        "price": 86.825,
         "prev_close": 85.93,
-        "change_pct": 0.2211102059816103,
+        "change_pct": 1.0415454439660141,
         "date": "2026-12-17",
-        "time": "09:45:17",
-        "volume": 643185,
+        "time": "13:31:27",
+        "volume": 2369530,
         "week52_high": 102.11,
         "week52_low": 82.59
       },
@@ -3426,7 +3426,7 @@
         "week52High": 102.11,
         "week52Low": 82.59,
         "marketCap": 78088298496,
-        "peRatio": 28.996632996632997
+        "peRatio": 29.234006734006734
       },
       "profile": {
         "company": "O'Reilly Automotive, Inc.",
@@ -3444,12 +3444,12 @@
       "quote": {
         "ticker": "OXY",
         "symbol": "OXY",
-        "price": 49.12,
-        "prev_close": 48.33,
-        "change_pct": 1.634595489344091,
+        "price": 49.295,
+        "prev_close": 48.34,
+        "change_pct": 1.9755895738518787,
         "date": "2026-12-17",
-        "time": "09:45:28",
-        "volume": 1139540,
+        "time": "13:31:30",
+        "volume": 4229474,
         "week52_high": 67.45,
         "week52_low": 39.45
       },
@@ -3457,7 +3457,7 @@
         "week52High": 67.45,
         "week52Low": 39.45,
         "marketCap": 56645627904,
-        "peRatio": 36.38518518518518
+        "peRatio": 36.51481481481481
       },
       "profile": {
         "company": "Occidental Petroleum Corporation",
@@ -3475,12 +3475,12 @@
       "quote": {
         "ticker": "PEP",
         "symbol": "PEP",
-        "price": 135.97,
+        "price": 136.56,
         "prev_close": 136.1,
-        "change_pct": -0.09551800146950438,
+        "change_pct": 0.3379867744305716,
         "date": "2026-12-17",
-        "time": "09:45:24",
-        "volume": 388939,
+        "time": "13:31:26",
+        "volume": 2442248,
         "week52_high": 171.48,
         "week52_low": 123.47
       },
@@ -3504,12 +3504,12 @@
       "quote": {
         "ticker": "PFE",
         "symbol": "PFE",
-        "price": 25.535,
-        "prev_close": 25.48,
-        "change_pct": 0.21585557299842903,
+        "price": 25.865,
+        "prev_close": 25.5,
+        "change_pct": 1.4313725490196016,
         "date": "2026-12-17",
-        "time": "09:45:29",
-        "volume": 3444903,
+        "time": "13:31:33",
+        "volume": 22080622,
         "week52_high": 31.44,
         "week52_low": 23.62
       },
@@ -3533,12 +3533,12 @@
       "quote": {
         "ticker": "PGR",
         "symbol": "PGR",
-        "price": 224.355,
-        "prev_close": 223.22,
-        "change_pct": 0.5084669832452249,
+        "price": 225.71,
+        "prev_close": 223.17,
+        "change_pct": 1.138145808128342,
         "date": "2026-12-17",
-        "time": "09:45:27",
-        "volume": 126703,
+        "time": "13:31:37",
+        "volume": 809215,
         "week52_high": 241.02,
         "week52_low": 189.2
       },
@@ -3546,7 +3546,7 @@
         "week52High": 241.02,
         "week52Low": 189.2,
         "marketCap": 117400117248,
-        "peRatio": 11.666926677067082
+        "peRatio": 11.737389495579823
       },
       "profile": {
         "company": "The Progressive Corporation",
@@ -3564,12 +3564,12 @@
       "quote": {
         "ticker": "PHM",
         "symbol": "PHM",
-        "price": 112.51,
-        "prev_close": 114.705,
-        "change_pct": -1.9136044636240732,
+        "price": 115.59,
+        "prev_close": 114.7,
+        "change_pct": 0.7759372275501313,
         "date": "2026-12-17",
-        "time": "09:45:26",
-        "volume": 115221,
+        "time": "13:31:36",
+        "volume": 800158,
         "week52_high": 144.5,
         "week52_low": 107.16
       },
@@ -3593,12 +3593,12 @@
       "quote": {
         "ticker": "PLD",
         "symbol": "PLD",
-        "price": 126.4,
-        "prev_close": 125.6,
-        "change_pct": 0.6369426751592447,
+        "price": 128.69,
+        "prev_close": 125.66,
+        "change_pct": 2.4112685023078155,
         "date": "2026-12-17",
-        "time": "09:45:26",
-        "volume": 204727,
+        "time": "13:31:05",
+        "volume": 1811711,
         "week52_high": 153.35,
         "week52_low": 122.18
       },
@@ -3606,7 +3606,7 @@
         "week52High": 153.35,
         "week52Low": 122.18,
         "marketCap": 132469981184,
-        "peRatio": 35.406162464986
+        "peRatio": 36.04761904761905
       },
       "profile": {
         "company": "Prologis, Inc.",
@@ -3627,12 +3627,12 @@
       "quote": {
         "ticker": "PLTR",
         "symbol": "PLTR",
-        "price": 189.15,
+        "price": 193.085,
         "prev_close": 182.96,
-        "change_pct": 3.383253170091822,
+        "change_pct": 5.533996501967644,
         "date": "2026-12-17",
-        "time": "09:45:32",
-        "volume": 1780801,
+        "time": "13:31:32",
+        "volume": 9180999,
         "week52_high": 212.94,
         "week52_low": 106.37
       },
@@ -3656,12 +3656,12 @@
       "quote": {
         "ticker": "PM",
         "symbol": "PM",
-        "price": 178.315,
-        "prev_close": 177.05,
-        "change_pct": 0.7144874329285434,
+        "price": 178.74,
+        "prev_close": 177.11,
+        "change_pct": 0.920331997063969,
         "date": "2026-12-17",
-        "time": "09:45:31",
-        "volume": 242354,
+        "time": "13:31:38",
+        "volume": 2198268,
         "week52_high": 214.35,
         "week52_low": 151.63
       },
@@ -3685,12 +3685,12 @@
       "quote": {
         "ticker": "POWR",
         "symbol": "POWR",
-        "price": 23.63,
-        "prev_close": 23.265,
-        "change_pct": 1.5688802922845408,
+        "price": 23.81,
+        "prev_close": 23.26,
+        "change_pct": 2.3645743766121976,
         "date": "2026-12-17",
-        "time": "09:45:28",
-        "volume": 9453,
+        "time": "13:29:02",
+        "volume": 185005,
         "week52_high": 28.44,
         "week52_low": 22.95
       },
@@ -3714,12 +3714,12 @@
       "quote": {
         "ticker": "PPL",
         "symbol": "PPL",
-        "price": 32.435,
-        "prev_close": 32.415,
-        "change_pct": 0.061699830325476254,
+        "price": 32.59,
+        "prev_close": 32.43,
+        "change_pct": 0.4933703361085529,
         "date": "2026-12-17",
-        "time": "09:45:04",
-        "volume": 1032140,
+        "time": "13:31:30",
+        "volume": 4508049,
         "week52_high": 40.11,
         "week52_low": 31.56
       },
@@ -3743,12 +3743,12 @@
       "quote": {
         "ticker": "PWR",
         "symbol": "PWR",
-        "price": 637.137,
-        "prev_close": 605.65,
-        "change_pct": 5.19887723932964,
+        "price": 648.92,
+        "prev_close": 606.01,
+        "change_pct": 7.080741241893692,
         "date": "2026-12-17",
-        "time": "09:45:28",
-        "volume": 140554,
+        "time": "13:31:30",
+        "volume": 690141,
         "week52_high": 788.75,
         "week52_low": 408.36
       },
@@ -3772,12 +3772,12 @@
       "quote": {
         "ticker": "QCOM",
         "symbol": "QCOM",
-        "price": 164.92,
+        "price": 166.69,
         "prev_close": 157.21,
-        "change_pct": 4.904268176324647,
+        "change_pct": 6.0301507537688375,
         "date": "2026-12-17",
-        "time": "09:45:33",
-        "volume": 826674,
+        "time": "13:31:35",
+        "volume": 4056279,
         "week52_high": 259.92,
         "week52_low": 121.99
       },
@@ -3801,12 +3801,12 @@
       "quote": {
         "ticker": "QQQ",
         "symbol": "QQQ",
-        "price": 655.185,
+        "price": 665.36,
         "prev_close": 638.94,
-        "change_pct": 2.542492252793672,
+        "change_pct": 4.134973549942085,
         "date": "2026-12-17",
-        "time": "09:45:34",
-        "volume": 6293626,
+        "time": "13:31:38",
+        "volume": 31237918,
         "week52_high": 762.86,
         "week52_low": 555.6
       },
@@ -3830,12 +3830,12 @@
       "quote": {
         "ticker": "QSR",
         "symbol": "QSR",
-        "price": 77.38,
-        "prev_close": 77.136,
-        "change_pct": 0.31632441402198685,
+        "price": 77.5,
+        "prev_close": 77.15,
+        "change_pct": 0.4536616979909194,
         "date": "2026-12-17",
-        "time": "09:45:27",
-        "volume": 134517,
+        "time": "13:31:01",
+        "volume": 1102079,
         "week52_high": 81.96,
         "week52_low": 65.425
       },
@@ -3843,7 +3843,7 @@
         "week52High": 81.96,
         "week52Low": 65.425,
         "marketCap": 28095188992,
-        "peRatio": 29.422053231939163
+        "peRatio": 29.46768060836502
       },
       "profile": {
         "company": "Restaurant Brands International Inc.",
@@ -3861,12 +3861,12 @@
       "quote": {
         "ticker": "RACE",
         "symbol": "RACE",
-        "price": 386.68,
-        "prev_close": 386.74,
-        "change_pct": -0.015514299012256882,
+        "price": 390.02,
+        "prev_close": 386.82,
+        "change_pct": 0.8272581562483814,
         "date": "2026-12-17",
-        "time": "09:45:35",
-        "volume": 28982,
+        "time": "13:30:06",
+        "volume": 154223,
         "week52_high": 437.15,
         "week52_low": 312.51
       },
@@ -3890,12 +3890,12 @@
       "quote": {
         "ticker": "RBLX",
         "symbol": "RBLX",
-        "price": 70.07,
-        "prev_close": 69.45,
-        "change_pct": 0.892728581713449,
+        "price": 72.175,
+        "prev_close": 69.46,
+        "change_pct": 3.908724445724163,
         "date": "2026-12-17",
-        "time": "09:45:34",
-        "volume": 332261,
+        "time": "13:31:30",
+        "volume": 4568385,
         "week52_high": 91.09,
         "week52_low": 33.88
       },
@@ -3919,12 +3919,12 @@
       "quote": {
         "ticker": "REGN",
         "symbol": "REGN",
-        "price": 1028.49,
+        "price": 1028.87,
         "prev_close": 1022.52,
-        "change_pct": 0.5838516606032182,
+        "change_pct": 0.6210147478777832,
         "date": "2026-12-17",
-        "time": "09:45:33",
-        "volume": 37268,
+        "time": "13:31:11",
+        "volume": 305649,
         "week52_high": 1068.0,
         "week52_low": 591.52
       },
@@ -3948,12 +3948,12 @@
       "quote": {
         "ticker": "ROBO",
         "symbol": "ROBO",
-        "price": 69.43,
-        "prev_close": 67.905,
-        "change_pct": 2.245784551947582,
+        "price": 70.615,
+        "prev_close": 67.69,
+        "change_pct": 4.321170039887719,
         "date": "2026-12-17",
-        "time": "09:45:11",
-        "volume": 26195,
+        "time": "13:31:10",
+        "volume": 158686,
         "week52_high": 90.51,
         "week52_low": 62.122
       },
@@ -3977,12 +3977,12 @@
       "quote": {
         "ticker": "ROP",
         "symbol": "ROP",
-        "price": 442.365,
+        "price": 451.11,
         "prev_close": 445.35,
-        "change_pct": -0.6702593465813436,
+        "change_pct": 1.2933647692825847,
         "date": "2026-12-17",
-        "time": "09:45:36",
-        "volume": 23674,
+        "time": "13:30:39",
+        "volume": 204982,
         "week52_high": 507.24,
         "week52_low": 305.96
       },
@@ -3990,7 +3990,7 @@
         "week52High": 507.24,
         "week52Low": 305.96,
         "marketCap": 36374581248,
-        "peRatio": 27.630543410368517
+        "peRatio": 28.176764522173638
       },
       "profile": {
         "company": "Roper Technologies, Inc.",
@@ -4008,12 +4008,12 @@
       "quote": {
         "ticker": "RSP",
         "symbol": "RSP",
-        "price": 210.24,
-        "prev_close": 208.95,
-        "change_pct": 0.6173725771715819,
+        "price": 212.305,
+        "prev_close": 208.96,
+        "change_pct": 1.6007848392036748,
         "date": "2026-12-17",
-        "time": "09:45:29",
-        "volume": 1307373,
+        "time": "13:31:25",
+        "volume": 6071415,
         "week52_high": 224.2,
         "week52_low": 187.36
       },
@@ -4037,12 +4037,12 @@
       "quote": {
         "ticker": "RTX",
         "symbol": "RTX",
-        "price": 196.13,
+        "price": 196.845,
         "prev_close": 196.61,
-        "change_pct": -0.24413814149840707,
+        "change_pct": 0.11952596510858308,
         "date": "2026-12-17",
-        "time": "09:45:34",
-        "volume": 131496,
+        "time": "13:31:26",
+        "volume": 1371992,
         "week52_high": 226.88,
         "week52_low": 170.78
       },
@@ -4066,12 +4066,12 @@
       "quote": {
         "ticker": "SCHW",
         "symbol": "SCHW",
-        "price": 90.9,
+        "price": 91.965,
         "prev_close": 89.52,
-        "change_pct": 1.5415549597855338,
+        "change_pct": 2.7312332439678366,
         "date": "2026-12-17",
-        "time": "09:45:38",
-        "volume": 428940,
+        "time": "13:31:36",
+        "volume": 3442836,
         "week52_high": 114.53,
         "week52_low": 83.96
       },
@@ -4095,12 +4095,12 @@
       "quote": {
         "ticker": "SGOV",
         "symbol": "SGOV",
-        "price": 100.59,
+        "price": 100.58,
         "prev_close": 100.58,
-        "change_pct": 0.009942334460136325,
+        "change_pct": 0.0,
         "date": "2026-12-17",
-        "time": "09:45:36",
-        "volume": 3962898,
+        "time": "13:31:42",
+        "volume": 21733380,
         "week52_high": 100.74,
         "week52_low": 100.27
       },
@@ -4127,12 +4127,12 @@
       "quote": {
         "ticker": "SHEL",
         "symbol": "SHEL",
-        "price": 90.96,
-        "prev_close": 89.375,
-        "change_pct": 1.7734265734265664,
+        "price": 92.07,
+        "prev_close": 89.39,
+        "change_pct": 2.9980982212775396,
         "date": "2026-12-17",
-        "time": "09:45:36",
-        "volume": 1426326,
+        "time": "13:31:41",
+        "volume": 3363475,
         "week52_high": 109.37,
         "week52_low": 68.625
       },
@@ -4156,12 +4156,12 @@
       "quote": {
         "ticker": "SITM",
         "symbol": "SITM",
-        "price": 168.19,
+        "price": 177.12,
         "prev_close": 155.24,
-        "change_pct": 8.341922185003856,
+        "change_pct": 14.094305591342435,
         "date": "2026-12-17",
-        "time": "09:45:38",
-        "volume": 125200,
+        "time": "13:31:40",
+        "volume": 1112330,
         "week52_high": 300.603,
         "week52_low": 101.737
       },
@@ -4185,12 +4185,12 @@
       "quote": {
         "ticker": "SJM",
         "symbol": "SJM",
-        "price": 123.895,
-        "prev_close": 124.31,
-        "change_pct": -0.3338428123240337,
+        "price": 123.07,
+        "prev_close": 124.34,
+        "change_pct": -1.0213929548013594,
         "date": "2026-12-17",
-        "time": "09:45:36",
-        "volume": 28011,
+        "time": "13:31:26",
+        "volume": 265537,
         "week52_high": 138.68,
         "week52_low": 88.25
       },
@@ -4214,12 +4214,12 @@
       "quote": {
         "ticker": "SMH",
         "symbol": "SMH",
-        "price": 454.46,
+        "price": 464.74,
         "prev_close": 432.29,
-        "change_pct": 5.128501700247509,
+        "change_pct": 7.506534964954079,
         "date": "2026-12-17",
-        "time": "09:45:40",
-        "volume": 1196664,
+        "time": "13:31:44",
+        "volume": 7725686,
         "week52_high": 671.83,
         "week52_low": 345.83
       },
@@ -4243,12 +4243,12 @@
       "quote": {
         "ticker": "SNY",
         "symbol": "SNY",
-        "price": 51.575,
+        "price": 51.705,
         "prev_close": 51.84,
-        "change_pct": -0.5111882716049393,
+        "change_pct": -0.2604166666666765,
         "date": "2026-12-17",
-        "time": "09:45:33",
-        "volume": 211170,
+        "time": "13:31:46",
+        "volume": 1395348,
         "week52_high": 55.19,
         "week52_low": 39.07
       },
@@ -4272,12 +4272,12 @@
       "quote": {
         "ticker": "SOLS",
         "symbol": "SOLS",
-        "price": 72.205,
+        "price": 73.04,
         "prev_close": 70.59,
-        "change_pct": 2.287859470179905,
+        "change_pct": 3.470746564669221,
         "date": "2026-12-17",
-        "time": "09:45:34",
-        "volume": 79926,
+        "time": "13:30:27",
+        "volume": 816578,
         "week52_high": 90.8,
         "week52_low": 47.3
       },
@@ -4301,12 +4301,12 @@
       "quote": {
         "ticker": "SON",
         "symbol": "SON",
-        "price": 43.29,
-        "prev_close": 43.95,
-        "change_pct": -1.5017064846416466,
+        "price": 43.44,
+        "prev_close": 43.94,
+        "change_pct": -1.137915339098771,
         "date": "2026-12-17",
-        "time": "09:43:53",
-        "volume": 35456,
+        "time": "13:31:36",
+        "volume": 374923,
         "week52_high": 60.67,
         "week52_low": 42.69
       },
@@ -4330,12 +4330,12 @@
       "quote": {
         "ticker": "SPCX",
         "symbol": "SPCX",
-        "price": 150.37,
+        "price": 150.925,
         "prev_close": 147.21,
-        "change_pct": 2.1465933020854537,
+        "change_pct": 2.5236057333061632,
         "date": "2026-12-17",
-        "time": "09:45:42",
-        "volume": 17140497,
+        "time": "13:31:45",
+        "volume": 66463591,
         "week52_high": 225.64,
         "week52_low": 104.83
       },
@@ -4359,12 +4359,12 @@
       "quote": {
         "ticker": "SPG",
         "symbol": "SPG",
-        "price": 218.655,
-        "prev_close": 218.74,
-        "change_pct": -0.038858919264884315,
+        "price": 220.95,
+        "prev_close": 218.79,
+        "change_pct": 0.9872480460715739,
         "date": "2026-12-17",
-        "time": "09:45:40",
-        "volume": 55848,
+        "time": "13:31:27",
+        "volume": 587463,
         "week52_high": 238.5,
         "week52_low": 177.88
       },
@@ -4388,12 +4388,12 @@
       "quote": {
         "ticker": "SPGI",
         "symbol": "SPGI",
-        "price": 452.48,
+        "price": 452.26,
         "prev_close": 448.22,
-        "change_pct": 0.9504261300254317,
+        "change_pct": 0.9013430904466475,
         "date": "2026-12-17",
-        "time": "09:45:36",
-        "volume": 121634,
+        "time": "13:31:42",
+        "volume": 775666,
         "week52_high": 522.469,
         "week52_low": 361.031
       },
@@ -4401,7 +4401,7 @@
         "week52High": 522.469,
         "week52Low": 361.031,
         "marketCap": 130512855040,
-        "peRatio": 30.82288828337875
+        "peRatio": 30.80790190735695
       },
       "profile": {
         "company": "S&P Global Inc.",
@@ -4419,12 +4419,12 @@
       "quote": {
         "ticker": "STX",
         "symbol": "STX",
-        "price": 617.4,
+        "price": 624.66,
         "prev_close": 567.56,
-        "change_pct": 8.781450419338931,
+        "change_pct": 10.060610331947288,
         "date": "2026-12-17",
-        "time": "09:45:39",
-        "volume": 571613,
+        "time": "13:31:46",
+        "volume": 2817568,
         "week52_high": 1145.0,
         "week52_low": 274.27
       },
@@ -4448,12 +4448,12 @@
       "quote": {
         "ticker": "STZ",
         "symbol": "STZ",
-        "price": 136.225,
-        "prev_close": 137.99,
-        "change_pct": -1.2790781940720448,
+        "price": 136.94,
+        "prev_close": 137.92,
+        "change_pct": -0.7105568445475565,
         "date": "2026-12-17",
-        "time": "09:45:41",
-        "volume": 87422,
+        "time": "13:31:45",
+        "volume": 1133434,
         "week52_high": 168.6,
         "week52_low": 110.6
       },
@@ -4461,7 +4461,7 @@
         "week52High": 168.6,
         "week52Low": 110.6,
         "marketCap": 26862960640,
-        "peRatio": 14.175338189386057
+        "peRatio": 14.249739854318419
       },
       "profile": {
         "company": "Constellation Brands, Inc.",
@@ -4479,12 +4479,12 @@
       "quote": {
         "ticker": "SWK",
         "symbol": "SWK",
-        "price": 96.8,
-        "prev_close": 96.625,
-        "change_pct": 0.18111254851228684,
+        "price": 97.16,
+        "prev_close": 96.64,
+        "change_pct": 0.5380794701986714,
         "date": "2026-12-17",
-        "time": "09:45:34",
-        "volume": 98594,
+        "time": "13:31:34",
+        "volume": 660211,
         "week52_high": 122.68,
         "week52_low": 65.76
       },
@@ -4508,12 +4508,12 @@
       "quote": {
         "ticker": "TDG",
         "symbol": "TDG",
-        "price": 1239.78,
-        "prev_close": 1235.665,
-        "change_pct": 0.3330190626100124,
+        "price": 1249.05,
+        "prev_close": 1236.03,
+        "change_pct": 1.053372490958956,
         "date": "2026-12-17",
-        "time": "09:45:36",
-        "volume": 8650,
+        "time": "13:31:44",
+        "volume": 90267,
         "week52_high": 1463.03,
         "week52_low": 1071.25
       },
@@ -4521,7 +4521,7 @@
         "week52High": 1463.03,
         "week52Low": 1071.25,
         "marketCap": 64841818112,
-        "peRatio": 39.838688946015424
+        "peRatio": 40.13656812339331
       },
       "profile": {
         "company": "TransDigm Group Incorporated",
@@ -4539,12 +4539,12 @@
       "quote": {
         "ticker": "TFC",
         "symbol": "TFC",
-        "price": 41.17,
-        "prev_close": 40.805,
-        "change_pct": 0.8944982232569587,
+        "price": 42.02,
+        "prev_close": 40.81,
+        "change_pct": 2.9649595687331556,
         "date": "2026-12-17",
-        "time": "09:45:44",
-        "volume": 455268,
+        "time": "13:31:43",
+        "volume": 6435492,
         "week52_high": 56.2,
         "week52_low": 39.75
       },
@@ -4568,12 +4568,12 @@
       "quote": {
         "ticker": "TFLO",
         "symbol": "TFLO",
-        "price": 50.61,
-        "prev_close": 50.605,
-        "change_pct": 0.009880446596191202,
+        "price": 50.606,
+        "prev_close": 50.61,
+        "change_pct": -0.007903576368302278,
         "date": "2026-12-17",
-        "time": "09:45:12",
-        "volume": 96476,
+        "time": "13:31:29",
+        "volume": 2530282,
         "week52_high": 50.71,
         "week52_low": 50.39
       },
@@ -4597,12 +4597,12 @@
       "quote": {
         "ticker": "TGT",
         "symbol": "TGT",
-        "price": 160.92,
+        "price": 162.33,
         "prev_close": 162.37,
-        "change_pct": -0.8930221099956993,
+        "change_pct": -0.024635092689531343,
         "date": "2026-12-17",
-        "time": "09:45:31",
-        "volume": 142442,
+        "time": "13:31:47",
+        "volume": 1095074,
         "week52_high": 180.86,
         "week52_low": 93.77
       },
@@ -4610,7 +4610,7 @@
         "week52High": 180.86,
         "week52Low": 93.77,
         "marketCap": 58536112128,
-        "peRatio": 19.793357933579333
+        "peRatio": 19.966789667896677
       },
       "profile": {
         "company": "Target Corporation",
@@ -4628,12 +4628,12 @@
       "quote": {
         "ticker": "TJX",
         "symbol": "TJX",
-        "price": 137.62,
-        "prev_close": 139.83,
-        "change_pct": -1.580490595723384,
+        "price": 138.33,
+        "prev_close": 139.82,
+        "change_pct": -1.0656558432269922,
         "date": "2026-12-17",
-        "time": "09:45:37",
-        "volume": 409910,
+        "time": "13:31:37",
+        "volume": 3332350,
         "week52_high": 170.0,
         "week52_low": 122.78
       },
@@ -4657,12 +4657,12 @@
       "quote": {
         "ticker": "TMO",
         "symbol": "TMO",
-        "price": 703.62,
-        "prev_close": 698.11,
-        "change_pct": 0.7892738966638483,
+        "price": 705.695,
+        "prev_close": 698.45,
+        "change_pct": 1.0372968716443558,
         "date": "2026-12-17",
-        "time": "09:45:41",
-        "volume": 170963,
+        "time": "13:31:27",
+        "volume": 852823,
         "week52_high": 727.56,
         "week52_low": 435.27
       },
@@ -4686,12 +4686,12 @@
       "quote": {
         "ticker": "TMUS",
         "symbol": "TMUS",
-        "price": 153.77,
+        "price": 156.94,
         "prev_close": 154.07,
-        "change_pct": -0.1947166872200837,
+        "change_pct": 1.8627896410722429,
         "date": "2026-12-17",
-        "time": "09:45:32",
-        "volume": 188510,
+        "time": "13:31:30",
+        "volume": 1723594,
         "week52_high": 224.75,
         "week52_low": 143.75
       },
@@ -4715,12 +4715,12 @@
       "quote": {
         "ticker": "TPL",
         "symbol": "TPL",
-        "price": 264.825,
-        "prev_close": 260.4,
-        "change_pct": 1.6993087557603732,
+        "price": 274.565,
+        "prev_close": 260.48,
+        "change_pct": 5.407324938574931,
         "date": "2026-12-17",
-        "time": "09:45:41",
-        "volume": 25381,
+        "time": "13:29:39",
+        "volume": 197101,
         "week52_high": 547.2,
         "week52_low": 245.26
       },
@@ -4744,12 +4744,12 @@
       "quote": {
         "ticker": "TRV",
         "symbol": "TRV",
-        "price": 373.387,
-        "prev_close": 371.9,
-        "change_pct": 0.3998386663081536,
+        "price": 375.455,
+        "prev_close": 371.97,
+        "change_pct": 0.9369035137242134,
         "date": "2026-12-17",
-        "time": "09:45:06",
-        "volume": 146429,
+        "time": "13:31:44",
+        "volume": 744217,
         "week52_high": 418.0,
         "week52_low": 268.0
       },
@@ -4773,12 +4773,12 @@
       "quote": {
         "ticker": "TSEM",
         "symbol": "TSEM",
-        "price": 146.2,
+        "price": 149.615,
         "prev_close": 137.1,
-        "change_pct": 6.637490882567465,
+        "change_pct": 9.12837345003648,
         "date": "2026-12-17",
-        "time": "09:45:20",
-        "volume": 256920,
+        "time": "13:31:19",
+        "volume": 1120201,
         "week52_high": 319.94,
         "week52_low": 108.43
       },
@@ -4802,12 +4802,12 @@
       "quote": {
         "ticker": "TSLA",
         "symbol": "TSLA",
-        "price": 374.78,
+        "price": 377.18,
         "prev_close": 363.56,
-        "change_pct": 3.0861480910991226,
+        "change_pct": 3.7462867202112458,
         "date": "2026-12-17",
-        "time": "09:45:47",
-        "volume": 4048045,
+        "time": "13:31:51",
+        "volume": 14899300,
         "week52_high": 498.83,
         "week52_low": 297.38
       },
@@ -4815,7 +4815,7 @@
         "week52High": 498.83,
         "week52Low": 297.38,
         "marketCap": 1413278859264,
-        "peRatio": 343.83486238532106
+        "peRatio": 346.0366972477064
       },
       "profile": {
         "company": "Tesla, Inc.",
@@ -4833,12 +4833,12 @@
       "quote": {
         "ticker": "TSM",
         "symbol": "TSM",
-        "price": 349.1,
-        "prev_close": 333.1,
-        "change_pct": 4.803362353647553,
+        "price": 355.465,
+        "prev_close": 333.4,
+        "change_pct": 6.618176364727055,
         "date": "2026-12-17",
-        "time": "09:45:48",
-        "volume": 2352503,
+        "time": "13:31:49",
+        "volume": 8883511,
         "week52_high": 487.47,
         "week52_low": 281.75
       },
@@ -4846,7 +4846,7 @@
         "week52High": 487.47,
         "week52Low": 281.75,
         "marketCap": 2087318585344,
-        "peRatio": 29.91431019708655
+        "peRatio": 30.459725792630675
       },
       "profile": {
         "company": "Taiwan Semiconductor Manufacturing Company Limited",
@@ -4864,12 +4864,12 @@
       "quote": {
         "ticker": "TT",
         "symbol": "TT",
-        "price": 391.935,
-        "prev_close": 389.71,
-        "change_pct": 0.5709373636806915,
+        "price": 391.47,
+        "prev_close": 389.86,
+        "change_pct": 0.41296875801570143,
         "date": "2026-12-17",
-        "time": "09:45:39",
-        "volume": 44704,
+        "time": "13:31:45",
+        "volume": 849461,
         "week52_high": 505.87,
         "week52_low": 348.06
       },
@@ -4893,12 +4893,12 @@
       "quote": {
         "ticker": "TTMI",
         "symbol": "TTMI",
-        "price": 71.96,
+        "price": 73.37,
         "prev_close": 66.17,
-        "change_pct": 8.750188907359819,
+        "change_pct": 10.88106392625057,
         "date": "2026-12-17",
-        "time": "09:45:47",
-        "volume": 441810,
+        "time": "13:31:47",
+        "volume": 1973715,
         "week52_high": 223.83,
         "week52_low": 52.66
       },
@@ -4922,12 +4922,12 @@
       "quote": {
         "ticker": "TXN",
         "symbol": "TXN",
-        "price": 284.155,
+        "price": 288.835,
         "prev_close": 273.26,
-        "change_pct": 3.9870453048378764,
+        "change_pct": 5.699699919490591,
         "date": "2026-12-17",
-        "time": "09:45:49",
-        "volume": 534003,
+        "time": "13:31:52",
+        "volume": 2126829,
         "week52_high": 334.03,
         "week52_low": 173.44
       },
@@ -4951,12 +4951,12 @@
       "quote": {
         "ticker": "UBER",
         "symbol": "UBER",
-        "price": 59.36,
-        "prev_close": 58.29,
-        "change_pct": 1.8356493395093505,
+        "price": 59.335,
+        "prev_close": 58.3,
+        "change_pct": 1.775300171526593,
         "date": "2026-12-17",
-        "time": "09:45:50",
-        "volume": 2973355,
+        "time": "13:31:52",
+        "volume": 14895162,
         "week52_high": 88.24,
         "week52_low": 56.13
       },
@@ -4964,7 +4964,7 @@
         "week52High": 88.24,
         "week52Low": 56.13,
         "marketCap": 153617776640,
-        "peRatio": 12.549682875264269
+        "peRatio": 12.544397463002113
       },
       "profile": {
         "company": "Uber Technologies, Inc.",
@@ -4982,12 +4982,12 @@
       "quote": {
         "ticker": "UNH",
         "symbol": "UNH",
-        "price": 339.6,
+        "price": 346.43,
         "prev_close": 338.88,
-        "change_pct": 0.21246458923513553,
+        "change_pct": 2.2279272898961318,
         "date": "2026-12-17",
-        "time": "09:45:50",
-        "volume": 303728,
+        "time": "13:31:45",
+        "volume": 2565741,
         "week52_high": 461.62,
         "week52_low": 255.97
       },
@@ -5011,12 +5011,12 @@
       "quote": {
         "ticker": "URI",
         "symbol": "URI",
-        "price": 1054.535,
-        "prev_close": 1034.45,
-        "change_pct": 1.941611484363675,
+        "price": 1078.555,
+        "prev_close": 1035.36,
+        "change_pct": 4.171978828620014,
         "date": "2026-12-17",
-        "time": "09:45:25",
-        "volume": 35815,
+        "time": "13:31:53",
+        "volume": 221822,
         "week52_high": 1202.12,
         "week52_low": 701.59
       },
@@ -5040,12 +5040,12 @@
       "quote": {
         "ticker": "V",
         "symbol": "V",
-        "price": 419.58,
-        "prev_close": 418.9,
-        "change_pct": 0.16232991167343205,
+        "price": 422.24,
+        "prev_close": 418.96,
+        "change_pct": 0.7828909681115213,
         "date": "2026-12-17",
-        "time": "09:45:44",
-        "volume": 345597,
+        "time": "13:31:52",
+        "volume": 2737474,
         "week52_high": 442.23,
         "week52_low": 293.89
       },
@@ -5053,7 +5053,7 @@
         "week52High": 442.23,
         "week52Low": 293.89,
         "marketCap": 596574011392,
-        "peRatio": 39.43421052631579
+        "peRatio": 39.68421052631579
       },
       "profile": {
         "company": "Visa Inc.",
@@ -5100,12 +5100,12 @@
       "quote": {
         "ticker": "VGT",
         "symbol": "VGT",
-        "price": 104.93,
-        "prev_close": 101.6383,
-        "change_pct": 3.238641338944085,
+        "price": 106.74,
+        "prev_close": 101.71,
+        "change_pct": 4.945433094091045,
         "date": "2026-12-17",
-        "time": "09:45:52",
-        "volume": 1009230,
+        "time": "13:31:53",
+        "volume": 3900776,
         "week52_high": 130.66,
         "week52_low": 83.09
       },
@@ -5129,12 +5129,12 @@
       "quote": {
         "ticker": "VIAV",
         "symbol": "VIAV",
-        "price": 35.13,
+        "price": 36.25,
         "prev_close": 33.27,
-        "change_pct": 5.590622182146075,
+        "change_pct": 8.957018334836178,
         "date": "2026-12-17",
-        "time": "09:45:51",
-        "volume": 169121,
+        "time": "13:31:53",
+        "volume": 3338503,
         "week52_high": 60.43,
         "week52_low": 16.98
       },
@@ -5158,12 +5158,12 @@
       "quote": {
         "ticker": "VLO",
         "symbol": "VLO",
-        "price": 338.83,
-        "prev_close": 333.43,
-        "change_pct": 1.6195303362024946,
+        "price": 346.13,
+        "prev_close": 333.48,
+        "change_pct": 3.793330934388862,
         "date": "2026-12-17",
-        "time": "09:45:48",
-        "volume": 114177,
+        "time": "13:31:51",
+        "volume": 909298,
         "week52_high": 461.52,
         "week52_low": 160.72
       },
@@ -5187,12 +5187,12 @@
       "quote": {
         "ticker": "VO",
         "symbol": "VO",
-        "price": 78.2,
+        "price": 79.035,
         "prev_close": 77.43,
-        "change_pct": 0.9944465969262507,
+        "change_pct": 2.0728399845021177,
         "date": "2026-12-17",
-        "time": "09:45:43",
-        "volume": 256211,
+        "time": "13:31:54",
+        "volume": 2865870,
         "week52_high": 84.59,
         "week52_low": 69.957
       },
@@ -5216,12 +5216,12 @@
       "quote": {
         "ticker": "VOO",
         "symbol": "VOO",
-        "price": 651.11,
-        "prev_close": 639.78,
-        "change_pct": 1.7709212541811312,
+        "price": 659.595,
+        "prev_close": 639.83,
+        "change_pct": 3.089101792663674,
         "date": "2026-12-17",
-        "time": "09:45:54",
-        "volume": 3221209,
+        "time": "13:31:56",
+        "volume": 7811985,
         "week52_high": 718.47,
         "week52_low": 578.46
       },
@@ -5245,12 +5245,12 @@
       "quote": {
         "ticker": "VRSN",
         "symbol": "VRSN",
-        "price": 324.465,
+        "price": 324.17,
         "prev_close": 327.73,
-        "change_pct": -0.9962469105666382,
+        "change_pct": -1.0862600311231814,
         "date": "2026-12-17",
-        "time": "09:44:46",
-        "volume": 12405,
+        "time": "13:31:39",
+        "volume": 185773,
         "week52_high": 343.88,
         "week52_low": 208.86
       },
@@ -5258,7 +5258,7 @@
         "week52High": 343.88,
         "week52Low": 208.86,
         "marketCap": 24497201152,
-        "peRatio": 35.8524861878453
+        "peRatio": 35.81988950276243
       },
       "profile": {
         "company": "VeriSign, Inc.",
@@ -5276,12 +5276,12 @@
       "quote": {
         "ticker": "VTV",
         "symbol": "VTV",
-        "price": 215.055,
-        "prev_close": 213.85,
-        "change_pct": 0.5634790741173779,
+        "price": 217.275,
+        "prev_close": 213.83,
+        "change_pct": 1.6110929242856442,
         "date": "2026-12-17",
-        "time": "09:45:46",
-        "volume": 188711,
+        "time": "13:31:41",
+        "volume": 1734796,
         "week52_high": 231.99,
         "week52_low": 190.47
       },
@@ -5305,12 +5305,12 @@
       "quote": {
         "ticker": "WDC",
         "symbol": "WDC",
-        "price": 373.14,
+        "price": 379.33,
         "prev_close": 347.8,
-        "change_pct": 7.285796434732597,
+        "change_pct": 9.065554916618739,
         "date": "2026-12-17",
-        "time": "09:45:54",
-        "volume": 1090737,
+        "time": "13:31:57",
+        "volume": 4295693,
         "week52_high": 799.87,
         "week52_low": 171.26
       },
@@ -5334,12 +5334,12 @@
       "quote": {
         "ticker": "WFC",
         "symbol": "WFC",
-        "price": 75.53,
+        "price": 76.835,
         "prev_close": 74.24,
-        "change_pct": 1.7376077586206982,
+        "change_pct": 3.4954202586206886,
         "date": "2026-12-17",
-        "time": "09:45:52",
-        "volume": 1467816,
+        "time": "13:31:56",
+        "volume": 10436894,
         "week52_high": 97.76,
         "week52_low": 72.52
       },
@@ -5347,7 +5347,7 @@
         "week52High": 97.76,
         "week52Low": 72.52,
         "marketCap": 243369869312,
-        "peRatio": 11.673879443585781
+        "peRatio": 11.875579598145286
       },
       "profile": {
         "company": "Wells Fargo & Company",
@@ -5365,12 +5365,12 @@
       "quote": {
         "ticker": "WMT",
         "symbol": "WMT",
-        "price": 118.68,
+        "price": 119.38,
         "prev_close": 119.43,
-        "change_pct": -0.6279829188646068,
+        "change_pct": -0.041865527924316644,
         "date": "2026-12-17",
-        "time": "09:45:55",
-        "volume": 3307900,
+        "time": "13:31:55",
+        "volume": 10034186,
         "week52_high": 135.16,
         "week52_low": 102.15
       },
@@ -5378,7 +5378,7 @@
         "week52High": 135.16,
         "week52Low": 102.15,
         "marketCap": 1035591090176,
-        "peRatio": 43.472527472527474
+        "peRatio": 43.72893772893773
       },
       "profile": {
         "company": "Walmart Inc.",
@@ -5399,12 +5399,12 @@
       "quote": {
         "ticker": "WY",
         "symbol": "WY",
-        "price": 18.922,
-        "prev_close": 19.275,
-        "change_pct": -1.831387808041494,
+        "price": 19.16,
+        "prev_close": 19.28,
+        "change_pct": -0.6224066390041545,
         "date": "2026-12-17",
-        "time": "09:45:55",
-        "volume": 433810,
+        "time": "13:31:57",
+        "volume": 4957529,
         "week52_high": 27.75,
         "week52_low": 18.26
       },
@@ -5428,12 +5428,12 @@
       "quote": {
         "ticker": "XLK",
         "symbol": "XLK",
-        "price": 161.86,
-        "prev_close": 156.53,
-        "change_pct": 3.4050980642688384,
+        "price": 164.8,
+        "prev_close": 156.54,
+        "change_pct": 5.276606618116788,
         "date": "2026-12-17",
-        "time": "09:45:57",
-        "volume": 1284262,
+        "time": "13:31:57",
+        "volume": 7151906,
         "week52_high": 203.25,
         "week52_low": 126.68
       },
@@ -5457,12 +5457,12 @@
       "quote": {
         "ticker": "XLY",
         "symbol": "XLY",
-        "price": 114.25,
+        "price": 115.28,
         "prev_close": 113.33,
-        "change_pct": 0.8117885820171197,
+        "change_pct": 1.720638842318894,
         "date": "2026-12-17",
-        "time": "09:45:53",
-        "volume": 677883,
+        "time": "13:31:53",
+        "volume": 3483646,
         "week52_high": 125.01,
         "week52_low": 105.19
       },
@@ -5486,12 +5486,12 @@
       "quote": {
         "ticker": "XOM",
         "symbol": "XOM",
-        "price": 149.605,
-        "prev_close": 146.68,
-        "change_pct": 1.9941368966457478,
+        "price": 149.58,
+        "prev_close": 146.9,
+        "change_pct": 1.8243703199455459,
         "date": "2026-12-17",
-        "time": "09:45:57",
-        "volume": 712152,
+        "time": "13:31:56",
+        "volume": 4836542,
         "week52_high": 188.5,
         "week52_low": 115.63
       },
@@ -5515,13 +5515,13 @@
       "type": "Index",
       "quote": {
         "ticker": "^GSPC",
-        "price": 7093.34,
-        "change_pct": 1.710046343030195,
+        "price": 7184.42,
+        "change_pct": 3.0160250527668184,
         "source": "yahoo"
       },
       "metrics": {},
       "profile": {
-        "vsExit": 7.606911512613975
+        "vsExit": 8.988607230085414
       },
       "source": "yahoo"
     },
@@ -5531,13 +5531,13 @@
       "type": "Index",
       "quote": {
         "ticker": "^DJI",
-        "price": 48298.35,
-        "change_pct": 0.797075407553403,
+        "price": 48916.01,
+        "change_pct": 2.0861116085049836,
         "source": "yahoo"
       },
       "metrics": {},
       "profile": {
-        "vsExit": 4.025157286888141
+        "vsExit": 5.355475582436947
       },
       "source": "yahoo"
     },
@@ -5547,8 +5547,8 @@
       "type": "Index",
       "quote": {
         "ticker": "^IXIC",
-        "price": 24020.357,
-        "change_pct": 2.4387873372529034,
+        "price": 24376.914,
+        "change_pct": 3.95938366713297,
         "source": "yahoo"
       },
       "metrics": {},
@@ -5563,8 +5563,8 @@
       "type": "Index",
       "quote": {
         "ticker": "^RUT",
-        "price": 2628.225,
-        "change_pct": 0.8230105367905244,
+        "price": 2664.719,
+        "change_pct": 2.222980077651618,
         "source": "yahoo"
       },
       "metrics": {},
@@ -5579,8 +5579,8 @@
       "type": "Index",
       "quote": {
         "ticker": "^VIX",
-        "price": 22.02,
-        "change_pct": -7.36222128733698,
+        "price": 20.55,
+        "change_pct": -13.54648716870004,
         "source": "yahoo"
       },
       "metrics": {},
