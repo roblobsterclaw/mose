@@ -6,6 +6,13 @@
 
 ---
 
+## Session 24 — December 16–17, 2026 (Claude) — NVDA by hand, queue-age chip, sections you can drag
+Joe asked whether the NVDA deep dive was being worked on; it was sitting in the queue because `ANTHROPIC_API_KEY` is still not set (the 06:18 scheduled run exited with the warning). Wrote NVDA by a research subagent (BUY, base $224 vs $119 — a 51% governance-driven drawdown, no split; Q3 FY27 revenue $115.8B +103%), published, and marked the Firebase request done. Queued chips now show how long a request has waited and, past 45 minutes, say the pipeline has not picked it up.
+
+17 Dec: Joe "checked off more deep dives" but nothing reached Firebase (last sync 16 Dec 10:29) — the boxes are local until **Generate checked** is pressed; told him. Built **custom sections with drag-and-drop** on the Research tab (`2026-12-17a`): ➕ New section / rename / delete, ⠿ handle on every card, press-and-hold on touch, drop into Forever, any section, or back to the library; reorder within a section; Add-a-stock selector lists the sections. Headless test: create section, drag MCO in, drag V from Forever before it, drag MCO back to the library — all pass, no page errors.
+
+---
+
 ## Session 23 — December 15, 2026 (Claude) — the Research tab rebuilt around Joe's Forever list, with a generator
 Joe: make a **Forever stocks** section with exactly his Forever bucket (VOO GOOGL AMZN SPCX TSLA META LLY WMT GE COST MELI SPGI V — ANT was in the bucket but has no quote and no filer, so it was left out and flagged), push everything else below, put a **☐ Update** checkbox on every stock with one **Generate** button that shows progress, replace the broken add-a-deep-dive box with something that adds a stock to a section, make sure every Forever name has fresh research, and stop the card prices going stale.
 

@@ -237,6 +237,13 @@ means three authorization swaps, or Joe entering the other two by hand.
   both the UI and the generator ignore; `runAutoDeepDiveQueueIfReady` is a no-op now. "Add a stock" (with a
   Forever/Library selector) replaces the old Request-a-Deep-Dive box and queues a first report automatically.
   **Card prices are live** (`liveQuotes`, re-rendered on every quote refresh), not the DCF/library snapshot.
+- **Sections + drag-and-drop (17 Dec 2026):** `researchSections = {forever:[...], custom:[{id,label,tickers}]}`.
+  Joe creates sections with ➕ New section, renames/deletes them, and drags any card (⠿ handle, press-and-hold
+  on touch, same guard as the Buy tab) between Forever, his sections and the library (`data-rs-zone="lib"`
+  = "no section", filed by industry). A ticker lives in at most one section (`rsPlace`). The Add-a-stock
+  selector lists the custom sections. Only Research-tab requests (`via:'research-tab'`) reach the queue, and
+  **ticking a box alone does nothing until Generate checked is pressed** — Joe once ticked boxes and
+  expected reports; the queue was empty.
 - **Generator pipeline:** `.github/workflows/generate-deep-dives.yml` (every 30 min + dispatch with optional
   `tickers`) runs `scripts/generate_deep_dives.py`: reads the Firebase queue, marks `generating`, calls the
   Claude API (`MOSE_DD_MODEL`, default claude-opus-5) **with the web_search tool**, renders the house template

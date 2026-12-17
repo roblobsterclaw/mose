@@ -605,6 +605,16 @@
     font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
   }
   .build-stamp { color: var(--muted); font-size: 9px; cursor: pointer; }
+  .rs-card { position: relative; }
+  .rs-handle { cursor: grab; color: var(--muted); user-select: none; touch-action: pan-y; font-size: 18px; line-height: 1; padding: 0 6px 0 0; }
+  .rs-handle.armed { color: var(--accent); }
+  .rs-card.rs-drop-before > div { box-shadow: inset 0 3px 0 0 var(--accent); }
+  .rs-card.rs-drop-after > div { box-shadow: inset 0 -3px 0 0 var(--accent); }
+  [data-rs-zone].rs-drop-into { outline: 2px dashed var(--accent); outline-offset: 6px; border-radius: 8px; }
+  .rs-section-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rs-section-head .rs-tools { margin-left: auto; display: flex; gap: 10px; font-size: 12px; }
+  .rs-section-head .rs-tools a { cursor: pointer; color: var(--muted); }
+  .rs-section-head .rs-tools a:hover { color: var(--accent); }
   .build-badge { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--bg); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 9px; margin-right: 8px; cursor: pointer; white-space: nowrap; vertical-align: middle; }
   .build-badge:hover { background: var(--accent); color: #fff; }
   .targ-divider { margin: 30px 0 14px; padding-top: 12px; border-top: 5px solid var(--accent); }
@@ -2104,7 +2114,7 @@ async function checkPw(){
     <div class="reentry-section" id="research-forever" style="border:2px solid var(--accent)">
       <h3 style="margin-top:0">⭐ Forever stocks <span id="research-forever-count" style="color:var(--muted);font-weight:600;font-size:13px"></span></h3>
       <div class="sub">The names Joe holds for keeps. Prices are live; intrinsic value and verdict come from each name's latest deep dive. Everything else in the library sits below.</div>
-      <div id="research-forever-cards" class="research-industry-grid" style="margin-top:12px"></div>
+      <div id="research-forever-cards" class="research-industry-grid" style="margin-top:12px;min-height:40px" data-rs-zone="forever"></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
         <span style="font-weight:700">➕ Add a stock</span>
         <input type="text" id="research-add" class="targ-input" style="width:220px" placeholder="Ticker or company…" autocomplete="off"
@@ -2114,16 +2124,20 @@ async function checkPw(){
           <option value="forever" selected>→ Forever stocks</option>
           <option value="library">→ Library (filed by industry)</option>
         </select>
+        <button class="watchlist-add-btn" style="background:var(--surface);color:var(--text);border:1px solid var(--border)" onclick="rsAddSection()" title="Create your own grouping; drag any card into it">➕ New section</button>
+        <span style="font-size:12px;color:var(--muted)">⠿ drag any card between sections — press and hold on a touch screen</span>
         <button class="watchlist-add-btn" onclick="var i=document.getElementById('research-add');researchAddStock(i.value);i.value='';targHideSuggest();">Add &amp; queue deep dive</button>
         <span style="font-size:12px;color:var(--muted)">finds any US-listed stock or ETF; a new name is queued for its first deep dive automatically</span>
       </div>
     </div>
 
+    <div id="research-custom-sections"></div>
+
     <div class="targ-divider" style="margin-top:26px">
       <div class="targ-divider-title">📚 Everything else — by industry</div>
-      <div class="targ-divider-sub">Every other deep dive in the library. Same ☐ Update box on each card.</div>
+      <div class="targ-divider-sub">Every other deep dive in the library. Same ☐ Update box on each card; drag a card up into Forever or one of your sections, or drop one here to file it back by industry.</div>
     </div>
-    <div id="research-cards" style="margin-bottom:20px">
+    <div id="research-cards" style="margin-bottom:20px;min-height:40px" data-rs-zone="lib">
       <div class="no-data">Loading research library…</div>
     </div>
 
@@ -2146,7 +2160,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-16a';
+const APP_BUILD = '2026-12-17a';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -2648,6 +2662,7 @@ let researchCadence = JSON.parse(localStorage.getItem('mose_research_cadence') |
 const RESEARCH_FOREVER_SEED = ['VOO', 'GOOGL', 'AMZN', 'SPCX', 'TSLA', 'META', 'LLY', 'WMT', 'GE', 'COST', 'MELI', 'SPGI', 'V'];
 let researchSections = JSON.parse(localStorage.getItem('mose_research_sections') || 'null') || { forever: RESEARCH_FOREVER_SEED.slice() };
 if (!Array.isArray(researchSections.forever)) researchSections.forever = RESEARCH_FOREVER_SEED.slice();
+if (!Array.isArray(researchSections.custom)) researchSections.custom = [];   // [{id, label, tickers}] — Joe's own groupings, drag-and-drop
 let researchChecked = new Set();   // ☐ Update boxes ticked but not yet generated
 let liveMarketData = null;
 let liveQuotes = {};
@@ -2866,7 +2881,7 @@ function hydrateMoseState(state) {
   if (Array.isArray(state.removed) && JSON.stringify(state.removed) !== JSON.stringify(watchlistRemoved)) { watchlistRemoved = state.removed; changed = true; }
   if (state.researchItems && JSON.stringify(state.researchItems) !== JSON.stringify(researchItems)) { researchItems = state.researchItems; changed = true; }
   if (state.researchCadence && JSON.stringify(state.researchCadence) !== JSON.stringify(researchCadence)) { researchCadence = state.researchCadence; changed = true; }
-  if (state.researchSections && Array.isArray(state.researchSections.forever) && JSON.stringify(state.researchSections) !== JSON.stringify(researchSections)) { researchSections = state.researchSections; changed = true; }
+  if (state.researchSections && Array.isArray(state.researchSections.forever) && JSON.stringify(state.researchSections) !== JSON.stringify(researchSections)) { researchSections = state.researchSections; if (!Array.isArray(researchSections.custom)) researchSections.custom = []; changed = true; }
   if (state.ddRequests && JSON.stringify(state.ddRequests) !== JSON.stringify(ddRequestsData)) { ddRequestsData = state.ddRequests; changed = true; }
   if (state.universeDecisions && typeof state.universeDecisions === 'object' && JSON.stringify(state.universeDecisions) !== JSON.stringify(universeDecisions)) { universeDecisions = state.universeDecisions; changed = true; if (typeof renderUniverse === 'function') renderUniverse(); }
   if (state.reentry && state.reentry.plans && JSON.stringify(state.reentry) !== JSON.stringify(reentryData)) { reentryData = migrateReentry(state.reentry); changed = true; }
@@ -3043,8 +3058,8 @@ function researchAddStock(value) {
   const ticker = match ? match.ticker : canonicalTicker(value);
   if (!ticker || !/^[A-Z0-9.^-]{1,12}$/.test(ticker)) { showWatchlistToast('Type a valid ticker or company'); return; }
   const sel = document.getElementById('research-add-section');
-  const section = sel && sel.value === 'library' ? 'library' : 'forever';
-  if (section === 'forever' && !researchSections.forever.includes(ticker)) researchSections.forever.push(ticker);
+  const section = sel ? sel.value : 'forever';
+  rsPlace(ticker, section, null);
   // A new name goes straight into the queue — its first deep dive is the point of adding it.
   // A name that already has a report is only queued if Joe ticks it.
   if (!reportTickers.has(ticker)) researchQueue([ticker], section);
@@ -3121,6 +3136,110 @@ function researchGenerateChecked() {
   const status = document.getElementById('dd-queue-status');
   if (status) status.textContent = ` · Queued ${list.length} at ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} — the pipeline runs every 30 minutes; cards flip to ✓ updated when the new report is live (reload to refresh).`;
   showWatchlistToast(`Queued ${list.length} deep dive${list.length === 1 ? '' : 's'} — generating within ~30 min`);
+}
+// ---- Sections: drag-and-drop between Forever / Joe's sections / the library ----
+// Mirrors the Buy tab's drag (press-and-hold on touch so a scroll never becomes
+// a drop). A ticker lives in at most one section; the library is "no section".
+function rsSectionList() { return [{ id: 'forever', label: 'Forever stocks', tickers: researchSections.forever }, ...(researchSections.custom || [])]; }
+function rsPlace(ticker, destId, beforeTicker) {
+  ticker = canonicalTicker(ticker);
+  rsSectionList().forEach(sec => { sec.tickers.splice(0, sec.tickers.length, ...sec.tickers.filter(x => canonicalTicker(x) !== ticker)); });
+  if (destId && destId !== 'lib' && destId !== 'library') {
+    const dest = rsSectionList().find(sec => sec.id === destId);
+    if (dest) {
+      let idx = beforeTicker ? dest.tickers.findIndex(x => canonicalTicker(x) === canonicalTicker(beforeTicker)) : -1;
+      if (idx < 0) idx = dest.tickers.length;
+      dest.tickers.splice(idx, 0, ticker);
+    }
+  }
+}
+function rsRemoveFrom(secId, t) { rsPlace(t, 'lib', null); saveWatchlistLocalState(`${canonicalTicker(t)} filed back to the library`); renderResearchLibrary(); }
+function rsAddSection() {
+  const name = (prompt('Name for the new section (e.g. "Toll booths", "Watching", "Keli\'s picks")') || '').trim();
+  if (!name) return;
+  researchSections.custom = researchSections.custom || [];
+  researchSections.custom.push({ id: 'sec_' + Date.now().toString(36), label: name.slice(0, 40), tickers: [] });
+  saveWatchlistLocalState(`Section "${name}" added`); renderResearchLibrary();
+}
+function rsRenameSection(id) {
+  const sec = (researchSections.custom || []).find(x => x.id === id); if (!sec) return;
+  const name = (prompt('Rename section', sec.label) || '').trim(); if (!name) return;
+  sec.label = name.slice(0, 40); saveWatchlistLocalState('Section renamed'); renderResearchLibrary();
+}
+function rsDeleteSection(id) {
+  const sec = (researchSections.custom || []).find(x => x.id === id); if (!sec) return;
+  if (!confirm(`Delete "${sec.label}"? Its ${sec.tickers.length} card(s) go back to the library — no reports are deleted.`)) return;
+  researchSections.custom = researchSections.custom.filter(x => x.id !== id);
+  saveWatchlistLocalState(`Section "${sec.label}" deleted`); renderResearchLibrary();
+}
+let rsDrag = null, rsPress = null;
+function rsDragStart(ev, zone, ticker) {
+  if (ev.button != null && ev.button !== 0) return;
+  if (ev.pointerType && ev.pointerType !== 'mouse') {
+    const handle = ev.currentTarget, x0 = ev.clientX, y0 = ev.clientY;
+    const cancel = () => { if (!rsPress) return; clearTimeout(rsPress.timer); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', cancel); window.removeEventListener('pointercancel', cancel); rsPress = null; };
+    const onMove = e => { if (Math.abs(e.clientX - x0) > 8 || Math.abs(e.clientY - y0) > 8) cancel(); };
+    if (rsPress) cancel();
+    rsPress = { timer: setTimeout(() => { cancel(); if (handle) { handle.classList.add('armed'); setTimeout(() => handle.classList.remove('armed'), 1500); } if (navigator.vibrate) { try { navigator.vibrate(20); } catch {} } rsDragBegin(zone, ticker, x0, y0); }, 450) };
+    window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', cancel); window.addEventListener('pointercancel', cancel);
+    return;
+  }
+  ev.preventDefault();
+  rsDragBegin(zone, ticker, ev.clientX, ev.clientY);
+}
+function rsDragBegin(zone, ticker, x, y) {
+  rsDrag = { src: zone, ticker, lastX: x, lastY: y, scrollTimer: setInterval(rsAutoScroll, 16) };
+  document.body.style.userSelect = 'none';
+  const ghost = document.createElement('div'); ghost.id = 'targ-drag-ghost'; ghost.textContent = ticker; document.body.appendChild(ghost);
+  window.addEventListener('pointermove', rsDragMove); window.addEventListener('pointerup', rsDragEnd); window.addEventListener('pointercancel', rsDragCancel);
+  rsUpdateTarget(x, y);
+}
+function rsClearMarks() { document.querySelectorAll('.rs-drop-before,.rs-drop-after').forEach(e => e.classList.remove('rs-drop-before', 'rs-drop-after')); document.querySelectorAll('[data-rs-zone].rs-drop-into').forEach(e => e.classList.remove('rs-drop-into')); }
+function rsUpdateTarget(x, y) {
+  rsClearMarks();
+  const el = document.elementFromPoint(x, y); if (!el) return;
+  const card = el.closest('.rs-card');
+  if (card) { const r = card.getBoundingClientRect(); card.classList.add(y > r.top + r.height / 2 ? 'rs-drop-after' : 'rs-drop-before'); return; }
+  const zone = el.closest('[data-rs-zone]'); if (zone) zone.classList.add('rs-drop-into');
+}
+function rsAutoScroll() {
+  if (!rsDrag) return;
+  const y = rsDrag.lastY, m = 90, sp = 16; let dy = 0;
+  if (y < m) dy = -sp; else if (y > window.innerHeight - m) dy = sp;
+  if (dy) { window.scrollBy(0, dy); const g = document.getElementById('targ-drag-ghost'); if (g) { g.style.left = (rsDrag.lastX + 12) + 'px'; g.style.top = (y + 10) + 'px'; } rsUpdateTarget(rsDrag.lastX, y); }
+}
+function rsDragMove(ev) {
+  if (!rsDrag) return; if (ev.cancelable) ev.preventDefault();
+  rsDrag.lastX = ev.clientX; rsDrag.lastY = ev.clientY;
+  const g = document.getElementById('targ-drag-ghost'); if (g) { g.style.left = (ev.clientX + 12) + 'px'; g.style.top = (ev.clientY + 10) + 'px'; }
+  rsUpdateTarget(ev.clientX, ev.clientY);
+}
+function rsFinish() {
+  if (rsDrag && rsDrag.scrollTimer) clearInterval(rsDrag.scrollTimer);
+  window.removeEventListener('pointermove', rsDragMove); window.removeEventListener('pointerup', rsDragEnd); window.removeEventListener('pointercancel', rsDragCancel);
+  document.body.style.userSelect = ''; const g = document.getElementById('targ-drag-ghost'); if (g) g.remove();
+}
+function rsDragCancel() { rsClearMarks(); rsFinish(); rsDrag = null; }
+function rsDragEnd(ev) {
+  const d = rsDrag; const el = document.elementFromPoint(ev.clientX, ev.clientY);
+  rsClearMarks(); rsFinish(); rsDrag = null;
+  if (!d || !el) return;
+  let dest = null, before = null;
+  const card = el.closest('.rs-card');
+  if (card) {
+    const zoneEl = card.closest('[data-rs-zone]'); dest = zoneEl ? zoneEl.getAttribute('data-rs-zone') : 'lib';
+    const r = card.getBoundingClientRect(); const after = ev.clientY > r.top + r.height / 2;
+    const anchor = after ? card.nextElementSibling : card;
+    before = anchor && anchor.classList && anchor.classList.contains('rs-card') ? anchor.getAttribute('data-rs-ticker') : null;
+  } else {
+    const zoneEl = el.closest('[data-rs-zone]'); if (zoneEl) dest = zoneEl.getAttribute('data-rs-zone');
+  }
+  if (!dest) return;
+  if (before === d.ticker) return;
+  rsPlace(d.ticker, dest, before);
+  const label = dest === 'lib' ? 'the library' : (rsSectionList().find(x => x.id === dest) || {}).label || dest;
+  saveWatchlistLocalState(`Moved ${d.ticker} → ${label}`); renderResearchLibrary();
+  showWatchlistToast(`Moved ${d.ticker} → ${label}`);
 }
 // Requests whose report has since been published are finished — drop them so the
 // chip clears and the ☐ box is free for the next refresh.
@@ -6005,8 +6124,9 @@ async function renderResearchLibrary() {
         <option value="quarterly"${dueInfo.cadence === 'quarterly' ? ' selected' : ''}>Refresh: Quarterly</option>
         <option value="monthly"${dueInfo.cadence === 'monthly' ? ' selected' : ''}>Refresh: Monthly</option>
       </select>`;
-    const remove = opts.forever ? `<a onclick="researchRemoveForever('${r.ticker}')" title="Remove from Forever stocks (the report stays in the library)" style="cursor:pointer;color:var(--muted);font-size:12px;margin-left:auto">✕ remove</a>` : '';
-    return `<div style="background:var(--surface);border:1px solid var(--border);border-top:3px solid ${opts.forever ? 'var(--accent)' : 'var(--border)'};border-radius:8px;padding:16px">
+    const remove = opts.forever ? `<a onclick="researchRemoveForever('${r.ticker}')" title="Remove from Forever stocks (the report stays in the library)" style="cursor:pointer;color:var(--muted);font-size:12px;margin-left:auto">✕ remove</a>`
+      : opts.section ? `<a onclick="rsRemoveFrom('${opts.section}','${r.ticker}')" title="Back to the library (filed by industry)" style="cursor:pointer;color:var(--muted);font-size:12px;margin-left:auto">✕ remove</a>` : '';
+    return `<div style="background:var(--surface);border:1px solid var(--border);border-top:3px solid ${opts.forever ? 'var(--accent)' : opts.section ? 'var(--blue)' : 'var(--border)'};border-radius:8px;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:8px">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -6032,7 +6152,7 @@ async function renderResearchLibrary() {
     </div>`;
   };
   // A Forever name with no report yet: a stub card with the same ☐ box.
-  const stubCardOf = (t) => {
+  const stubCardOf = (t, secId) => {
     const p = priceOf(t);
     return `<div style="background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
@@ -6040,31 +6160,56 @@ async function renderResearchLibrary() {
         <div style="text-align:right">${checkbox(t)}</div>
       </div>
       <div style="font-size:12px;color:var(--muted);margin-top:10px">No deep dive yet${researchStatusOf(t).state === 'none' ? ' — tick ☐ Update and Generate' : ''}.</div>
-      <a onclick="researchRemoveForever('${t}')" style="cursor:pointer;color:var(--muted);font-size:12px">✕ remove</a>
+      <a onclick="${secId ? `rsRemoveFrom('${secId}','${t}')` : `researchRemoveForever('${t}')`}" style="cursor:pointer;color:var(--muted);font-size:12px">✕ remove</a>
     </div>`;
   };
 
+  // Every card gets a ⠿ handle and a wrapper the drag code can find.
+  const wrap = (zone, t, inner) => `<div class="rs-card" data-rs-zone-of="${zone}" data-rs-ticker="${t}"><div style="position:relative">${inner.replace(/<span class="ticker" style="font-size:18px">/, `<span class="rs-handle" onpointerdown="rsDragStart(event,'${zone}','${t}')" title="Drag to another section (press and hold on touch)">⠿</span><span class="ticker" style="font-size:18px">`)}</div></div>`;
+
   // ---- Forever stocks: Joe's list, in his order ----
   const forever = (researchSections.forever || []).map(canonicalTicker);
-  const fset = new Set(forever);
+  const placed = new Set(forever);
   foreverEl.innerHTML = forever.length
-    ? forever.map(t => { const r = reportMap[t]; return r ? researchCardOf(r, { forever: true }) : stubCardOf(t); }).join('')
-    : '<div class="no-data">No Forever stocks yet — add one below.</div>';
+    ? forever.map(t => { const r = reportMap[t]; return wrap('forever', t, r ? researchCardOf(r, { forever: true }) : stubCardOf(t)); }).join('')
+    : '<div class="no-data">No Forever stocks yet — add one below or drag a card here.</div>';
   const fc = document.getElementById('research-forever-count');
   if (fc) fc.textContent = `${forever.length} names · ${forever.filter(t => reportMap[t]).length} with a deep dive`;
+
+  // ---- Joe's own sections (drag-and-drop) ----
+  const customEl = document.getElementById('research-custom-sections');
+  if (customEl) {
+    customEl.innerHTML = (researchSections.custom || []).map(sec => {
+      const ts = (sec.tickers || []).map(canonicalTicker);
+      ts.forEach(t => placed.add(t));
+      const cards = ts.map(t => { const r = reportMap[t]; return wrap(sec.id, t, r ? researchCardOf(r, { section: sec.id }) : stubCardOf(t, sec.id)); }).join('');
+      return `<div class="reentry-section" style="margin-top:16px">
+        <div class="rs-section-head"><h3 style="margin:0">${escapeHtml(sec.label || 'Section')} <span style="color:var(--muted);font-weight:600;font-size:13px">${ts.length}</span></h3>
+          <div class="rs-tools"><a onclick="rsRenameSection('${sec.id}')">✏️ rename</a><a onclick="rsDeleteSection('${sec.id}')">✕ delete section</a></div></div>
+        <div class="research-industry-grid" style="margin-top:12px;min-height:40px" data-rs-zone="${sec.id}">${cards || '<div class="no-data" style="grid-column:1/-1">Empty — drag cards here.</div>'}</div>
+      </div>`;
+    }).join('');
+  }
+  // keep the Add-a-stock selector in step with the sections
+  const sel = document.getElementById('research-add-section');
+  if (sel) {
+    const cur = sel.value;
+    sel.innerHTML = `<option value="forever">→ Forever stocks</option>` + (researchSections.custom || []).map(sec => `<option value="${sec.id}">→ ${escapeHtml(sec.label)}</option>`).join('') + `<option value="library">→ Library (filed by industry)</option>`;
+    if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  }
 
   // ---- Everything else, by industry ----
   if (!allReports.length) { container.innerHTML = '<div class="no-data">No deep-dive reports yet.</div>'; return; }
   const latestReports = Object.values(reportHistory).map(list => list[0])
-    .filter(r => !fset.has(canonicalTicker(r.ticker)))
+    .filter(r => !placed.has(canonicalTicker(r.ticker)))
     .sort((a, b) => new Date(b.reportDate || 0) - new Date(a.reportDate || 0));
   const order = ['Technology', 'Communication Services', 'Financials', 'Consumer', 'Healthcare', 'Energy', 'Industrials', 'Index / ETF', 'Other'];
   const groups = {};
   latestReports.forEach(r => { const ind = researchIndustry(r.ticker); (groups[ind] = groups[ind] || []).push(r); });
   container.innerHTML = order.filter(ind => groups[ind] && groups[ind].length).map(ind =>
     `<h4 class="research-industry">${escapeHtml(ind)} <span style="color:var(--muted);font-weight:600;font-size:13px">${groups[ind].length}</span></h4>`
-    + `<div class="research-industry-grid">${groups[ind].map(r => researchCardOf(r)).join('')}</div>`
-  ).join('') || '<div class="no-data">Every report in the library is a Forever stock.</div>';
+    + `<div class="research-industry-grid">${groups[ind].map(r => wrap('lib', canonicalTicker(r.ticker), researchCardOf(r))).join('')}</div>`
+  ).join('') || '<div class="no-data">Every report in the library sits in a section above — drop a card here to file it back by industry.</div>';
 }
 
 // ============================================================
