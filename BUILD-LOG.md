@@ -6,6 +6,11 @@
 
 ---
 
+## Session 25 — December 17, 2026 (Claude) — eight requested deep dives, Move-to on every card
+Joe's Generate checked finally reached Firebase (MSFT NFLX MA FICO BRK-B DASH UBER MCO at 12:22); the pipeline still has no API key, so eight research subagents wrote them in parallel and I merged/published (`2026-12-17b`): MSFT FAIR $460 vs $422 (OpenAI stall, outages); NFLX BUY $83 vs $59.60 (post-split, below MOS); MA HOLD $667 vs $643; FICO STARTER $790 vs $658 (−44% since June on FHFA/VantageScore); BRK.B HOLD $554 vs $558 (Buffett died 1 Dec 2026 — verified against Berkshire's release; Abel bought $9.6B at ~$504); DASH FAIR $183 vs $166 (Instacart deal, breach); UBER BUY $81 vs $58.30 (robotaxi selloff, below MOS); MCO HOLD $470 vs $464. Joe said drag didn't work for him on the iPad, so every card now has a **⇄ Move to…** dropdown (`rsMoveTo`) alongside the handle; moved UBER BRK-B MA FICO MSFT into Forever for him via Firebase. Firebase requests marked done.
+
+---
+
 ## Session 24 — December 16–17, 2026 (Claude) — NVDA by hand, queue-age chip, sections you can drag
 Joe asked whether the NVDA deep dive was being worked on; it was sitting in the queue because `ANTHROPIC_API_KEY` is still not set (the 06:18 scheduled run exited with the warning). Wrote NVDA by a research subagent (BUY, base $224 vs $119 — a 51% governance-driven drawdown, no split; Q3 FY27 revenue $115.8B +103%), published, and marked the Firebase request done. Queued chips now show how long a request has waited and, past 45 minutes, say the pipeline has not picked it up.
 

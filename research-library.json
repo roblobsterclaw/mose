@@ -1,26 +1,6 @@
 {
- "generated_at": "2026-12-16T12:00:00+00:00",
+ "generated_at": "2026-12-17T13:10:00+00:00",
  "reports": [
-  {
-   "ticker": "NFLX",
-   "company": "Netflix, Inc.",
-   "reportDate": "2026-09-09",
-   "intrinsicValue": 0,
-   "mosPrice": 0,
-   "currentPrice": 76.81,
-   "verdict": "BUY THE DRAWDOWN — 39% off its 52-week high while revenue grew 13.4% and margins held at 33.4%. Four voting filers opened NEW positions in Q2-2026 (Ackman 4.8% of book, Terry Smith 3.7%). Radar pending confirmation; Forever compounders if ads hit $3B and margins hold.",
-   "verdictClass": "buy",
-   "superInvestors": [
-    "Bill Ackman 4.8% (NEW)",
-    "Terry Smith 3.7% (NEW)",
-    "Barton Investment Mgmt 22.1%",
-    "Gobi Capital 7.6%",
-    "Greenlea Lane 5.4%",
-    "Tom Gayner (NEW)"
-   ],
-   "convergenceScore": 11,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/nflx-deep-dive-2026-09-09.html"
-  },
   {
    "ticker": "AAPL",
    "company": "Apple Inc.",
@@ -38,24 +18,6 @@
    ],
    "convergenceScore": 55,
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/aapl-deep-dive-2026-06-28.html"
-  },
-  {
-   "ticker": "MCO",
-   "company": "Moody's Corporation",
-   "reportDate": "2026-06-28",
-   "intrinsicValue": 369,
-   "mosPrice": 277,
-   "currentPrice": 449.65,
-   "verdict": "WATCH — elite ratings-duopoly tollbooth + analytics; ~22% above base IV. Quality compounder (Kantesaria 17%, Buffett 4%). Accumulate in credit-market scares.",
-   "verdictClass": "fair",
-   "superInvestors": [
-    "Dev Kantesaria 17.0%",
-    "Chris Hohn 13.8%",
-    "Chuck Akre 8.9%",
-    "Warren Buffett 4.1%"
-   ],
-   "convergenceScore": 75,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/mco-deep-dive-2026-06-28.html"
   },
   {
    "ticker": "SPGI",
@@ -644,22 +606,6 @@
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/kvyo-deep-dive-2026-06-28.html"
   },
   {
-   "ticker": "FICO",
-   "company": "Fair Isaac Corporation",
-   "reportDate": "2026-06-28",
-   "intrinsicValue": 675,
-   "mosPrice": 506,
-   "currentPrice": 1175.97,
-   "verdict": "WATCH — credit-score monopoly with elite backing (Kantesaria 24%), but ~37× vs a ~$675 model IV. Wonderful business, no margin of safety.",
-   "verdictClass": "overvalued",
-   "superInvestors": [
-    "Dev Kantesaria 24.3%",
-    "Chuck Akre 6.3%"
-   ],
-   "convergenceScore": 2,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/fico-deep-dive-2026-06-28.html"
-  },
-  {
    "ticker": "VRSN",
    "company": "VeriSign, Inc.",
    "reportDate": "2026-06-28",
@@ -752,21 +698,6 @@
    ],
    "convergenceScore": 1,
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/orly-deep-dive-2026-06-28.html"
-  },
-  {
-   "ticker": "DASH",
-   "company": "DoorDash, Inc.",
-   "reportDate": "2026-06-28",
-   "intrinsicValue": 0,
-   "mosPrice": 0,
-   "currentPrice": 185.06,
-   "verdict": "WATCH — leading local-commerce marketplace with a growing ads engine; richly priced, no model IV or convergence.",
-   "verdictClass": "fair",
-   "superInvestors": [
-    "No tracked 13F super-investor — zero convergence"
-   ],
-   "convergenceScore": 0,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/dash-deep-dive-2026-06-28.html"
   },
   {
    "ticker": "STZ",
@@ -983,69 +914,6 @@
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/bn-deep-dive-2026-04-29.html"
   },
   {
-   "ticker": "BRK-B",
-   "company": "Berkshire Hathaway Inc.",
-   "reportDate": "2026-04-25",
-   "intrinsicValue": 520,
-   "mosPrice": 445,
-   "currentPrice": 469.32,
-   "verdict": "WATCH — Only 10% MOS at current price, add on 10-15% pullback",
-   "verdictClass": "fair",
-   "superInvestors": [
-    "Spier 22.6%",
-    "Li Lu 12.6%",
-    "Gayner 6.1%"
-   ],
-   "convergenceScore": 75,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/brkb-deep-dive-2026-04-20.html"
-  },
-  {
-   "ticker": "MSFT",
-   "company": "Microsoft Corporation",
-   "reportDate": "2026-04-16",
-   "intrinsicValue": 386,
-   "mosPrice": 290,
-   "verdict": "Buy on weakness - trading near fair value",
-   "verdictClass": "fair",
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/msft-deep-dive-2026-04-16.html"
-  },
-  {
-   "ticker": "MA",
-   "company": "Mastercard Incorporated",
-   "reportDate": "2026-05-22",
-   "intrinsicValue": 450.52,
-   "mosPrice": 337.89,
-   "currentPrice": 504.17,
-   "verdict": "WATCH - elite business, but price is above base intrinsic value",
-   "verdictClass": "fair",
-   "superInvestors": [
-    "Chuck Akre 21.0%",
-    "Dev Kantesaria 20.2%",
-    "Tom Gayner 1.7%",
-    "Warren Buffett 1.2%",
-    "Joel Greenblatt 1.1%"
-   ],
-   "convergenceScore": 85,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/ma-deep-dive-2026-05-22.html"
-  },
-  {
-   "ticker": "UBER",
-   "company": "Uber Technologies, Inc.",
-   "reportDate": "2026-05-22",
-   "intrinsicValue": 169.83,
-   "mosPrice": 127.37,
-   "currentPrice": 74.64,
-   "verdict": "BUY CANDIDATE - strong MOS, but quality proof still matters",
-   "verdictClass": "buy",
-   "superInvestors": [
-    "Bill Ackman 17.8%",
-    "Joel Greenblatt 0.7%",
-    "Tom Gayner 0.2%"
-   ],
-   "convergenceScore": 74,
-   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/uber-deep-dive-2026-05-22.html"
-  },
-  {
    "ticker": "AXP",
    "company": "American Express Company",
    "reportDate": "2026-05-22",
@@ -1253,6 +1121,163 @@
    ],
    "convergenceScore": 70,
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/nvda-deep-dive-2026-12-16.html"
+  },
+  {
+   "ticker": "BRK-B",
+   "company": "Berkshire Hathaway Inc.",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 554,
+   "mosPrice": 416,
+   "currentPrice": 558.17,
+   "verdict": "FAIR — HOLD. At $558 BRK.B sits on our $554 sum-of-parts base value (1.56x book, ~25x operating EPS) after an 18% run since April; Abel bought $9.6B at ~$504 in Q3, so the add zone is $480–510, MOS price $416.",
+   "verdictClass": "fair",
+   "superInvestors": [
+    "Norbert Lou 47.3%",
+    "Chou Associates 31.1%",
+    "Christopher Bloomstran 25.6%",
+    "Gardner Russo 18.5%",
+    "Saybrook 17.1%",
+    "Li Lu 14.6%"
+   ],
+   "convergenceScore": 88,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/brkb-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "DASH",
+   "company": "DoorDash, Inc.",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 183,
+   "mosPrice": 137,
+   "currentPrice": 166.06,
+   "verdict": "FAIR / WATCH: Q3 revenue +34%, EBITDA +41%, FCF $2.2B and the lowest forward P/E ever (~22x), but the $17B Instacart bet, a 274M-record breach and thin roster backing (5 filers, rank 62) keep it a hold; base IV $183, MOS $137 vs $166.",
+   "verdictClass": "fair",
+   "superInvestors": [
+    "Nellore Capital 3.4%",
+    "Gardner Russo 2.5%",
+    "Joel Greenblatt 0.1%"
+   ],
+   "convergenceScore": 42,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/dash-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "FICO",
+   "company": "Fair Isaac Corporation",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 790,
+   "mosPrice": 593,
+   "currentPrice": 658.01,
+   "verdict": "STARTER — down 44% since June after FHFA opened mortgages to VantageScore 4.0; FY26 EPS $42.99 (+44%), FY27E flat ~$44; ~15× forward vs $790 base IV, $593 MOS. Half-size here, full size below $593.",
+   "verdictClass": "fair",
+   "superInvestors": [
+    "Dev Kantesaria 15.0%",
+    "Lindsell Train 5.4%",
+    "Chuck Akre 5.1%",
+    "Heard Capital 5.0%",
+    "Kensico 4.7%",
+    "YCG 3.3%"
+   ],
+   "convergenceScore": 62,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/fico-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "MA",
+   "company": "Mastercard Incorporated",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 667,
+   "mosPrice": 500,
+   "currentPrice": 642.64,
+   "verdict": "HOLD, fairly priced: $643 vs base IV $667 (FY27E EPS ~$23.0 x 29); Q3 2026 revenue $9.8B +14%, adj. EPS $5.31 +21%, services +19%, new $16B buyback and dividend +15%; MOS price $500. 44 roster filers, Core-25 #4, but 5 of 6 top holders trimmed in Q2.",
+   "verdictClass": "fair",
+   "superInvestors": [
+    "Chuck Akre 22.0%",
+    "Camrose 13.3%",
+    "MFF Capital 11.9%",
+    "Oakmont 10.9%",
+    "Seilern 10.2%",
+    "Veritas 10.0%"
+   ],
+   "convergenceScore": 90,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/ma-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "MCO",
+   "company": "Moody's Corporation",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 470,
+   "mosPrice": 353,
+   "currentPrice": 464.01,
+   "verdict": "HOLD — fair value at $464 vs $470 base (25× FY27E $18.9). Q3 revenue +1%, adj. EPS $4.14 +6%, MIS −1% as high-yield issuance fell; MA ARR +8%. Guidance held at $16.50–17.00. Accumulate in a credit scare; MOS $353.",
+   "verdictClass": "fair",
+   "superInvestors": [
+    "Dev Kantesaria 16.4%",
+    "Chris Hohn 13.1%",
+    "Chuck Akre 10.5%",
+    "YCG 7.3%",
+    "Caledonia Investments 7.0%",
+    "PineStone 6.6%"
+   ],
+   "convergenceScore": 85,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/mco-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "MSFT",
+   "company": "Microsoft Corporation",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 460,
+   "mosPrice": 345,
+   "currentPrice": 422.29,
+   "verdict": "FAIR at $422 vs $460 base IV (MOS $345): Azure +48% to $33.2B, EPS +18%, but the stock fell 24% from $559 on OpenAI's revenue stall (~45% of $677B RPO), $170B capex and outages — accumulate in the $380–420 band.",
+   "verdictClass": "fair",
+   "superInvestors": [
+    "Altarock Partners 32.2%",
+    "Cat Rock Capital 16.1%",
+    "Generation IM 15.4%",
+    "Metropolis Capital 15.4%",
+    "Cryder Capital 15.1%",
+    "Vulcan Value Partners 14.9%"
+   ],
+   "convergenceScore": 90,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/msft-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "NFLX",
+   "company": "Netflix, Inc.",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 83,
+   "mosPrice": 62,
+   "currentPrice": 59.6,
+   "verdict": "BUY — $59.60 is below the $62 MOS line: ~16x 2027E EPS of ~$3.8 for a business growing 12% at a 34.6% Q3 margin, FCF ~$12B (4.8% yield), record $4.8B Q3 buyback; ad target cut to $2.7B, 1,000 layoffs and World Cup rights are the discount. Base IV $83.",
+   "verdictClass": "buy",
+   "superInvestors": [
+    "Barton Investment Management 19.5%",
+    "Gobi Capital 7.4%",
+    "Consulta 5.7%",
+    "BLS Capital 5.4%",
+    "McDonald Capital 5.3%",
+    "Gardner Russo 4.6%"
+   ],
+   "convergenceScore": 68,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/nflx-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "UBER",
+   "company": "Uber Technologies, Inc.",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 81,
+   "mosPrice": 61,
+   "currentPrice": 58.3,
+   "verdict": "BUY — at $58.30 Uber trades 28% under the $81 base value and below the $61 MOS price (~13× FY27E EPS, ~8.7% FCF yield) after a robotaxi-driven selloff; Q3 bookings +20%, EBITDA +31%, EPS +35%.",
+   "verdictClass": "buy",
+   "superInvestors": [
+    "Dorsey Asset Management 7.9%",
+    "Bill Ackman 7.6%",
+    "Appaloosa (Tepper) 6.6%",
+    "Terry Smith 4.7%",
+    "Gardner Russo 4.0%",
+    "Gavilan 3.7%"
+   ],
+   "convergenceScore": 66,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/uber-deep-dive-2026-12-17.html"
   }
  ]
 }

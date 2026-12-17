@@ -2125,7 +2125,7 @@ async function checkPw(){
           <option value="library">→ Library (filed by industry)</option>
         </select>
         <button class="watchlist-add-btn" style="background:var(--surface);color:var(--text);border:1px solid var(--border)" onclick="rsAddSection()" title="Create your own grouping; drag any card into it">➕ New section</button>
-        <span style="font-size:12px;color:var(--muted)">⠿ drag any card between sections — press and hold on a touch screen</span>
+        <span style="font-size:12px;color:var(--muted)">use ⇄ Move to… on any card, or drag the ⠿ handle (press and hold on a touch screen)</span>
         <button class="watchlist-add-btn" onclick="var i=document.getElementById('research-add');researchAddStock(i.value);i.value='';targHideSuggest();">Add &amp; queue deep dive</button>
         <span style="font-size:12px;color:var(--muted)">finds any US-listed stock or ETF; a new name is queued for its first deep dive automatically</span>
       </div>
@@ -2160,7 +2160,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-17a';
+const APP_BUILD = '2026-12-17b';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -3152,6 +3152,12 @@ function rsPlace(ticker, destId, beforeTicker) {
       dest.tickers.splice(idx, 0, ticker);
     }
   }
+}
+function rsMoveTo(t, dest) {
+  if (!dest) return;
+  rsPlace(t, dest, null);
+  const label = dest === 'lib' ? 'the library' : (rsSectionList().find(x => x.id === dest) || {}).label || dest;
+  saveWatchlistLocalState(`Moved ${canonicalTicker(t)} → ${label}`); renderResearchLibrary(); showWatchlistToast(`Moved ${canonicalTicker(t)} → ${label}`);
 }
 function rsRemoveFrom(secId, t) { rsPlace(t, 'lib', null); saveWatchlistLocalState(`${canonicalTicker(t)} filed back to the library`); renderResearchLibrary(); }
 function rsAddSection() {
@@ -6124,8 +6130,14 @@ async function renderResearchLibrary() {
         <option value="quarterly"${dueInfo.cadence === 'quarterly' ? ' selected' : ''}>Refresh: Quarterly</option>
         <option value="monthly"${dueInfo.cadence === 'monthly' ? ' selected' : ''}>Refresh: Monthly</option>
       </select>`;
-    const remove = opts.forever ? `<a onclick="researchRemoveForever('${r.ticker}')" title="Remove from Forever stocks (the report stays in the library)" style="cursor:pointer;color:var(--muted);font-size:12px;margin-left:auto">✕ remove</a>`
-      : opts.section ? `<a onclick="rsRemoveFrom('${opts.section}','${r.ticker}')" title="Back to the library (filed by industry)" style="cursor:pointer;color:var(--muted);font-size:12px;margin-left:auto">✕ remove</a>` : '';
+    const here = opts.forever ? 'forever' : (opts.section || 'lib');
+    const moveSel = `<select class="watchlist-control" style="font-size:11px;padding:3px 6px;margin-left:auto" title="Move this card to another section" onchange="rsMoveTo('${r.ticker}', this.value)">
+        <option value="" selected>⇄ Move to…</option>
+        ${here !== 'forever' ? '<option value="forever">⭐ Forever stocks</option>' : ''}
+        ${(researchSections.custom || []).filter(x => x.id !== here).map(x => `<option value="${x.id}">${escapeHtml(x.label)}</option>`).join('')}
+        ${here !== 'lib' ? '<option value="lib">📚 Library (by industry)</option>' : ''}
+      </select>`;
+    const remove = moveSel;
     return `<div style="background:var(--surface);border:1px solid var(--border);border-top:3px solid ${opts.forever ? 'var(--accent)' : opts.section ? 'var(--blue)' : 'var(--border)'};border-radius:8px;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:8px">
         <div>
