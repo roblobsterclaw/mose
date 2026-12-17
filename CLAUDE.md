@@ -227,6 +227,23 @@ means three authorization swaps, or Joe entering the other two by hand.
   IBKR contract 890493863). The old SPAC & New Issue ETF is **SPCK**. `index.html` said
   the opposite until 13 Sep 2026.
 
+## Ticker page + symbol-detail feed (17 Dec 2026, build 2026-12-17d)
+- Clicking any ticker opens the Seeking Alpha-style page (`openSymbolSnapshot` / `renderSymbolSnapshot` /
+  `spPointsFor` / `renderSymbolChart`): ranges 1D…10Y, volume, pre/post shading, crosshair, key data,
+  MOSE view, roster holders. It re-renders on every quote refresh via `spRefreshIfOpen()`.
+- Data: `symbol-detail/fund.json` + `symbol-detail/hist/<T>.json`, built by `scripts/update_symbol_detail.py`
+  from Yahoo and **published to gh-pages only** by a throwaway-commit step in `update-live-market-data.yml`
+  (`symbol-detail/` is gitignored on main; Firebase can't hold it — rules allow only `/mose` and the app
+  loads the whole node). Indices are keyed `IDX_GSPC` etc. Fundamentals + extended hours refresh every run;
+  5y daily / 10y weekly once a day (`_meta.json`, 20 h); intraday 5-min bars only for the Forever list,
+  Forever/Toll buckets, VOO and the indices (`priority_tickers()`).
+- Tabs: Buy · Super Investors · Research visible; My Holdings / Valuation / Watchlist behind **⋯ Hidden**
+  (`HIDDEN_GROUPS`, remembered per device in localStorage). Nothing deleted.
+- **Cost rule (Joe, 17 Dec 2026): no automatic AI report generation.** Deep dives are written on request in
+  a session (subagents), Firebase `ddRequests` marked done after publishing. `generate-deep-dives.yml` stays
+  but `ANTHROPIC_API_KEY` is deliberately unset. All price/fundamental data refreshes are free (Yahoo via
+  the Action).
+
 ## Research library
 - **Research tab (reworked 15 Dec 2026, Joe's call):** top section **⭐ Forever stocks** = `researchSections.forever`
   (synced state, seeded `RESEARCH_FOREVER_SEED` = VOO GOOGL AMZN SPCX TSLA META LLY WMT GE COST MELI SPGI V;

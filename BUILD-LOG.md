@@ -6,6 +6,36 @@
 
 ---
 
+## Session 27 — December 17, 2026 (ticker page, hidden tabs, symbol-detail feed) — build 2026-12-17d
+
+Joe's call: no automatic AI deep-dive generation (reports on request only, to keep cost at zero);
+build the free pieces — tab cleanup, Seeking Alpha-style ticker page, working chart ranges.
+
+- **Tab bar**: Buy · Super Investors · Research visible. My Holdings, Valuation, Watchlist sit
+  behind one **⋯ Hidden (3)** button (`HIDDEN_GROUPS`, `toggleHiddenGroups`, localStorage
+  `mose_show_hidden_tabs`). Nothing removed.
+- **Ticker page** (`openSymbolSnapshot`, rewritten): big price + change, pre/after-hours line with
+  live dot, ranges **1D/5D/1M/3M/6M/YTD/1Y/5Y/10Y** with the period % on each button, area chart
+  with volume bars, pre/post shading on 1D, hover/touch crosshair, day + 52-week range sliders,
+  key-data grid (prev close, open, vol, avg vol, mkt cap, EPS/PE TTM+FWD, div rate/yield/ex-date,
+  next earnings, 52-wk change, 50/200 MA, P/B, shares, Wall St rating), MOSE view (fair value, MOS
+  price = 75%, upside, verdict, bucket, owned, Core rank/holders, Forever badge, Open deep dive /
+  Research tab / Buy tab buttons), Core-then-Bench holder list with % of book and trend.
+  Re-renders on every 5-minute quote refresh (`spRefreshIfOpen`). Falls back to live-quotes +
+  price-history.json when the detail feed is missing.
+- **Feed**: `scripts/update_symbol_detail.py` (Yahoo v7 batched quotes w/ crumb for fundamentals +
+  extended hours every run; v8 chart 5y/1d + 10y/1wk once a day; 5d/5m intraday incl. pre/post for
+  the Forever + Forever/Toll bucket names + VOO + indices). Writes `symbol-detail/fund.json`,
+  `symbol-detail/hist/<T>.json` (`^GSPC` → `IDX_GSPC`), `_meta.json`. **Published to gh-pages only**:
+  new step in `update-live-market-data.yml` restores the folder from gh-pages, runs the script,
+  `git add -f`, throwaway commit, force-push gh-pages, reset to main. `symbol-detail/` is gitignored
+  on main (Firebase rules only allow `/mose`, and the app loads all of `/mose.json`, so ~14 MB of
+  history could not go there). ~75 KB per ticker with intraday.
+- Headless check: all 9 ranges correct on AAPL (1D 52 pre-market bars, 5Y 1254, 10Y 524 weekly),
+  fallback path on GOOGL, hidden-tab toggle both ways, no console errors.
+- Not done / later: card sparklines on Buy/Research still use price-history.json (1y); the ticker
+  page's "Fair value" shows whatever the newest report/DCF carries (AAPL still the June $101 model).
+
 ## Session 26 — December 17, 2026 (Claude) — Super Investors data audit, Q3 consensus, QSR
 Joe asked when the Super Investors data was last updated. Audit: 13F filings for the 141 roster filers were fresh (weekly tracker, 8 Dec, Q3 2026) and so were the Investors cards; the **Consensus tab was stuck on Q2 since 17 Sep** because the tracker never ran the consensus/cusip builders; the 15 Dec run had failed on a push race. Fixed both in `update-13f-tracker.yml`, dispatched it (a local pull cannot finish inside the 10-minute cap): 1,116 filings, 0 failures, **first Q3 2026 Core 25** — in NVDA/VEEV/MELI, out FICO/BKNG/SUNB, META #3 with 19 core holders. Universe tab (Q1 data, 7 Sep) and dossiers (Sep) noted as the remaining stale pieces. Also: **QSR** added to Forever at Joe's request with a first deep dive (FAIR, $84 base vs $77; Ackman's "new" flag was a filer-CIK artifact — he has held since 2012).
 
