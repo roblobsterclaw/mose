@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T13:10:00+00:00",
+ "generated_at": "2026-12-17T13:55:00+00:00",
  "reports": [
   {
    "ticker": "AAPL",
@@ -1278,6 +1278,25 @@
    ],
    "convergenceScore": 66,
    "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/uber-deep-dive-2026-12-17.html"
+  },
+  {
+   "ticker": "QSR",
+   "company": "Restaurant Brands International Inc.",
+   "reportDate": "2026-12-17",
+   "intrinsicValue": 84,
+   "mosPrice": 63,
+   "currentPrice": 77.15,
+   "verdict": "FAIR — HOLD, buy at $70 or below. Q3 comps +3.8% (BK US +8.4%, Tims +1.8%, Popeyes −2.2%), adj EPS $1.10, leverage 4.0×. $77 vs $84 base (19× 2027E $4.41), MOS $63; ~11% expected return (3.4% yield + 8% growth) but no discount. Forever-grade durability, Toll-booth growth.",
+   "verdictClass": "fair",
+   "superInvestors": [
+    "Seth Klarman 9.5%",
+    "EdgePoint 9.2%",
+    "Bill Ackman 5.1%",
+    "Corvex 1.8%",
+    "Kiltearn 1.4%"
+   ],
+   "convergenceScore": 45,
+   "reportUrl": "https://roblobsterclaw.github.io/mose/deep-dives/qsr-deep-dive-2026-12-17.html"
   }
  ]
 }
