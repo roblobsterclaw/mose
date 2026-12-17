@@ -39,6 +39,22 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add live-quotes.json symbol-snapshots.json price-history.json pipeline-status.json
             git commit -m "Update live market data"
+            git pull --rebase origin main
             git push origin main
-            git push origin HEAD:gh-pages --force
           fi
+      # Ticker-page feed (fundamentals + pre/post every run, 5y/10y history daily,
+      # intraday bars for the Forever/buy-list names): published to gh-pages ONLY.
+      # symbol-detail/ is gitignored on main; it rides a throwaway commit so the
+      # site serves ~14 MB of history without the public repo carrying the churn.
+      - name: Symbol detail → gh-pages
+        if: always()
+        run: |
+          git fetch origin gh-pages --depth=1 || true
+          git checkout origin/gh-pages -- symbol-detail 2>/dev/null || true
+          python scripts/update_symbol_detail.py || echo "symbol detail skipped"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f symbol-detail
+          git commit -q -m "Symbol detail (gh-pages only)" || true
+          git push origin HEAD:gh-pages --force
+          git reset -q --hard origin/main

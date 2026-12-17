@@ -615,6 +615,9 @@
   .rs-section-head .rs-tools { margin-left: auto; display: flex; gap: 10px; font-size: 12px; }
   .rs-section-head .rs-tools a { cursor: pointer; color: var(--muted); }
   .rs-section-head .rs-tools a:hover { color: var(--accent); }
+  .tab-btn-more { margin-left: auto; opacity: .75; font-weight: 700; }
+  .tab-btn-more:hover { opacity: 1; }
+  .tab-btn-hidden { opacity: .8; }
   .build-badge { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--bg); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 9px; margin-right: 8px; cursor: pointer; white-space: nowrap; vertical-align: middle; }
   .build-badge:hover { background: var(--accent); color: #fff; }
   .targ-divider { margin: 30px 0 14px; padding-top: 12px; border-top: 5px solid var(--accent); }
@@ -903,72 +906,110 @@
   }
   #watchlist-toast.show { opacity: 1; transform: translateY(0); }
 
-  /* SYMBOL SNAPSHOT */
+  /* SYMBOL PAGE (ticker click → Seeking Alpha-style detail, build 2026-12-17d) */
   .symbol-modal-backdrop {
     position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 9998;
-    display: none; align-items: center; justify-content: center; padding: 18px;
+    display: none; align-items: flex-start; justify-content: center; padding: 18px;
   }
   .symbol-modal-backdrop.show { display: flex; }
   .symbol-modal {
-    width: min(980px, 96vw); max-height: 92vh; overflow: auto;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    width: min(1040px, 96vw); max-height: 94vh; overflow: auto;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
     box-shadow: 0 18px 70px rgba(0,0,0,0.55);
   }
   .symbol-modal-header {
     display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-    padding: 16px 18px; border-bottom: 1px solid var(--border); background: var(--surface);
+    padding: 16px 20px 12px; border-bottom: 1px solid var(--border); background: var(--surface);
+    position: sticky; top: 0; z-index: 2;
   }
-  .symbol-title { display: flex; flex-direction: column; gap: 4px; }
+  .symbol-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .symbol-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .symbol-title-row .ticker { font-size: 22px; text-decoration: none; }
+  .symbol-title-row .ticker { font-size: 24px; text-decoration: none; cursor: default; }
   .symbol-name { color: var(--soft-text); font-size: 13px; font-weight: 600; }
+  .symbol-exch { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .4px; }
   .symbol-close {
     background: transparent; border: 1px solid var(--border); color: var(--muted);
-    border-radius: 999px; width: 30px; height: 30px; cursor: pointer; font-size: 16px;
+    border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 18px; flex: none;
   }
   .symbol-close:hover { color: var(--text); border-color: var(--accent); }
-  .symbol-modal-body { padding: 16px 18px 18px; }
-  .symbol-snapshot-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 10px; margin-bottom: 14px;
-  }
-  .symbol-metric {
-    border: 1px solid var(--border); background: var(--surface); border-radius: 7px;
-    padding: 10px;
-  }
-  .symbol-metric .label {
-    color: var(--soft-text); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;
-    margin-bottom: 5px; font-weight: 800;
-  }
-  .symbol-metric .value { font-size: 16px; font-weight: 800; color: var(--heading); }
+  .symbol-modal-body { padding: 14px 20px 20px; }
+  .sp-price-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+  .sp-price { font-size: 38px; font-weight: 900; color: var(--heading); letter-spacing: -0.5px; line-height: 1; }
+  .sp-change { font-size: 18px; font-weight: 800; }
+  .sp-change.up { color: var(--green); } .sp-change.down { color: var(--red); }
+  .sp-sub { color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .sp-ext { font-weight: 800; }
+  .sp-ext .up { color: var(--green); } .sp-ext .down { color: var(--red); }
+  .sp-live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 5px; vertical-align: middle; box-shadow: 0 0 0 3px rgba(46,160,67,.25); }
+  .sp-live-dot.closed { background: var(--muted); box-shadow: none; }
   .symbol-chart-shell {
-    border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-    padding: 12px; margin-bottom: 14px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+    padding: 12px 12px 8px; margin-bottom: 14px; position: relative;
   }
   .symbol-chart-toolbar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-bottom: 10px; flex-wrap: wrap;
+    margin-bottom: 8px; flex-wrap: wrap;
   }
-  .range-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+  .range-controls { display: flex; gap: 4px; flex-wrap: wrap; }
   .range-btn {
-    background: var(--bg); border: 1px solid var(--border); color: var(--muted);
-    border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 11px; font-weight: 700;
+    background: transparent; border: 1px solid transparent; color: var(--muted);
+    border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 12px; font-weight: 800; line-height: 1.1;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 44px;
   }
-  .range-btn.active, .range-btn:hover { border-color: var(--accent); color: var(--accent); }
-  #symbol-chart { width: 100%; height: 280px; display: block; }
-  .symbol-notes {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+  .range-btn small { font-size: 10px; font-weight: 700; opacity: .85; }
+  .range-btn small.up { color: var(--green); } .range-btn small.down { color: var(--red); }
+  .range-btn:hover { border-color: var(--border); color: var(--text); }
+  .range-btn.active { background: var(--bg); border-color: var(--accent); color: var(--heading); }
+  .sp-chart-wrap { position: relative; }
+  #symbol-chart { width: 100%; height: 340px; display: block; touch-action: pan-y; cursor: crosshair; }
+  .sp-tip {
+    position: absolute; pointer-events: none; display: none; z-index: 3;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px;
+    font-size: 11px; font-weight: 700; color: var(--text); white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.4);
   }
-  .symbol-note {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
-    padding: 10px; font-size: 12px; color: var(--soft-text); line-height: 1.45; font-weight: 600;
-  }
-  .symbol-note strong { color: var(--heading); display: block; margin-bottom: 4px; font-weight: 800; }
+  .sp-tip b { color: var(--heading); font-size: 13px; display: block; }
+  .sp-tip span { color: var(--muted); }
+  .sp-chart-foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; font-weight: 700; padding: 6px 2px 0; flex-wrap: wrap; gap: 8px; }
   .symbol-empty-chart {
     display: flex; min-height: 220px; align-items: center; justify-content: center;
     color: var(--soft-text); text-align: center; padding: 20px; border: 1px dashed var(--border); font-weight: 700;
     border-radius: 8px; background: var(--bg);
   }
+  .sp-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .sp-cols { grid-template-columns: 1fr; } .sp-price { font-size: 32px; } #symbol-chart { height: 260px; } }
+  .sp-panel { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 12px 14px; }
+  .sp-panel h4 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--soft-text); font-weight: 900; }
+  .sp-kv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .sp-kv .row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .sp-kv .row:nth-last-child(-n+2) { border-bottom: 0; }
+  @media (max-width: 520px) { .sp-kv { grid-template-columns: 1fr; } .sp-kv .row:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); } .sp-kv .row:last-child { border-bottom: 0; } }
+  .sp-kv .k { color: var(--muted); font-weight: 600; }
+  .sp-kv .v { color: var(--heading); font-weight: 800; text-align: right; white-space: nowrap; }
+  .sp-range { margin: 6px 0 10px; }
+  .sp-range .lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+  .sp-range .lbl b { color: var(--heading); }
+  .sp-range .bar { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--red) 0%, var(--yellow) 50%, var(--green) 100%); opacity: .9; }
+  .sp-range .pin { position: absolute; top: -4px; width: 4px; height: 14px; border-radius: 2px; background: var(--heading); box-shadow: 0 0 0 2px var(--surface); transform: translateX(-50%); }
+  .sp-mose-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .sp-mose-grid .cell { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .sp-mose-grid .cell .l { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--soft-text); font-weight: 800; margin-bottom: 3px; }
+  .sp-mose-grid .cell .n { font-size: 17px; font-weight: 900; color: var(--heading); }
+  .sp-mose-grid .cell .n.up { color: var(--green); } .sp-mose-grid .cell .n.down { color: var(--red); }
+  .sp-verdict { font-size: 12px; color: var(--soft-text); font-weight: 600; line-height: 1.5; }
+  .sp-verdict b { color: var(--heading); }
+  .sp-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .sp-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 7px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; }
+  .sp-btn.primary { border-color: var(--accent); color: var(--accent); }
+  .sp-btn:hover { border-color: var(--accent); }
+  .sp-holders { font-size: 12px; }
+  .sp-holders .h { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .sp-holders .h:last-child { border-bottom: 0; }
+  .sp-holders .h .nm { color: var(--text); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-holders .h .pc { color: var(--heading); font-weight: 800; white-space: nowrap; }
+  .sp-wing { font-size: 9px; font-weight: 900; letter-spacing: .5px; padding: 1px 5px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; }
+  .sp-wing.core { background: var(--accent); color: #fff; } .sp-wing.bench { background: var(--border); color: var(--text); }
+  .sp-trend-up { color: var(--green); } .sp-trend-down { color: var(--red); }
+  .sp-foot { color: var(--muted); font-size: 11px; font-weight: 600; margin-top: 12px; }
 
   /* LIGHT THEME OVERRIDES */
   body.theme-light {
@@ -2161,7 +2202,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-17c';
+const APP_BUILD = '2026-12-17d';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -3360,6 +3401,17 @@ const TAB_GROUPS = [
       { id: 'portfolio', label: 'Watchlist' },
       { id: 'cockpit',   label: 'Command Center' } ] },
 ];
+// Joe's call (17 Dec 2026): the day-to-day app is Buy · Super Investors · Research.
+// My Holdings, Valuation and Watchlist still exist (their data feeds the Buy
+// tab) but sit behind one ⋯ Hidden button; the choice is remembered per device.
+const HIDDEN_GROUPS = new Set(['mine', 'value', 'watch']);
+let showHiddenGroups = localStorage.getItem('mose_show_hidden_tabs') === '1';
+function toggleHiddenGroups() {
+  showHiddenGroups = !showHiddenGroups;
+  localStorage.setItem('mose_show_hidden_tabs', showHiddenGroups ? '1' : '0');
+  const active = document.querySelector('.tab-panel.active');
+  renderTabBars(active ? active.id.replace(/^tab-/, '') : 'targets');
+}
 // Remembers the sub-tab you were last on in each group, so coming back to a
 // group returns you where you left off rather than resetting to the first.
 const _groupLastTab = {};
@@ -3369,10 +3421,13 @@ function renderTabBars(activeTab) {
   const g = groupForTab(activeTab);
   const primary = document.getElementById('tab-bar-primary');
   if (primary) {
-    primary.innerHTML = TAB_GROUPS.map(grp => {
+    const activeHidden = g && HIDDEN_GROUPS.has(g.id);
+    const visible = TAB_GROUPS.filter(grp => !HIDDEN_GROUPS.has(grp.id) || showHiddenGroups || (g && grp.id === g.id));
+    primary.innerHTML = visible.map(grp => {
       const target = _groupLastTab[grp.id] || grp.tabs[0].id;
-      return `<button class="tab-btn${g && grp.id === g.id ? ' active' : ''}" onclick="switchTab('${target}')">${grp.label}</button>`;
-    }).join('');
+      return `<button class="tab-btn${g && grp.id === g.id ? ' active' : ''}${HIDDEN_GROUPS.has(grp.id) ? ' tab-btn-hidden' : ''}" onclick="switchTab('${target}')">${grp.label}</button>`;
+    }).join('')
+      + `<button class="tab-btn tab-btn-more" onclick="toggleHiddenGroups()" title="${showHiddenGroups ? 'Hide My Holdings, Valuation and Watchlist' : 'Show My Holdings, Valuation and Watchlist'}">${showHiddenGroups ? '⋯ Hide' : '⋯ Hidden'}${!showHiddenGroups && !activeHidden ? ' <span style="opacity:.6;font-weight:600">(3)</span>' : ''}</button>`;
   }
   const sub = document.getElementById('tab-bar-sub');
   if (sub) {
@@ -3492,6 +3547,7 @@ async function loadLiveMarketData(showToast) {
     // has to re-render when quotes land or those cells stay blank all session.
     if (typeof renderTargets === 'function') renderTargets();
     if (typeof renderReentry === 'function') renderReentry();
+    if (typeof spRefreshIfOpen === 'function') spRefreshIfOpen();   // ticker page re-renders with each quote refresh
     if (showToast) showWatchlistToast(`Quotes refreshed: ${(data.quotes || []).length} tickers`);
     return true;
   } catch(e) {
@@ -6243,7 +6299,7 @@ async function renderResearchLibrary() {
 // SYMBOL SNAPSHOT MODAL
 // ============================================================
 async function loadSymbolData() {
-  await Promise.allSettled([loadSymbolSnapshots(), loadPriceHistory()]);
+  await Promise.allSettled([loadSymbolSnapshots(), loadPriceHistory(), loadSymbolDetailFund()]);
 }
 
 async function loadSymbolSnapshots() {
@@ -6281,16 +6337,19 @@ function getSymbolSnapshot(ticker) {
   const val = getValuationForTicker(key, dcfMap);
   const owns = computeJoeOwns()[key];
   const topIndex = (liveMarketData?.indices || []).find(i => canonicalTicker(i.ticker) === key || i.ticker === ticker);
+  const fund = spFund(key, ticker);
 
   return {
     ticker: key,
     displayTicker: ticker,
-    name: stored.name || candidate?.name || dcf?.company || report?.company || topIndex?.name || key,
-    type: stored.type || (String(ticker).startsWith('^') ? 'Index' : 'Equity'),
+    name: fund?.name || stored.name || candidate?.name || dcf?.company || report?.company || topIndex?.name || key,
+    type: fund?.type === 'ETF' ? 'ETF' : fund?.type === 'INDEX' ? 'Index' : (stored.type || (String(ticker).startsWith('^') ? 'Index' : 'Equity')),
+    exchange: fund?.exchange || '',
     quote,
-    price: quote.price ?? topIndex?.price ?? val.price,
-    changePct: quote.change_pct ?? topIndex?.change_pct ?? null,
-    volume: quote.volume ?? null,
+    fund,
+    price: quote.price ?? fund?.price ?? topIndex?.price ?? val.price,
+    changePct: quote.change_pct ?? fund?.change_pct ?? topIndex?.change_pct ?? null,
+    volume: quote.volume ?? fund?.volume ?? null,
     valuation: val,
     candidate,
     dcf,
@@ -6304,13 +6363,57 @@ function getSymbolSnapshot(ticker) {
   };
 }
 
+// ---- symbol-detail feed (gh-pages only; written by scripts/update_symbol_detail.py) ----
+// fund.json  = fundamentals + pre/post-market for every tracked ticker, refreshed with the quotes.
+// hist/<T>.json = 5y daily + 10y weekly (daily refresh) + 5-day intraday bars for the Forever/buy names.
+let spFundData = {};
+let spFundLoadedAt = 0;
+const spHistCache = {};
+async function loadSymbolDetailFund() {
+  try {
+    const r = await fetch('symbol-detail/fund.json?v=' + Date.now());
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    spFundData = await r.json(); spFundLoadedAt = Date.now();
+  } catch { /* feed not published yet — the page falls back to live-quotes */ }
+}
+function spFund(key, raw) {
+  const k = String(key || '').startsWith('^') ? 'IDX_' + key.slice(1) : key;
+  return spFundData[k] || spFundData[key] || spFundData[String(raw || '').replace('^', 'IDX_')] || spFundData[String(key).replace('.', '-')] || null;
+}
+async function spLoadHistory(key) {
+  const k = String(key).startsWith('^') ? 'IDX_' + key.slice(1) : key.replace('.', '-');
+  const c = spHistCache[k];
+  if (c && Date.now() - c.at < 4 * 60 * 1000) return c.data;
+  try {
+    const r = await fetch('symbol-detail/hist/' + encodeURIComponent(k) + '.json?v=' + Math.floor(Date.now() / 240000));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    spHistCache[k] = { at: Date.now(), data };
+    return data;
+  } catch { spHistCache[k] = { at: Date.now(), data: null }; return null; }
+}
+
+const SP_RANGES = ['1D', '5D', '1M', '3M', '6M', 'YTD', '1Y', '5Y', '10Y'];
+let spHist = null;          // history for the open symbol
+let spSeries = [];          // points drawn: {t:Date, v:close, vol}
+let spHover = -1;
 function openSymbolSnapshot(ticker) {
   activeSymbolTicker = canonicalTicker(ticker);
-  activeSymbolRange = '1Y';
+  spHist = null; spSeries = []; spHover = -1;
   const backdrop = document.getElementById('symbol-modal-backdrop');
-  if (backdrop) backdrop.classList.add('show');
-  document.querySelectorAll('.range-btn').forEach(b => b.classList.toggle('active', b.dataset.range === '1Y'));
+  if (backdrop) { backdrop.classList.add('show'); backdrop.scrollTop = 0; }
   renderSymbolSnapshot(ticker);
+  const want = activeSymbolTicker;
+  if (Date.now() - spFundLoadedAt > 4 * 60 * 1000) loadSymbolDetailFund().then(() => { if (activeSymbolTicker === want) renderSymbolSnapshot(ticker); });
+  spLoadHistory(want).then(h => {
+    if (activeSymbolTicker !== want) return;
+    spHist = h;
+    // default range: 1D when today's bars exist and the market has traded, else 1Y
+    const hasIntraday = h && Array.isArray(h.intraday) && h.intraday.length > 10;
+    if (!SP_RANGES.includes(activeSymbolRange) || (activeSymbolRange === '1D' && !hasIntraday)) activeSymbolRange = '1Y';
+    if (hasIntraday && h.session && Date.now() / 1000 > h.session.start - 5.5 * 3600 && activeSymbolRange === '1Y') activeSymbolRange = '1D';
+    renderSymbolRanges(); renderSymbolChart();
+  });
 }
 
 function closeSymbolSnapshot() {
@@ -6320,86 +6423,227 @@ function closeSymbolSnapshot() {
 
 function setSymbolRange(range, btn) {
   activeSymbolRange = range;
-  document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  renderSymbolRanges();
   renderSymbolChart();
 }
 
-function metric(label, value) {
-  return `<div class="symbol-metric"><div class="label">${label}</div><div class="value">${value ?? '—'}</div></div>`;
+// Re-render the open page on every quote refresh so it is alive while the market trades.
+function spRefreshIfOpen() {
+  const b = document.getElementById('symbol-modal-backdrop');
+  if (!b || !b.classList.contains('show') || !activeSymbolTicker) return;
+  const t = activeSymbolTicker;
+  loadSymbolDetailFund().then(() => { if (activeSymbolTicker === t) renderSymbolSnapshot(t); });
+  if (activeSymbolRange === '1D' || activeSymbolRange === '5D') {
+    delete spHistCache[t.startsWith('^') ? 'IDX_' + t.slice(1) : t.replace('.', '-')];
+    spLoadHistory(t).then(h => { if (activeSymbolTicker === t && h) { spHist = h; renderSymbolRanges(); renderSymbolChart(); } });
+  }
+}
+
+function spNum(v, d = 2) { return Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—'; }
+function spBig(v) {
+  if (!Number.isFinite(v)) return '—';
+  if (v >= 1e12) return '$' + (v / 1e12).toFixed(2) + 'T';
+  if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+  if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M';
+  return fmtDollar(v);
+}
+function spVol(v) { if (!Number.isFinite(v)) return '—'; if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B'; if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M'; if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K'; return String(Math.round(v)); }
+function spDate(ts) { if (!ts) return '—'; const d = new Date(ts * 1000); return d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); }
+function spRangeBar(label, lo, hi, cur) {
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || !Number.isFinite(cur) || hi <= lo) return '';
+  const pct = Math.max(0, Math.min(100, ((cur - lo) / (hi - lo)) * 100));
+  return `<div class="sp-range"><div class="lbl"><span>${label}</span><b>${fmtPrice(lo)} – ${fmtPrice(hi)}</b></div><div class="bar"><div class="pin" style="left:${pct.toFixed(1)}%"></div></div></div>`;
 }
 
 function renderSymbolSnapshot(ticker) {
   const s = getSymbolSnapshot(ticker);
+  const f = s.fund || {};
   const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
   setText('symbol-modal-ticker', s.displayTicker || s.ticker);
   setText('symbol-modal-type', s.type);
   setText('symbol-modal-name', s.name);
+  setText('symbol-modal-exch', f.exchange ? `${f.exchange}${f.currency && f.currency !== 'USD' ? ' · ' + f.currency : ''}` : '');
 
-  const price = Number.isFinite(s.price) ? fmtPrice(s.price) : '—';
-  const change = Number.isFinite(s.changePct) ? fmtChange(s.changePct) : '—';
-  const rangeHigh = s.metrics?.week52High;
-  const rangeLow = s.metrics?.week52Low;
-  const offHigh = Number.isFinite(s.price) && Number.isFinite(rangeHigh) ? (((s.price - rangeHigh) / rangeHigh) * 100) : null;
-  const fromLow = Number.isFinite(s.price) && Number.isFinite(rangeLow) ? (((s.price - rangeLow) / rangeLow) * 100) : null;
+  // --- price block ---
+  const price = Number.isFinite(s.price) ? s.price : null;
+  const chg = Number.isFinite(s.changePct) ? s.changePct : null;
+  const prev = Number.isFinite(f.prev_close) ? f.prev_close : (price != null && chg != null ? price / (1 + chg / 100) : null);
+  const chgAbs = price != null && prev != null ? price - prev : null;
+  setText('sp-price', price != null ? fmtPrice(price) : '—');
+  const chEl = document.getElementById('sp-change');
+  if (chEl) {
+    chEl.className = 'sp-change ' + (chg == null ? '' : chg >= 0 ? 'up' : 'down');
+    chEl.textContent = chg == null ? '' : `${chgAbs != null ? (chgAbs >= 0 ? '+' : '−') + Math.abs(chgAbs).toFixed(2) + ' ' : ''}(${fmtChange(chg)})`;
+  }
+  const sub = [];
+  const state = f.marketState || '';
+  const isOpen = state === 'REGULAR';
+  const asOf = f.updated ? new Date(f.updated) : (liveMarketData?.generated_at ? new Date(liveMarketData.generated_at) : null);
+  sub.push(`<span><span class="sp-live-dot ${isOpen ? '' : 'closed'}"></span>${isOpen ? 'Market open' : state === 'PRE' ? 'Pre-market' : state === 'POST' || state === 'POSTPOST' ? 'After hours' : 'Market closed'}${asOf ? ' · as of ' + asOf.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ''}</span>`);
+  if (f.extended && Number.isFinite(f.extended.price) && f.extended.session !== 'regular') {
+    const e = f.extended, up = (e.change_pct || 0) >= 0;
+    sub.push(`<span class="sp-ext">${e.session === 'pre' ? 'Pre-market' : 'After hours'}: <span class="${up ? 'up' : 'down'}">${fmtPrice(e.price)} (${fmtChange(e.change_pct)})</span>${e.time ? ' · ' + new Date(e.time * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ''}</span>`);
+  }
+  const subEl = document.getElementById('sp-sub'); if (subEl) subEl.innerHTML = sub.join('');
 
-  const metricsEl = document.getElementById('symbol-metrics');
-  if (metricsEl) {
-    metricsEl.innerHTML = [
-      metric('Price / Level', price),
-      metric('Daily Change', change),
-      metric('52W High', fmtPrice(rangeHigh)),
-      metric('52W Low', fmtPrice(rangeLow)),
-      metric('Off 52W High', Number.isFinite(offHigh) ? fmtPct(offHigh) : '—'),
-      metric('From 52W Low', Number.isFinite(fromLow) ? fmtPct(fromLow) : '—'),
-      metric('Market Cap', s.metrics?.marketCap ? fmtDollar(s.metrics.marketCap) : '—'),
-      metric('P/E', Number.isFinite(s.metrics?.peRatio) ? s.metrics.peRatio.toFixed(1) : '—'),
-      metric('Volume', s.volume ? Math.round(s.volume).toLocaleString() : '—'),
-      metric('MOS', mosPill(s.valuation?.mos, s.valuation?.price, s.valuation?.iv)),
-      metric('Bucket', s.bucket ? (WATCHLIST_BUCKETS[s.bucket]?.label || s.bucket) : '—'),
-      metric('Research', s.researchStatus ? (RESEARCH_LABELS[s.researchStatus] || s.researchStatus) : '—')
-    ].join('');
+  // --- key data ---
+  const bars = document.getElementById('sp-ranges-bars');
+  if (bars) bars.innerHTML = spRangeBar('Day range', f.day_low, f.day_high, price) + spRangeBar('52-week range', f.week52_low ?? s.metrics?.week52Low, f.week52_high ?? s.metrics?.week52High, price);
+  const kv = [];
+  const row = (k, v) => { if (v !== undefined && v !== null && v !== '—' && v !== '') kv.push(`<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`); };
+  row('Prev. close', fmtPrice(prev));
+  row('Open', Number.isFinite(f.open) ? fmtPrice(f.open) : null);
+  row('Volume', spVol(s.volume));
+  row('Avg vol (3M)', spVol(f.avg_vol_3m));
+  row('Market cap', spBig(f.market_cap ?? s.metrics?.marketCap));
+  row('EPS (TTM)', Number.isFinite(f.eps_ttm) ? '$' + spNum(f.eps_ttm) : null);
+  row('EPS (FWD)', Number.isFinite(f.eps_fwd) ? '$' + spNum(f.eps_fwd) : null);
+  row('P/E (TTM)', Number.isFinite(f.pe_ttm) ? spNum(f.pe_ttm, 1) : (Number.isFinite(s.metrics?.peRatio) ? spNum(s.metrics.peRatio, 1) : null));
+  row('P/E (FWD)', Number.isFinite(f.pe_fwd) ? spNum(f.pe_fwd, 1) : null);
+  row('Div rate (TTM)', Number.isFinite(f.div_rate) && f.div_rate > 0 ? '$' + spNum(f.div_rate) : (f.type === 'EQUITY' || f.type === 'ETF' ? '—' : null));
+  row('Div yield', Number.isFinite(f.div_yield) && f.div_yield > 0 ? spNum(f.div_yield) + '%' : null);
+  row('Ex-div date', f.div_date ? spDate(f.div_date) : null);
+  row('Next earnings', f.earnings_ts ? spDate(f.earnings_ts) + (f.earnings_estimate ? ' (est.)' : '') : null);
+  row('52-wk change', Number.isFinite(f.week52_change_pct) ? `<span class="${f.week52_change_pct >= 0 ? 'sp-trend-up' : 'sp-trend-down'}">${fmtChange(f.week52_change_pct)}</span>` : null);
+  row('50-day avg', Number.isFinite(f.ma50) ? fmtPrice(f.ma50) : null);
+  row('200-day avg', Number.isFinite(f.ma200) ? fmtPrice(f.ma200) : null);
+  row('Price / book', Number.isFinite(f.price_to_book) ? spNum(f.price_to_book, 1) : null);
+  row('Shares out', Number.isFinite(f.shares_out) ? spVol(f.shares_out) : null);
+  row('Wall St. rating', f.analyst_rating || null);
+  const kvEl = document.getElementById('sp-kv');
+  if (kvEl) kvEl.innerHTML = kv.length ? kv.join('') : '<div class="row"><span class="k">Fundamentals arrive with the next data run.</span></div>';
+
+  // --- MOSE view ---
+  const v = s.valuation || {};
+  const iv = Number.isFinite(v.iv) ? v.iv : null;
+  const mosPrice = iv != null ? iv * 0.75 : null;
+  const upside = iv != null && price ? ((iv - price) / price) * 100 : null;
+  const mose = document.getElementById('sp-mose');
+  if (mose) {
+    const bucketId = typeof canonicalBucketFor === 'function' ? canonicalBucketFor(s.ticker) : null;
+    const bucketObj = bucketId && targetsData?.ira?.buckets ? targetsData.ira.buckets.find(b => b.id === bucketId) : null;
+    const ownedAll = typeof targOwnedAll === 'function' ? targOwnedAll(s.ticker) : 0;
+    const cons = (consensusData?.rows || []).find(r => r.ticker === s.ticker || r.ticker === s.ticker.replace('.', '-'));
+    const cells = [
+      `<div class="cell"><div class="l">Fair value</div><div class="n">${iv != null ? fmtPrice(iv) : '—'}</div></div>`,
+      `<div class="cell"><div class="l">MOS price (75%)</div><div class="n">${mosPrice != null ? fmtPrice(mosPrice) : '—'}</div></div>`,
+      `<div class="cell"><div class="l">Upside to fair</div><div class="n ${upside == null ? '' : upside >= 0 ? 'up' : 'down'}">${upside != null ? fmtPct(upside) : '—'}</div></div>`
+    ];
+    const bits = [];
+    if (s.report?.recommendation || s.report?.verdict) bits.push(`<b>${escapeHtml(String(s.report.recommendation || s.report.verdict))}</b>`);
+    else if (s.candidate?.action || v.signal) bits.push(`<b>${escapeHtml(s.candidate?.action || v.signal)}</b>`);
+    if (s.report?.reportDate) bits.push(`report ${escapeHtml(String(s.report.reportDate))}`);
+    if (bucketObj) bits.push(`bucket: <b>${escapeHtml(bucketObj.name || bucketObj.label || bucketId)}</b>`);
+    if (ownedAll > 0) bits.push(`owned across accounts: <b>${fmtDollar(ownedAll)}</b>`);
+    else if (s.owns?.value) bits.push(`Joe owns ~${fmtDollar(s.owns.value)}`);
+    if (cons) bits.push(`Core holders <b>${cons.core_now ?? 0}</b>${cons.core_rank ? ` · Core rank #${cons.core_rank}` : ''} · all voters <b>${cons.now ?? 0}</b>`);
+    const fv = (typeof researchSections !== 'undefined' && researchSections?.forever || []).includes(s.ticker) ? '<span class="sp-wing core">FOREVER</span>' : '';
+    const actions = [];
+    if (s.report?.reportUrl) actions.push(`<a class="sp-btn primary" href="${s.report.reportUrl}" target="_blank">📄 Open deep dive</a>`);
+    actions.push(`<button class="sp-btn" onclick="closeSymbolSnapshot(); switchTab('research'); setTimeout(()=>{ const el=[...document.querySelectorAll('[data-rs-ticker]')].find(e=>e.dataset.rsTicker==='${s.ticker}'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },150)">Research tab</button>`);
+    if (bucketObj) actions.push(`<button class="sp-btn" onclick="closeSymbolSnapshot(); switchTab('targets')">Buy tab</button>`);
+    mose.innerHTML = `<div class="sp-mose-grid">${cells.join('')}</div><div class="sp-verdict">${fv}${bits.length ? bits.join(' · ') : 'No MOSE valuation yet — add it on the Research tab to queue a deep dive.'}</div><div class="sp-actions">${actions.join('')}</div>`;
   }
 
-  const notesEl = document.getElementById('symbol-notes');
-  if (notesEl) {
-    const reportLink = s.report?.reportUrl ? `<a class="dd-report-link" href="${s.report.reportUrl}" target="_blank">Open Deep Dive</a>` : 'No completed deep dive yet.';
-    notesEl.innerHTML = [
-      `<div class="symbol-note"><strong>MOSE View</strong>${escapeHtml(s.candidate?.action || s.valuation?.signal || 'Watching for current data.')} ${s.candidate?.score ? `Score ${s.candidate.score}.` : ''}</div>`,
-      `<div class="symbol-note"><strong>Ownership</strong>${s.owns ? `Joe owns ${s.owns.shares} shares${s.owns.value ? `, about ${fmtDollar(s.owns.value)}` : ''}.` : 'Not currently found in Joe holdings.'}</div>`,
-      `<div class="symbol-note"><strong>Research</strong>${reportLink}</div>`,
-      `<div class="symbol-note"><strong>Data Source</strong>${escapeHtml(s.source)} · ${escapeHtml(s.quote?.date || liveMarketData?.generated_at || 'latest snapshot')}</div>`
-    ].join('');
+  // --- roster holders ---
+  const hEl = document.getElementById('sp-holders');
+  if (hEl) {
+    const wingOf = {};
+    (typeof rosterData !== 'undefined' ? rosterData : []).forEach(r => { wingOf[siNorm(r.name)] = String(r.wing || 'bench').toLowerCase(); if (r.fund) wingOf[siNorm(r.fund)] = wingOf[siNorm(r.name)]; });
+    const rows = (typeof allHoldings !== 'undefined' ? allHoldings : []).filter(h => h.ticker === s.ticker || h.ticker === s.ticker.replace('.', '-'))
+      .map(h => ({ ...h, wing: wingOf[siNorm(h.investor)] || 'bench' }))
+      .sort((a, b) => (a.wing === b.wing ? 0 : a.wing === 'core' ? -1 : 1) || ((b.pct_portfolio || 0) - (a.pct_portfolio || 0)));
+    if (!rows.length) hEl.innerHTML = '<div class="muted" style="font-size:12px">No tracked 13F filer holds it.</div>';
+    else {
+      const core = rows.filter(r => r.wing === 'core').length;
+      const top = rows.slice(0, 8);
+      hEl.innerHTML = `<div class="muted" style="font-size:11px;font-weight:700;margin-bottom:6px">${rows.length} filers · ${core} Core${typeof latestQuarterLabel !== 'undefined' && latestQuarterLabel ? ' · ' + latestQuarterLabel : ''}</div>` +
+        top.map(r => `<div class="h"><span class="nm"><span class="sp-wing ${r.wing}">${r.wing === 'core' ? 'CORE' : 'BENCH'}</span>${escapeHtml(siTitleCase(r.investor))}</span><span class="pc">${Number.isFinite(r.pct_portfolio) ? r.pct_portfolio.toFixed(1) + '%' : '—'}${r.trend ? ` <span class="${/add|new|inc/i.test(r.trend) ? 'sp-trend-up' : /trim|sold|dec|red/i.test(r.trend) ? 'sp-trend-down' : 'muted'}" style="font-size:10px">${escapeHtml(String(r.trend))}</span>` : ''}</span></div>`).join('') +
+        (rows.length > top.length ? `<div class="muted" style="font-size:11px;margin-top:6px">+${rows.length - top.length} more on the Holdings tab</div>` : '');
+    }
   }
+  const foot = document.getElementById('sp-foot');
+  if (foot) foot.textContent = `Quotes ${escapeHtml(s.source)} every 5 min in market hours · fundamentals and pre/post-market via the symbol-detail feed${f.updated ? ' (' + new Date(f.updated).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ')' : ''} · history 5y daily / 10y weekly, refreshed daily.`;
 
+  renderSymbolRanges();
   renderSymbolChart();
 }
 
-function historyForActiveSymbol() {
-  if (!activeSymbolTicker) return [];
-  const rows = priceHistoryData[activeSymbolTicker] || priceHistoryData[activeSymbolTicker.replace('^', '')] || [];
-  const years = activeSymbolRange === '5Y' ? 5 : activeSymbolRange === '2Y' ? 2 : 1;
-  const cutoff = new Date();
-  cutoff.setFullYear(cutoff.getFullYear() - years);
-  return rows
-    .filter(p => p && p.date && Number.isFinite(p.close))
-    .filter(p => new Date(p.date) >= cutoff)
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+// ---- series selection per range ----
+function spPointsFor(range) {
+  const h = spHist;
+  const dailyFallback = (priceHistoryData[activeSymbolTicker] || priceHistoryData[(activeSymbolTicker || '').replace('^', '')] || [])
+    .filter(p => p && p.date && Number.isFinite(p.close)).map(p => ({ t: new Date(p.date + 'T16:00:00'), v: p.close, vol: null }));
+  const daily = h && Array.isArray(h.daily) && h.daily.length ? h.daily.map(r => ({ t: new Date(r[0] + 'T16:00:00'), v: r[1], vol: r[2] })) : dailyFallback;
+  const weekly = h && Array.isArray(h.weekly) && h.weekly.length ? h.weekly.map(r => ({ t: new Date(r[0] + 'T16:00:00'), v: r[1], vol: r[2] })) : daily;
+  const intra = h && Array.isArray(h.intraday) ? h.intraday.filter(r => Number.isFinite(r[1])).map(r => ({ t: new Date(r[0] * 1000), v: r[1], vol: r[2] })) : [];
+  const now = new Date();
+  if (range === '1D') {
+    if (!intra.length) return { pts: [], intraday: true };
+    // the latest session present in the bars, so a pre-market open shows yesterday + today's pre-market
+    const sess = h.session || null;
+    let start = sess ? sess.start * 1000 : null, end = sess ? sess.end * 1000 : null;
+    const last = intra[intra.length - 1].t.getTime();
+    if (!start || last < start - 6 * 3600 * 1000) {        // session file is for a day with no bars yet: use the last bar's day (ET)
+      const d = new Date(last); const et = new Date(d.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+      et.setHours(9, 30, 0, 0); const off = d.getTime() - new Date(d.toLocaleString('en-US', { timeZone: 'America/New_York' })).getTime();
+      start = et.getTime() + off; end = start + 6.5 * 3600 * 1000;
+    }
+    const pre = start - 5.5 * 3600 * 1000, post = end + 4 * 3600 * 1000;
+    return { pts: intra.filter(p => p.t.getTime() >= pre && p.t.getTime() <= post), intraday: true, session: { start, end } };
+  }
+  if (range === '5D') return { pts: intra.length ? intra : daily.slice(-5), intraday: intra.length > 0 };
+  const cutoff = new Date(now);
+  if (range === '1M') cutoff.setMonth(cutoff.getMonth() - 1);
+  else if (range === '3M') cutoff.setMonth(cutoff.getMonth() - 3);
+  else if (range === '6M') cutoff.setMonth(cutoff.getMonth() - 6);
+  else if (range === 'YTD') { cutoff.setMonth(0, 1); cutoff.setHours(0, 0, 0, 0); }
+  else if (range === '1Y') cutoff.setFullYear(cutoff.getFullYear() - 1);
+  else if (range === '5Y') cutoff.setFullYear(cutoff.getFullYear() - 5);
+  else if (range === '10Y') cutoff.setFullYear(cutoff.getFullYear() - 10);
+  const src = range === '10Y' ? weekly : daily;
+  let pts = src.filter(p => p.t >= cutoff);
+  // prepend the last point before the cutoff so the % change is measured from the range start, not the first bar inside it
+  const before = src.filter(p => p.t < cutoff);
+  if (before.length && range !== 'YTD') pts = [before[before.length - 1], ...pts];
+  return { pts, intraday: false };
 }
+function spPctFor(range) {
+  const { pts } = spPointsFor(range);
+  if (pts.length < 2) return null;
+  const a = pts[0].v, b = pts[pts.length - 1].v;
+  return a ? ((b - a) / a) * 100 : null;
+}
+function renderSymbolRanges() {
+  const el = document.getElementById('sp-ranges'); if (!el) return;
+  el.innerHTML = SP_RANGES.map(r => {
+    const pct = spPctFor(r);
+    const has = spPointsFor(r).pts.length >= 2;
+    return `<button class="range-btn ${r === activeSymbolRange ? 'active' : ''}" data-range="${r}" ${has ? '' : 'disabled style="opacity:.35"'} onclick="setSymbolRange('${r}', this)">${r}<small class="${pct == null ? '' : pct >= 0 ? 'up' : 'down'}">${pct == null ? '' : fmtChange(pct)}</small></button>`;
+  }).join('');
+}
+
+function historyForActiveSymbol() { return spPointsFor(activeSymbolRange).pts; }
 
 function renderSymbolChart() {
   const canvas = document.getElementById('symbol-chart');
   const empty = document.getElementById('symbol-empty-chart');
   const caption = document.getElementById('symbol-chart-caption');
-  if (caption) caption.textContent = activeSymbolRange;
+  const foot = document.getElementById('sp-chart-foot');
   if (!canvas) return;
-  const history = historyForActiveSymbol();
-  if (history.length < 5) {
+  const sel = spPointsFor(activeSymbolRange);
+  const pts = sel.pts;
+  spSeries = pts;
+  if (caption) caption.textContent = sel.intraday ? (activeSymbolRange === '1D' ? '5-minute bars · pre/post shaded' : '5-minute bars, 5 sessions') : (activeSymbolRange === '10Y' ? 'weekly closes' : 'daily closes');
+  if (pts.length < 2) {
     canvas.style.display = 'none';
     if (empty) {
       empty.style.display = 'flex';
-      empty.innerHTML = `Historical chart data is not connected for ${escapeHtml(activeSymbolTicker || 'this symbol')} yet.<br>MOSE is ready for 1Y / 2Y / 5Y once the price_history table is populated by the provider job.`;
+      empty.innerHTML = spHist === null && !Object.keys(priceHistoryData).length
+        ? 'Loading price history…'
+        : `No ${activeSymbolRange} data for ${escapeHtml(activeSymbolTicker || 'this symbol')} yet${sel.intraday ? ' — intraday bars are kept for the Forever and buy-list names and arrive with the next data run' : ''}.`;
     }
+    if (foot) foot.innerHTML = '';
     return;
   }
   canvas.style.display = 'block';
@@ -6408,44 +6652,151 @@ function renderSymbolChart() {
   const ctx = canvas.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
-  canvas.width = Math.max(640, Math.floor(rect.width * dpr));
-  canvas.height = Math.floor(280 * dpr);
-  ctx.scale(dpr, dpr);
-  const w = canvas.width / dpr, h = canvas.height / dpr;
+  const cssW = Math.max(320, rect.width || 900), cssH = parseFloat(getComputedStyle(canvas).height) || 340;
+  canvas.width = Math.floor(cssW * dpr); canvas.height = Math.floor(cssH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = cssW, h = cssH;
   ctx.clearRect(0, 0, w, h);
-  const pad = { l: 54, r: 16, t: 18, b: 32 };
-  const closes = history.map(p => p.close);
-  const min = Math.min(...closes), max = Math.max(...closes);
-  const span = Math.max(0.01, max - min);
-  const x = i => pad.l + (i / Math.max(1, history.length - 1)) * (w - pad.l - pad.r);
-  const y = v => pad.t + ((max - v) / span) * (h - pad.t - pad.b);
-  const up = closes[closes.length - 1] >= closes[0];
+  const css = getComputedStyle(document.documentElement);
+  const C = { border: css.getPropertyValue('--border').trim(), muted: css.getPropertyValue('--muted').trim(), green: css.getPropertyValue('--green').trim() || '#2ea043', red: css.getPropertyValue('--red').trim() || '#f85149', heading: css.getPropertyValue('--heading').trim() };
+  const pad = { l: 8, r: 58, t: 14, b: 26 };
+  const volH = 54;                                  // volume strip height
+  const plotB = h - pad.b - volH - 6;
+  const vals = pts.map(p => p.v);
+  let min = Math.min(...vals), max = Math.max(...vals);
+  const padV = (max - min) * 0.08 || max * 0.01 || 1; min -= padV; max += padV;
+  const span = max - min;
+  // x by time for intraday (gaps are real), by index for daily/weekly (skip weekends)
+  const byTime = sel.intraday && activeSymbolRange === '1D';
+  const t0 = byTime ? (sel.session ? sel.session.start - 5.5 * 3600 * 1000 : pts[0].t.getTime()) : 0;
+  const t1 = byTime ? (sel.session ? sel.session.end + 4 * 3600 * 1000 : pts[pts.length - 1].t.getTime()) : 1;
+  const x = i => byTime ? pad.l + ((pts[i].t.getTime() - t0) / Math.max(1, t1 - t0)) * (w - pad.l - pad.r) : pad.l + (i / Math.max(1, pts.length - 1)) * (w - pad.l - pad.r);
+  const y = v => pad.t + ((max - v) / span) * (plotB - pad.t);
+  const first = pts[0].v, last = pts[pts.length - 1].v;
+  const up = last >= first;
+  const line = up ? C.green : C.red;
 
-  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border');
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let i = 0; i < 4; i++) {
-    const yy = pad.t + i * ((h - pad.t - pad.b) / 3);
-    ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy);
+  // pre/post shading + session boundaries (1D)
+  if (byTime && sel.session) {
+    const xs = pad.l + ((sel.session.start - t0) / (t1 - t0)) * (w - pad.l - pad.r);
+    const xe = pad.l + ((sel.session.end - t0) / (t1 - t0)) * (w - pad.l - pad.r);
+    ctx.fillStyle = 'rgba(128,128,128,0.10)';
+    ctx.fillRect(pad.l, pad.t, Math.max(0, xs - pad.l), plotB - pad.t);
+    ctx.fillRect(xe, pad.t, Math.max(0, w - pad.r - xe), plotB - pad.t);
+    ctx.fillStyle = C.muted; ctx.font = '10px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('pre', (pad.l + xs) / 2, pad.t + 10); ctx.fillText('after hours', (xe + w - pad.r) / 2, pad.t + 10);
   }
+  // grid + y labels
+  ctx.strokeStyle = C.border; ctx.lineWidth = 1; ctx.font = '11px -apple-system, monospace'; ctx.fillStyle = C.muted; ctx.textAlign = 'left';
+  const gridN = 5;
+  for (let i = 0; i <= gridN; i++) {
+    const v = max - (i / gridN) * span, yy = y(v);
+    ctx.beginPath(); ctx.setLineDash([3, 4]); ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillText(v >= 1000 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toFixed(2), w - pad.r + 6, yy + 4);
+  }
+  // previous close reference (1D) or range-start reference
+  const ref = byTime && Number.isFinite(spFund(activeSymbolTicker)?.prev_close) ? spFund(activeSymbolTicker).prev_close : first;
+  if (ref >= min && ref <= max) { ctx.strokeStyle = C.muted; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(pad.l, y(ref)); ctx.lineTo(w - pad.r, y(ref)); ctx.stroke(); ctx.setLineDash([]); }
+  // area fill
+  const grad = ctx.createLinearGradient(0, pad.t, 0, plotB);
+  grad.addColorStop(0, up ? 'rgba(46,160,67,0.28)' : 'rgba(248,81,73,0.28)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.beginPath(); ctx.moveTo(x(0), plotB);
+  pts.forEach((p, i) => ctx.lineTo(x(i), y(p.v)));
+  ctx.lineTo(x(pts.length - 1), plotB); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+  // line
+  ctx.strokeStyle = line; ctx.lineWidth = pts.length > 400 ? 1.4 : 2; ctx.lineJoin = 'round'; ctx.beginPath();
+  pts.forEach((p, i) => { if (i === 0) ctx.moveTo(x(i), y(p.v)); else ctx.lineTo(x(i), y(p.v)); });
   ctx.stroke();
-
-  ctx.strokeStyle = up ? '#2ea043' : '#f85149';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  history.forEach((p, i) => {
-    if (i === 0) ctx.moveTo(x(i), y(p.close));
-    else ctx.lineTo(x(i), y(p.close));
-  });
-  ctx.stroke();
-
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--muted');
-  ctx.font = '11px monospace';
-  ctx.fillText(fmtPrice(max), 6, pad.t + 4);
-  ctx.fillText(fmtPrice(min), 6, h - pad.b + 4);
-  ctx.fillText(history[0].date, pad.l, h - 10);
-  ctx.fillText(history[history.length - 1].date, Math.max(pad.l + 90, w - 110), h - 10);
+  // last-price dot
+  ctx.fillStyle = line; ctx.beginPath(); ctx.arc(x(pts.length - 1), y(last), 3.5, 0, Math.PI * 2); ctx.fill();
+  // volume bars
+  const vols = pts.map(p => (Number.isFinite(p.vol) ? p.vol : 0)); const vmax = Math.max(...vols) || 0;
+  if (vmax > 0) {
+    const vb = h - pad.b, vt = vb - volH;
+    const bw = Math.max(1, ((w - pad.l - pad.r) / pts.length) * 0.7);
+    pts.forEach((p, i) => {
+      if (!vols[i]) return;
+      const vh = (vols[i] / vmax) * volH;
+      const upBar = i === 0 ? true : p.v >= pts[i - 1].v;
+      ctx.fillStyle = upBar ? 'rgba(46,160,67,0.45)' : 'rgba(248,81,73,0.45)';
+      ctx.fillRect(x(i) - bw / 2, vb - vh, bw, vh);
+    });
+    ctx.fillStyle = C.muted; ctx.font = '10px -apple-system, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Vol ' + spVol(vmax), w - pad.r + 6, vt + 10);
+  }
+  // x labels
+  ctx.fillStyle = C.muted; ctx.font = '11px -apple-system, monospace';
+  const longR = activeSymbolRange === '5Y' || activeSymbolRange === '10Y';
+  const fmtX = d => byTime ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+    : activeSymbolRange === '5D' ? d.toLocaleDateString([], { weekday: 'short' })
+    : longR ? String(d.getFullYear())
+    : activeSymbolRange === '1Y' || activeSymbolRange === 'YTD' || activeSymbolRange === '6M' ? d.toLocaleDateString([], { month: 'short' })
+    : d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  ctx.textAlign = 'center';
+  if (activeSymbolRange === '5D' && sel.intraday) {
+    let lastDay = '';
+    pts.forEach((p, i) => { const dk = p.t.toDateString(); if (dk !== lastDay) { lastDay = dk; ctx.fillText(fmtX(p.t), x(i) + 20, h - 8); ctx.strokeStyle = C.border; ctx.beginPath(); ctx.moveTo(x(i), pad.t); ctx.lineTo(x(i), h - pad.b); ctx.stroke(); } });
+  } else if (byTime) {
+    // fixed clock labels across the whole 4:00–20:00 ET window, independent of how many bars exist yet
+    for (let hr = 4; hr <= 20; hr += 2) {
+      const ms = t0 + (hr - 4) * 3600 * 1000;     // t0 is 4:00 ET
+      const xx = pad.l + ((ms - t0) / Math.max(1, t1 - t0)) * (w - pad.l - pad.r);
+      if (xx < pad.l || xx > w - pad.r) continue;
+      ctx.fillText(new Date(ms).toLocaleTimeString([], { hour: 'numeric', timeZone: 'America/New_York' }), Math.max(pad.l + 18, xx), h - 8);
+    }
+  } else if (longR || activeSymbolRange === '1Y' || activeSymbolRange === 'YTD' || activeSymbolRange === '6M') {
+    // one label per year (5Y/10Y) or per month (6M–1Y), at the first bar of each period
+    let lastKey = ''; const minGap = longR ? 40 : 56; let lastX = -1e9;
+    pts.forEach((p, i) => {
+      const key = longR ? String(p.t.getFullYear()) : p.t.getFullYear() + '-' + p.t.getMonth();
+      if (key !== lastKey) { lastKey = key; if (i > 0 && x(i) - lastX >= minGap && x(i) < w - pad.r - 16) { ctx.fillText(fmtX(p.t), x(i), h - 8); lastX = x(i); } }
+    });
+  } else {
+    const nLab = Math.min(6, pts.length);
+    for (let k = 0; k < nLab; k++) { const i = Math.round((k / (nLab - 1)) * (pts.length - 1)); ctx.fillText(fmtX(pts[i].t), Math.min(w - pad.r - 24, Math.max(pad.l + 24, x(i))), h - 8); }
+  }
+  // hover crosshair
+  if (spHover >= 0 && spHover < pts.length) {
+    const i = spHover, p = pts[i];
+    ctx.strokeStyle = C.heading; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x(i), pad.t); ctx.lineTo(x(i), h - pad.b); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.heading; ctx.beginPath(); ctx.arc(x(i), y(p.v), 4, 0, Math.PI * 2); ctx.fill();
+    const tip = document.getElementById('sp-tip');
+    if (tip) {
+      const chgP = first ? ((p.v - first) / first) * 100 : null;
+      tip.style.display = 'block';
+      tip.innerHTML = `<b>${fmtPrice(p.v)}</b>${p.t.toLocaleString([], sel.intraday ? { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', year: 'numeric' })}<br><span>${chgP == null ? '' : fmtChange(chgP) + ' vs range start'}${Number.isFinite(p.vol) && p.vol ? ' · vol ' + spVol(p.vol) : ''}</span>`;
+      const tx = x(i) + 12 + 150 > w ? x(i) - 12 - 150 : x(i) + 12;
+      tip.style.left = tx + 'px'; tip.style.top = Math.max(0, y(p.v) - 40) + 'px';
+    }
+  } else { const tip = document.getElementById('sp-tip'); if (tip) tip.style.display = 'none'; }
+  // footer: range summary
+  if (foot) {
+    const lo = Math.min(...vals), hi = Math.max(...vals), pct = first ? ((last - first) / first) * 100 : null;
+    foot.innerHTML = `<span>${pts[0].t.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })} → ${pts[pts.length - 1].t.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</span><span>Low ${fmtPrice(lo)} · High ${fmtPrice(hi)} · <span class="${pct == null ? '' : pct >= 0 ? 'sp-trend-up' : 'sp-trend-down'}">${pct == null ? '' : fmtChange(pct)}</span> over ${activeSymbolRange}</span>`;
+  }
 }
+// hover / touch crosshair
+(function spBindChart() {
+  document.addEventListener('DOMContentLoaded', () => {
+    const c = document.getElementById('symbol-chart'); if (!c) return;
+    const pick = ev => {
+      if (!spSeries.length) return;
+      const r = c.getBoundingClientRect(); const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      const sel = spPointsFor(activeSymbolRange); const pts = sel.pts; if (!pts.length) return;
+      const pad = { l: 8, r: 58 }; const inner = r.width - pad.l - pad.r;
+      let i;
+      if (sel.intraday && activeSymbolRange === '1D' && sel.session) {
+        const t0 = sel.session.start - 5.5 * 3600 * 1000, t1 = sel.session.end + 4 * 3600 * 1000;
+        const tt = t0 + ((px - pad.l) / inner) * (t1 - t0);
+        i = 0; let best = Infinity; pts.forEach((p, k) => { const d = Math.abs(p.t.getTime() - tt); if (d < best) { best = d; i = k; } });
+      } else i = Math.round(((px - pad.l) / inner) * (pts.length - 1));
+      spHover = Math.max(0, Math.min(pts.length - 1, i)); renderSymbolChart();
+    };
+    c.addEventListener('mousemove', pick); c.addEventListener('touchstart', pick, { passive: true }); c.addEventListener('touchmove', pick, { passive: true });
+    c.addEventListener('mouseleave', () => { spHover = -1; renderSymbolChart(); });
+    c.addEventListener('touchend', () => { setTimeout(() => { spHover = -1; renderSymbolChart(); }, 1200); });
+    window.addEventListener('resize', () => { if (document.getElementById('symbol-modal-backdrop')?.classList.contains('show')) renderSymbolChart(); });
+  });
+})();
 
 document.addEventListener('click', event => {
   const tickerEl = event.target.closest('.ticker');
@@ -9047,29 +9398,35 @@ window.addEventListener('DOMContentLoaded', () => {
         <div class="symbol-title-row">
           <span class="ticker" id="symbol-modal-ticker">—</span>
           <span class="action-pill" id="symbol-modal-type">Symbol</span>
+          <span class="symbol-exch" id="symbol-modal-exch"></span>
         </div>
-        <div class="symbol-name" id="symbol-modal-name">Loading snapshot…</div>
+        <div class="symbol-name" id="symbol-modal-name">Loading…</div>
       </div>
       <button class="symbol-close" onclick="closeSymbolSnapshot()" title="Close">×</button>
     </div>
     <div class="symbol-modal-body">
-      <div class="symbol-snapshot-grid" id="symbol-metrics"></div>
+      <div class="sp-price-row"><span class="sp-price" id="sp-price">—</span><span class="sp-change" id="sp-change"></span></div>
+      <div class="sp-sub" id="sp-sub"></div>
       <div class="symbol-chart-shell">
         <div class="symbol-chart-toolbar">
-          <div>
-            <strong>Price History</strong>
-            <span class="muted" id="symbol-chart-caption" style="font-size:12px;margin-left:8px">1Y</span>
-          </div>
-          <div class="range-controls">
-            <button class="range-btn active" data-range="1Y" onclick="setSymbolRange('1Y', this)">1Y</button>
-            <button class="range-btn" data-range="2Y" onclick="setSymbolRange('2Y', this)">2Y</button>
-            <button class="range-btn" data-range="5Y" onclick="setSymbolRange('5Y', this)">5Y</button>
-          </div>
+          <div class="range-controls" id="sp-ranges"></div>
+          <div class="muted" id="symbol-chart-caption" style="font-size:11px;font-weight:700"></div>
         </div>
-        <canvas id="symbol-chart" width="900" height="280"></canvas>
-        <div id="symbol-empty-chart" class="symbol-empty-chart" style="display:none"></div>
+        <div class="sp-chart-wrap">
+          <canvas id="symbol-chart" width="900" height="340"></canvas>
+          <div class="sp-tip" id="sp-tip"></div>
+          <div id="symbol-empty-chart" class="symbol-empty-chart" style="display:none"></div>
+        </div>
+        <div class="sp-chart-foot" id="sp-chart-foot"></div>
       </div>
-      <div class="symbol-notes" id="symbol-notes"></div>
+      <div class="sp-cols">
+        <div class="sp-panel"><h4>Key data</h4><div id="sp-ranges-bars"></div><div class="sp-kv" id="sp-kv"></div></div>
+        <div>
+          <div class="sp-panel" style="margin-bottom:14px"><h4>MOSE view</h4><div id="sp-mose"></div></div>
+          <div class="sp-panel"><h4>Super investors holding it</h4><div id="sp-holders" class="sp-holders"></div></div>
+        </div>
+      </div>
+      <div class="sp-foot" id="sp-foot"></div>
     </div>
   </div>
 </div>
