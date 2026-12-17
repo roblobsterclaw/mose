@@ -12,6 +12,8 @@ writes under /mose, and the app downloads that whole node on every load.
   symbol-detail/fund.json        every tracked ticker -> fundamentals + pre/post price (every run)
   symbol-detail/hist/<T>.json    {daily:[[date,close,vol]...5y], weekly:[[date,close,vol]...10y],
                                   intraday:[[epoch,close,vol]...5d/5m incl. pre+post], session, updated}
+  symbol-detail/spark.json       compact closes per ticker for the card sparklines:
+                                 {T: {"1M": [22 daily], "1Y": [~52 weekly], "5Y": [~60 monthly], "last": close}}
   symbol-detail/_meta.json       {daily_updated, intraday_updated}
 
 Usage:
@@ -181,6 +183,30 @@ def priority_tickers(symbol_map: dict[str, str]) -> list[str]:
     want.add("VOO")
     return [s for s, t in symbol_map.items() if live._norm_ticker(t) in want]
 
+def build_spark(hist: Path, out: Path) -> int:
+    """Compact sparkline series from every hist/<T>.json: last 22 daily closes (1M),
+    weekly closes over 1y (~52), and month-end closes over 5y (~60). One small file
+    so the Buy and Research cards can draw 1M/1Y/5Y trends without 190 fetches."""
+    node = {}
+    for f in sorted(hist.glob("*.json")):
+        h = read_json(f, {}) or {}
+        daily = [r for r in (h.get("daily") or []) if r and r[1] is not None]
+        if len(daily) < 5:
+            continue
+        one_m = [round(r[1], 4) for r in daily[-22:]]
+        # weekly over the last year: every 5th trading day, ending on the last close
+        yr = daily[-252:]
+        one_y = [round(r[1], 4) for r in yr[::-1][::5]][::-1]
+        # month-end closes over 5y
+        by_month = {}
+        for d, c, _v in daily:
+            by_month[d[:7]] = c
+        five_y = [round(c, 4) for _m, c in sorted(by_month.items())[-61:]]
+        node[f.stem] = {"1M": one_m, "1Y": one_y, "5Y": five_y, "last": round(daily[-1][1], 4), "asof": daily[-1][0]}
+    node["_meta"] = {"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "count": len(node)}
+    write_json(out / "spark.json", node)
+    return len(node)
+
 def daily_is_stale(out: Path) -> bool:
     meta = read_json(out / "_meta.json", {}) or {}
     stamp = meta.get("daily_updated")
@@ -244,8 +270,11 @@ def main(argv: list[str]) -> int:
                 print(f"  history {s}: {e}")
         merge_json(out / "_meta.json", {"daily_updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "daily_count": ok})
         print(f"  daily history: {ok}/{len(symbols)} tickers")
+        print(f"  spark.json: {build_spark(hist, out)} tickers")
     else:
         print("  daily history fresh — skipped")
+        if not (out / "spark.json").exists():
+            print(f"  spark.json (first build): {build_spark(hist, out)} tickers")
 
     # 3. intraday (5 days of 5-minute bars incl. pre/post) for the priority names
     if test or a.daily or market_open_now():

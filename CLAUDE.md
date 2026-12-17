@@ -237,6 +237,9 @@ means three authorization swaps, or Joe entering the other two by hand.
   loads the whole node). Indices are keyed `IDX_GSPC` etc. Fundamentals + extended hours refresh every run;
   5y daily / 10y weekly once a day (`_meta.json`, 20 h); intraday 5-min bars only for the Forever list,
   Forever/Toll buckets, VOO and the indices (`priority_tickers()`).
+- **Card sparklines** (Buy table Trend column, Research cards) read `symbol-detail/spark.json` (1M/1Y/5Y compact
+  closes, built by `build_spark()` in the feed script) through `sparkCloses()`/`sparkSvg()`; the 1M/1Y/5Y toggle
+  (`setSparkRange`) is shared and remembered per device; tapping a sparkline opens the ticker page.
 - Tabs: Buy · Super Investors · Research visible; My Holdings / Valuation / Watchlist behind **⋯ Hidden**
   (`HIDDEN_GROUPS`, remembered per device in localStorage). Nothing deleted.
 - **Cost rule (Joe, 17 Dec 2026): no automatic AI report generation.** Deep dives are written on request in

@@ -33,8 +33,16 @@ build the free pieces — tab cleanup, Seeking Alpha-style ticker page, working 
   history could not go there). ~75 KB per ticker with intraday.
 - Headless check: all 9 ranges correct on AAPL (1D 52 pre-market bars, 5Y 1254, 10Y 524 weekly),
   fallback path on GOOGL, hidden-tab toggle both ways, no console errors.
-- Not done / later: card sparklines on Buy/Research still use price-history.json (1y); the ticker
-  page's "Fair value" shows whatever the newest report/DCF carries (AAPL still the June $101 model).
+- **Build 2026-12-17e (same session, Joe: "yes, same feed"):** card sparklines moved to the feed.
+  `build_spark()` in the feed script writes `symbol-detail/spark.json` (per ticker: 22 daily closes
+  for 1M, ~52 weekly for 1Y, ~61 month-ends for 5Y, last/asof) after each daily history refresh.
+  App: `loadSymbolSpark()` (hourly), shared `sparkRange` (localStorage `mose_spark_range`), a
+  **1M / 1Y / 5Y toggle** in the Buy table's Trend header and the Forever section header on
+  Research; `sparkCloses()` appends the live price as the last point and falls back to
+  price-history.json; `sparkSvg()` draws them with the period %; tapping any sparkline opens the
+  ticker page. Research cards show the sparkline under the live price.
+- Later: the ticker page's "Fair value" shows whatever the newest report/DCF carries (AAPL still the
+  June $101 model) until a report is requested.
 
 ## Session 26 — December 17, 2026 (Claude) — Super Investors data audit, Q3 consensus, QSR
 Joe asked when the Super Investors data was last updated. Audit: 13F filings for the 141 roster filers were fresh (weekly tracker, 8 Dec, Q3 2026) and so were the Investors cards; the **Consensus tab was stuck on Q2 since 17 Sep** because the tracker never ran the consensus/cusip builders; the 15 Dec run had failed on a push race. Fixed both in `update-13f-tracker.yml`, dispatched it (a local pull cannot finish inside the 10-minute cap): 1,116 filings, 0 failures, **first Q3 2026 Core 25** — in NVDA/VEEV/MELI, out FICO/BKNG/SUNB, META #3 with 19 core holders. Universe tab (Q1 data, 7 Sep) and dossiers (Sep) noted as the remaining stale pieces. Also: **QSR** added to Forever at Joe's request with a first deep dive (FAIR, $84 base vs $77; Ackman's "new" flag was a filer-CIK artifact — he has held since 2012).

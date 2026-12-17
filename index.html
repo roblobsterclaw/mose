@@ -1010,6 +1010,10 @@
   .sp-wing.core { background: var(--accent); color: #fff; } .sp-wing.bench { background: var(--border); color: var(--text); }
   .sp-trend-up { color: var(--green); } .sp-trend-down { color: var(--red); }
   .sp-foot { color: var(--muted); font-size: 11px; font-weight: 600; margin-top: 12px; }
+  .spark-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 5px; overflow: hidden; vertical-align: middle; margin-left: 6px; }
+  .spark-toggle button { background: var(--bg); border: 0; color: var(--muted); font-size: 10px; font-weight: 800; padding: 2px 6px; cursor: pointer; line-height: 1.3; }
+  .spark-toggle button + button { border-left: 1px solid var(--border); }
+  .spark-toggle button.on { background: var(--accent); color: #fff; }
 
   /* LIGHT THEME OVERRIDES */
   body.theme-light {
@@ -2154,7 +2158,7 @@ async function checkPw(){
     </div>
 
     <div class="reentry-section" id="research-forever" style="border:2px solid var(--accent)">
-      <h3 style="margin-top:0">⭐ Forever stocks <span id="research-forever-count" style="color:var(--muted);font-weight:600;font-size:13px"></span></h3>
+      <h3 style="margin-top:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">⭐ Forever stocks <span id="research-forever-count" style="color:var(--muted);font-weight:600;font-size:13px"></span><span id="research-spark-toggle" style="margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)"></span></h3>
       <div class="sub">The names Joe holds for keeps. Prices are live; intrinsic value and verdict come from each name's latest deep dive. Everything else in the library sits below.</div>
       <div id="research-forever-cards" class="research-industry-grid" style="margin-top:12px;min-height:40px" data-rs-zone="forever"></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
@@ -2202,7 +2206,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-17d';
+const APP_BUILD = '2026-12-17e';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -6158,6 +6162,7 @@ const INDUSTRY = {
 function researchIndustry(t) { return INDUSTRY[canonicalTicker(t)] || 'Other'; }
 
 async function renderResearchLibrary() {
+  { const tg = document.getElementById('research-spark-toggle'); if (tg) tg.innerHTML = 'Card trend ' + sparkRangeToggle(); }
   const container = document.getElementById('research-cards');
   const foreverEl = document.getElementById('research-forever-cards');
   if (!container || !foreverEl) return;
@@ -6224,7 +6229,7 @@ async function renderResearchLibrary() {
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
         <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Intrinsic Value</div><div style="font-size:18px;font-weight:800;color:var(--text)">$${r.intrinsicValue}</div>${upside}</div>
         <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">MOS Price (25%)</div><div style="font-size:18px;font-weight:800;color:var(--green)">$${r.mosPrice}</div></div>
-        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Price ${p.live ? '· live' : ''}</div><div style="font-size:18px;font-weight:800;color:var(--blue)">${priceStr}</div>${chg}</div>
+        <div style="background:var(--bg);border-radius:6px;padding:8px;text-align:center"><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px">Price ${p.live ? '· live' : ''}</div><div style="font-size:18px;font-weight:800;color:var(--blue)">${priceStr}</div>${chg}<div style="margin-top:6px;display:flex;justify-content:center">${sparkSvg(sparkCloses(r.ticker), 110, 26, { fill: true, click: canonicalTicker(r.ticker), label: true })}</div></div>
       </div>
       <div style="font-size:12px;color:${verdictColor};margin-bottom:12px;font-style:italic">"📄 ${escapeHtml(r.verdict || '')}"</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -6299,7 +6304,8 @@ async function renderResearchLibrary() {
 // SYMBOL SNAPSHOT MODAL
 // ============================================================
 async function loadSymbolData() {
-  await Promise.allSettled([loadSymbolSnapshots(), loadPriceHistory(), loadSymbolDetailFund()]);
+  await Promise.allSettled([loadSymbolSnapshots(), loadPriceHistory(), loadSymbolDetailFund(), loadSymbolSpark()]);
+  setInterval(loadSymbolSpark, 60 * 60 * 1000);   // the file changes once a day
 }
 
 async function loadSymbolSnapshots() {
@@ -6369,6 +6375,57 @@ function getSymbolSnapshot(ticker) {
 let spFundData = {};
 let spFundLoadedAt = 0;
 const spHistCache = {};
+// ---- card sparklines: one compact file (symbol-detail/spark.json) for every tracked ticker ----
+// {T: {"1M": [22 daily closes], "1Y": [~52 weekly], "5Y": [~61 month-ends], last, asof}}; refreshed daily by the feed.
+let spSparkData = {};
+let sparkRange = (() => { try { return localStorage.getItem('mose_spark_range') || '1Y'; } catch { return '1Y'; } })();
+async function loadSymbolSpark() {
+  try {
+    const r = await fetch('symbol-detail/spark.json?v=' + Math.floor(Date.now() / 3600000));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    spSparkData = await r.json();
+    if (typeof renderTargets === 'function') renderTargets();
+    if (typeof renderResearchLibrary === 'function') renderResearchLibrary();
+  } catch { /* not published yet — cards fall back to price-history.json (1y daily) */ }
+}
+function setSparkRange(r) {
+  sparkRange = ['1M', '1Y', '5Y'].includes(r) ? r : '1Y';
+  try { localStorage.setItem('mose_spark_range', sparkRange); } catch {}
+  if (typeof renderTargets === 'function') renderTargets();
+  if (typeof renderResearchLibrary === 'function') renderResearchLibrary();
+}
+function sparkRangeToggle(extraStyle) {
+  return `<span class="spark-toggle" style="${extraStyle || ''}" title="Trend window for the small price charts">${['1M', '1Y', '5Y'].map(r => `<button class="${r === sparkRange ? 'on' : ''}" onclick="event.stopPropagation(); setSparkRange('${r}')">${r}</button>`).join('')}</span>`;
+}
+// closes for a ticker at the current range; falls back to the old 1y daily history
+function sparkCloses(t) {
+  const key = canonicalTicker(t);
+  const d = spSparkData[key] || spSparkData[key.replace('.', '-')] || spSparkData[String(t).replace('^', 'IDX_')];
+  if (d && Array.isArray(d[sparkRange]) && d[sparkRange].length >= 2) {
+    const arr = d[sparkRange].slice();
+    const live = liveQuotes[key];
+    if (live && Number.isFinite(live.price)) arr.push(live.price);       // today's live price as the last point
+    return arr;
+  }
+  const h = priceHistoryData[key] || priceHistoryData[t];
+  if (!Array.isArray(h) || h.length < 2) return null;
+  const closes = h.map(x => Number(x.close)).filter(Number.isFinite);
+  if (sparkRange === '1M') return closes.slice(-22);
+  return closes;   // 1Y is all we have in that file; 5Y shows the same
+}
+function sparkSvg(closes, w, ht, opts = {}) {
+  if (!Array.isArray(closes) || closes.length < 2) return '';
+  const min = Math.min(...closes), max = Math.max(...closes), rng = (max - min) || 1;
+  const step = w / (closes.length - 1);
+  const pts = closes.map((c, i) => `${(i * step).toFixed(1)},${(ht - 1.5 - ((c - min) / rng) * (ht - 3)).toFixed(1)}`).join(' ');
+  const up = closes[closes.length - 1] >= closes[0];
+  const col = up ? 'var(--green)' : 'var(--red)';
+  const fill = opts.fill ? `<polygon points="0,${ht} ${pts} ${w},${ht}" fill="${up ? 'rgba(46,160,67,0.18)' : 'rgba(248,81,73,0.18)'}"/>` : '';
+  const pct = closes[0] ? ((closes[closes.length - 1] - closes[0]) / closes[0]) * 100 : null;
+  const label = opts.label && pct != null ? `<span style="font-size:10px;font-weight:800;color:${col};margin-left:4px">${fmtChange(pct)}</span>` : '';
+  return `<span class="spark" style="display:inline-flex;align-items:center;gap:2px;${opts.click ? 'cursor:pointer;' : ''}" ${opts.click ? `onclick="event.stopPropagation(); openSymbolSnapshot('${opts.click}')" title="${opts.click} · ${sparkRange} trend — tap for the full chart"` : ''}><svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}" preserveAspectRatio="none" style="display:block;overflow:visible">${fill}<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>${label}</span>`;
+}
+
 async function loadSymbolDetailFund() {
   try {
     const r = await fetch('symbol-detail/fund.json?v=' + Date.now());
@@ -8471,18 +8528,12 @@ function buyZoneExportCSV() {
 // Tiny inline 1-year price sparkline from price-history.json (daily closes).
 // Green if up over the window, red if down. Blank if no history for the ticker.
 function targSparkCell(t) {
-  const h = priceHistoryData[canonicalTicker(t)] || priceHistoryData[t];
-  if (!Array.isArray(h) || h.length < 2) return `<td></td>`;
-  const closes = h.map(d => Number(d.close)).filter(Number.isFinite);
-  if (closes.length < 2) return `<td></td>`;
-  const w = 66, ht = 18, min = Math.min(...closes), max = Math.max(...closes), rng = (max - min) || 1;
-  const step = w / (closes.length - 1);
-  const pts = closes.map((c, i) => `${(i * step).toFixed(1)},${(ht - 1.5 - ((c - min) / rng) * (ht - 3)).toFixed(1)}`).join(' ');
-  const col = closes[closes.length - 1] >= closes[0] ? 'var(--green)' : 'var(--red)';
-  return `<td><svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}" preserveAspectRatio="none" style="display:block"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg></td>`;
+  const closes = sparkCloses(t);
+  if (!closes) return `<td></td>`;
+  return `<td style="white-space:nowrap">${sparkSvg(closes, 66, 18, { click: canonicalTicker(t), label: true })}</td>`;
 }
 function targCombinedHtml() {
-  let html = `<div class="table-wrap"><table><thead><tr><th></th><th>Ticker</th><th title="Where the price sits in its 52-week range — 0% = at the 52-week low (cheap), 100% = at the high">52w Range</th><th title="1-year price trend">1-yr</th><th>% of Bucket</th><th>Goal (all accounts)</th><th>Owned (all accounts)</th><th>Remaining</th><th>% to Goal</th></tr></thead>`;
+  let html = `<div class="table-wrap"><table><thead><tr><th></th><th>Ticker</th><th title="Where the price sits in its 52-week range — 0% = at the 52-week low (cheap), 100% = at the high">52w Range</th><th title="Price trend — pick the window; tap a chart for the full ticker page" style="white-space:nowrap">Trend ${sparkRangeToggle()}</th><th>% of Bucket</th><th>Goal (all accounts)</th><th>Owned (all accounts)</th><th>Remaining</th><th>% to Goal</th></tr></thead>`;
   targetsData.ira.buckets.forEach(b => {
     const bucketGoal = targGrandTotal() * b.pct / 100;
     html += `<tbody data-targ-bucket="${b.id}">`;
