@@ -1806,6 +1806,7 @@ async function checkPw(){
       <div class="stat-card"><div class="stat-val blue" id="si-stat-13f">—</div><div class="stat-label">Bench voters</div></div>
       <div class="stat-card"><div class="stat-val green" id="si-stat-showing">33</div><div class="stat-label">Showing</div></div>
     </div>
+    <div id="si-data-stamp" class="info-blurb" style="margin:0 0 12px;font-size:12px;border-color:var(--accent)">📅 13F data: loading…</div>
 
     <!-- Search + Sort row -->
     <div class="si-search-row">
@@ -2160,7 +2161,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-17b';
+const APP_BUILD = '2026-12-17c';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -2488,6 +2489,18 @@ function renderInvestors() {
   document.getElementById('si-stat-rated').textContent = rated;
   document.getElementById('si-stat-13f').textContent = filers;
   document.getElementById('si-stat-showing').textContent = data.length;
+  const stamp = document.getElementById('si-data-stamp');
+  if (stamp) {
+    const fmt = iso => iso ? new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—';
+    const q = (typeof latestQuarterLabel !== 'undefined' && latestQuarterLabel) ? latestQuarterLabel : (consensusData && consensusData.latest) || '—';
+    const nInv = (typeof allHoldings !== 'undefined' && allHoldings.length) ? new Set(allHoldings.map(h => h.investor)).size : null;
+    const nPos = (typeof allHoldings !== 'undefined') ? allHoldings.length : null;
+    const ageDays = holdingsGeneratedAt ? Math.floor((Date.now() - new Date(holdingsGeneratedAt).getTime()) / 86400000) : null;
+    const ageNote = ageDays === null ? '' : ageDays <= 7 ? `<span style="color:var(--green)">fresh (${ageDays}d old)</span>` : ageDays <= 30 ? `<span style="color:var(--yellow)">${ageDays} days old</span>` : `<span style="color:var(--red)">${ageDays} days old — run the 13F tracker</span>`;
+    stamp.innerHTML = `📅 <strong>13F data last pulled ${fmt(holdingsGeneratedAt)}</strong> · latest quarter <strong>${escapeHtml(String(q))}</strong>${nInv ? ` · ${nInv} filers with a current filing · ${nPos.toLocaleString()} positions` : ''} · ${ageNote}`
+      + (consensusData && consensusData.generated_at ? ` <span style="color:var(--muted)">· consensus (Core 25) rebuilt ${fmt(consensusData.generated_at)}</span>` : '')
+      + ` <span style="color:var(--muted)">· the tracker runs every Monday and daily in filing months (Feb · May · Aug · Nov)</span>`;
+  }
 
   const grid = document.getElementById('si-grid');
   if (!data.length) {
@@ -2667,6 +2680,7 @@ let researchChecked = new Set();   // ☐ Update boxes ticked but not yet genera
 let liveMarketData = null;
 let liveQuotes = {};
 let liveQuotesAsOf = '';
+let holdingsGeneratedAt = '';   // generated_at of holdings-latest.json — the 13F pull timestamp
 let symbolSnapshots = {};
 let priceHistoryData = {};
 let activeSymbolTicker = null;
@@ -3928,6 +3942,7 @@ async function loadHoldings() {
     const data = await r.json();
     const liveRows = data.holdings || [];
     const liveInvestors = countInvestors(liveRows);
+    holdingsGeneratedAt = data.generated_at || '';
     holdingsFallback = null;
 
     if (liveInvestors >= HOLDINGS_MIN_INVESTORS) {
@@ -4544,7 +4559,7 @@ function renderConsensus() {
   const rows = consensusData.rows || [];
   const owned = consensusOwned();
   const asof = document.getElementById('consensus-asof');
-  if (asof) asof.textContent = consensusData.latest ? `${consensusData.latest} filings · ${consensusData.investor_count} voting investors · vs ${consensusData.yr_ago}` : '—';
+  if (asof) asof.textContent = consensusData.latest ? `${consensusData.latest} filings · ${consensusData.investor_count} voting investors · vs ${consensusData.yr_ago}${consensusData.generated_at ? ' · rebuilt ' + new Date(consensusData.generated_at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : ''}` : '—';
   const ic = document.getElementById('consensus-invcount');
   if (ic && consensusData.investor_count) ic.textContent = consensusData.investor_count;
   renderConsensusCore();
