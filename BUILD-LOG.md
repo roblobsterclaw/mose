@@ -41,6 +41,13 @@ build the free pieces — tab cleanup, Seeking Alpha-style ticker page, working 
   Research; `sparkCloses()` appends the live price as the last point and falls back to
   price-history.json; `sparkSvg()` draws them with the period %; tapping any sparkline opens the
   ticker page. Research cards show the sparkline under the live price.
+- **Build 2026-12-17f (Joe: "move the Buy tab into hidden… I just want this to be my research
+  application… research to the left of super investors"):** tab bar is now **Research · Super
+  Investors · ⋯ Hidden (4)** (Buy, My Holdings, Valuation, Watchlist), opens on the Research Library.
+  Joe asked which connection refreshes his positions: it is the **IBKR Flex sync**
+  (`sync-ibkr-positions.yml`, weekdays 12:15 UTC, tokens IBKR_FLEX_TOKEN/_2 → Firebase
+  `mose/ibkrPositions`); positions are now tracked in another app, so it may be retired — left running
+  pending his word.
 - Later: the ticker page's "Fair value" shows whatever the newest report/DCF carries (AAPL still the
   June $101 model) until a report is requested.
 

@@ -240,8 +240,10 @@ means three authorization swaps, or Joe entering the other two by hand.
 - **Card sparklines** (Buy table Trend column, Research cards) read `symbol-detail/spark.json` (1M/1Y/5Y compact
   closes, built by `build_spark()` in the feed script) through `sparkCloses()`/`sparkSvg()`; the 1M/1Y/5Y toggle
   (`setSparkRange`) is shared and remembered per device; tapping a sparkline opens the ticker page.
-- Tabs: Buy · Super Investors · Research visible; My Holdings / Valuation / Watchlist behind **⋯ Hidden**
-  (`HIDDEN_GROUPS`, remembered per device in localStorage). Nothing deleted.
+- **Tabs (Joe, 17 Dec 2026: "I just want this to be my research application"): Research · Super Investors** visible,
+  app opens on Research; Buy / My Holdings / Valuation / Watchlist behind **⋯ Hidden (4)** (`HIDDEN_GROUPS`,
+  remembered per device in localStorage). Nothing deleted. Positions are tracked in another app now; the IBKR
+  Flex sync still runs each weekday until Joe says to retire it.
 - **Cost rule (Joe, 17 Dec 2026): no automatic AI report generation.** Deep dives are written on request in
   a session (subagents), Firebase `ddRequests` marked done after publishing. `generate-deep-dives.yml` stays
   but `ANTHROPIC_API_KEY` is deliberately unset. All price/fundamental data refreshes are free (Yahoo via

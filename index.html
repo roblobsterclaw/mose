@@ -2206,7 +2206,7 @@ async function checkPw(){
 // compare the build stamp, and offer a genuine reload when they differ.
 // Bump APP_BUILD whenever index.html changes.
 // ============================================================
-const APP_BUILD = '2026-12-17e';
+const APP_BUILD = '2026-12-17f';
 
 async function checkForAppUpdate(announce) {
   try {
@@ -3382,12 +3382,10 @@ let filingChangeFilter = 'all';
 // under six headings, with a sub-tab row when a group holds more than one.
 // switchTab(name) still takes a panel id, so every existing call site works.
 const TAB_GROUPS = [
-  { id: 'buy',      label: '🟢 Buy',             tabs: [
-      { id: 'targets', label: 'Buy Targets' },
-      { id: 'buyzone', label: 'Buy Zone' },
-      { id: 'reentry', label: 'Re-Entry Plan' } ] },
-  { id: 'mine',     label: '💼 My Holdings',     tabs: [
-      { id: 'joeholdings', label: "Joe's Holdings" } ] },
+  // 17 Dec 2026 (Joe): MOSE is a research app. Research sits first, Super Investors
+  // second; Buy, My Holdings, Valuation and Watchlist live behind the ⋯ Hidden button.
+  { id: 'library',  label: '📄 Research',        tabs: [
+      { id: 'research', label: 'Research Library' } ] },
   { id: 'gurus',    label: '🧠 Super Investors', tabs: [
       { id: 'consensus', label: '🤝 Consensus' },
       { id: 'feed',      label: '📡 Feed' },
@@ -3396,10 +3394,14 @@ const TAB_GROUPS = [
       { id: 'holdings',  label: 'Holdings Tracker' },
       { id: 'heatmap',   label: 'Heat Map' },
       { id: 'filings',   label: '13F Tracker' } ] },
+  { id: 'buy',      label: '🟢 Buy',             tabs: [
+      { id: 'targets', label: 'Buy Targets' },
+      { id: 'buyzone', label: 'Buy Zone' },
+      { id: 'reentry', label: 'Re-Entry Plan' } ] },
+  { id: 'mine',     label: '💼 My Holdings',     tabs: [
+      { id: 'joeholdings', label: "Joe's Holdings" } ] },
   { id: 'value',    label: '📐 Valuation',       tabs: [
       { id: 'dcf', label: 'DCF Valuations' } ] },
-  { id: 'library',  label: '📄 Research',        tabs: [
-      { id: 'research', label: 'Research Library' } ] },
   // Watchlist sits far right: names Joe does NOT own and is only watching.
   { id: 'watch',    label: '🎯 Watchlist',       tabs: [
       { id: 'portfolio', label: 'Watchlist' },
@@ -3408,7 +3410,7 @@ const TAB_GROUPS = [
 // Joe's call (17 Dec 2026): the day-to-day app is Buy · Super Investors · Research.
 // My Holdings, Valuation and Watchlist still exist (their data feeds the Buy
 // tab) but sit behind one ⋯ Hidden button; the choice is remembered per device.
-const HIDDEN_GROUPS = new Set(['mine', 'value', 'watch']);
+const HIDDEN_GROUPS = new Set(['buy', 'mine', 'value', 'watch']);
 let showHiddenGroups = localStorage.getItem('mose_show_hidden_tabs') === '1';
 function toggleHiddenGroups() {
   showHiddenGroups = !showHiddenGroups;
@@ -3431,7 +3433,7 @@ function renderTabBars(activeTab) {
       const target = _groupLastTab[grp.id] || grp.tabs[0].id;
       return `<button class="tab-btn${g && grp.id === g.id ? ' active' : ''}${HIDDEN_GROUPS.has(grp.id) ? ' tab-btn-hidden' : ''}" onclick="switchTab('${target}')">${grp.label}</button>`;
     }).join('')
-      + `<button class="tab-btn tab-btn-more" onclick="toggleHiddenGroups()" title="${showHiddenGroups ? 'Hide My Holdings, Valuation and Watchlist' : 'Show My Holdings, Valuation and Watchlist'}">${showHiddenGroups ? '⋯ Hide' : '⋯ Hidden'}${!showHiddenGroups && !activeHidden ? ' <span style="opacity:.6;font-weight:600">(3)</span>' : ''}</button>`;
+      + `<button class="tab-btn tab-btn-more" onclick="toggleHiddenGroups()" title="${showHiddenGroups ? 'Hide Buy, My Holdings, Valuation and Watchlist' : 'Show Buy, My Holdings, Valuation and Watchlist'}">${showHiddenGroups ? '⋯ Hide' : '⋯ Hidden'}${!showHiddenGroups && !activeHidden ? ` <span style="opacity:.6;font-weight:600">(${HIDDEN_GROUPS.size})</span>` : ''}</button>`;
   }
   const sub = document.getElementById('tab-bar-sub');
   if (sub) {
@@ -9377,7 +9379,7 @@ async function hardRefreshAll() {
 
 window.addEventListener('DOMContentLoaded', () => {
   setTheme(localStorage.getItem('mose_theme') || 'dark');
-  switchTab('targets');   // open on Buy Targets by default
+  switchTab('research');   // open on the Research Library by default (Joe, 17 Dec 2026)
   refreshBucketSelects();
   loadIndices();
   loadHoldings();
