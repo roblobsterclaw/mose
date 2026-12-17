@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T11:16:05.235527+00:00",
+  "generated_at": "2026-12-17T12:32:55.666984+00:00",
   "source": "yahoo",
   "market_status": "closed",
   "indices": [
@@ -38,8 +38,8 @@
     {
       "name": "VIX",
       "ticker": "^VIX",
-      "price": 21.94,
-      "change_pct": -7.698779974758091,
+      "price": 21.95,
+      "change_pct": -7.6567101388304595,
       "vs_exit": null,
       "source": "yahoo"
     }
@@ -175,7 +175,7 @@
       "time": "16:00:01",
       "volume": 1536909,
       "week52_high": 1999.96,
-      "week52_low": 1010.01
+      "week52_low": 1035.15
     },
     {
       "ticker": "ATO",
@@ -271,7 +271,7 @@
       "time": "16:00:02",
       "volume": 12224883,
       "week52_high": 351.28,
-      "week52_low": 75.7
+      "week52_low": 78.73
     },
     {
       "ticker": "BIL",
@@ -379,7 +379,7 @@
       "time": "16:00:02",
       "volume": 3526110,
       "week52_high": 637.51,
-      "week52_low": 201.7
+      "week52_low": 209.0
     },
     {
       "ticker": "CLS",
@@ -497,7 +497,7 @@
       "change_pct": -4.514482758620693,
       "date": "2026-12-16",
       "time": "16:00:00",
-      "volume": 95464,
+      "volume": 95364,
       "week52_high": 3565.0,
       "week52_low": 2196.0
     },
@@ -738,7 +738,7 @@
       "date": "2026-12-16",
       "time": "16:00:02",
       "volume": 904364,
-      "week52_high": 1815.16,
+      "week52_high": 1785.75,
       "week52_low": 586.05
     },
     {
@@ -859,7 +859,7 @@
       "time": "16:00:01",
       "volume": 2405417,
       "week52_high": 381.34,
-      "week52_low": 285.06
+      "week52_low": 285.11
     },
     {
       "ticker": "HPQ",
@@ -895,7 +895,7 @@
       "time": "15:59:15",
       "volume": 33867,
       "week52_high": 133.05,
-      "week52_low": 84.03
+      "week52_low": 84.04
     },
     {
       "ticker": "IDU",
@@ -919,7 +919,7 @@
       "time": "16:00:03",
       "volume": 2780031,
       "week52_high": 95.27,
-      "week52_low": 64.26
+      "week52_low": 64.4
     },
     {
       "ticker": "IFNNF",
@@ -967,7 +967,7 @@
       "time": "16:00:00",
       "volume": 4322751,
       "week52_high": 267.24,
-      "week52_low": 208.51
+      "week52_low": 208.63
     },
     {
       "ticker": "JCI",
@@ -1099,7 +1099,7 @@
       "time": "16:00:01",
       "volume": 13967989,
       "week52_high": 438.5,
-      "week52_low": 153.6
+      "week52_low": 162.0
     },
     {
       "ticker": "LUMN",
@@ -1243,7 +1243,7 @@
       "time": "16:00:01",
       "volume": 1423199,
       "week52_high": 447.62,
-      "week52_low": 146.9
+      "week52_low": 153.55
     },
     {
       "ticker": "MRK",
@@ -1255,7 +1255,7 @@
       "time": "16:02:34",
       "volume": 14714767,
       "week52_high": 156.92,
-      "week52_low": 98.06
+      "week52_low": 98.86
     },
     {
       "ticker": "MRVL",
@@ -1291,7 +1291,7 @@
       "time": "16:00:01",
       "volume": 1325051,
       "week52_high": 418.9,
-      "week52_low": 162.94
+      "week52_low": 163.89
     },
     {
       "ticker": "MU",
@@ -1303,7 +1303,7 @@
       "time": "16:00:01",
       "volume": 42403404,
       "week52_high": 1255.0,
-      "week52_low": 221.69
+      "week52_low": 245.0
     },
     {
       "ticker": "NEE",
@@ -1435,7 +1435,7 @@
       "time": "16:00:02",
       "volume": 7961765,
       "week52_high": 67.45,
-      "week52_low": 39.26
+      "week52_low": 39.45
     },
     {
       "ticker": "PEP",
@@ -1735,7 +1735,7 @@
       "time": "16:00:00",
       "volume": 10921618,
       "week52_high": 671.83,
-      "week52_low": 338.06
+      "week52_low": 345.83
     },
     {
       "ticker": "SNY",
@@ -1771,7 +1771,7 @@
       "time": "16:00:02",
       "volume": 916518,
       "week52_high": 60.67,
-      "week52_low": 42.52
+      "week52_low": 42.69
     },
     {
       "ticker": "SPCX",
@@ -1987,7 +1987,7 @@
       "time": "16:00:02",
       "volume": 13417988,
       "week52_high": 487.47,
-      "week52_low": 275.08
+      "week52_low": 281.75
     },
     {
       "ticker": "TT",
@@ -2119,7 +2119,7 @@
       "time": "16:00:02",
       "volume": 2734623,
       "week52_high": 461.52,
-      "week52_low": 159.9
+      "week52_low": 160.72
     },
     {
       "ticker": "VO",
@@ -2179,7 +2179,7 @@
       "time": "16:00:00",
       "volume": 7927377,
       "week52_high": 799.87,
-      "week52_low": 165.47
+      "week52_low": 171.26
     },
     {
       "ticker": "WFC",
@@ -2251,7 +2251,7 @@
       "time": "16:01:44",
       "volume": 20281491,
       "week52_high": 188.5,
-      "week52_low": 115.17
+      "week52_low": 115.63
     }
   ]
 }
