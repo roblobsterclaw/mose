@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:53:48.357378+00:00",
+  "generated_at": "2026-12-21T20:42:28.789011+00:00",
   "source": "SEC EDGAR submissions and Archives information tables",
   "quarters_requested": 8,
   "investor_count": 141,
@@ -175269,71 +175269,6 @@
           "form": "13F-HR",
           "company": "Punch Card Management L.P.",
           "cik": "1631664",
-          "filing_date": "2026-02-17",
-          "file_name": "edgar/data/1631664/0001398344-26-003291.txt",
-          "accession": "0001398344-26-003291",
-          "period_end": "2025-12-31",
-          "quarter": "2025-Q4",
-          "submission_url": "https://www.sec.gov/Archives/edgar/data/1631664/0001398344-26-003291.txt",
-          "holdings": [
-            {
-              "ticker": "BRK-B",
-              "identifier": "BRK-B",
-              "cusip": "084670108",
-              "company": "BERKSHIRE HATHAWAY INC DEL",
-              "market_value": 109446000000.0,
-              "shares": 145.0,
-              "rank": 1,
-              "pct_portfolio": 36.3751
-            },
-            {
-              "ticker": "IWB",
-              "identifier": "IWB",
-              "cusip": "46436E718",
-              "company": "ISHARES TR",
-              "market_value": 56815080000.0,
-              "shares": 566000.0,
-              "rank": 2,
-              "pct_portfolio": 18.8829
-            },
-            {
-              "ticker": "CROX",
-              "identifier": "CROX",
-              "cusip": "227046109",
-              "company": "CROCS INC",
-              "market_value": 50847626000.0,
-              "shares": 594570.0,
-              "rank": 3,
-              "pct_portfolio": 16.8995
-            },
-            {
-              "ticker": "PDD",
-              "identifier": "PDD",
-              "cusip": "722304102",
-              "company": "PDD HOLDINGS INC",
-              "market_value": 47057304000.0,
-              "shares": 415004.0,
-              "rank": 4,
-              "pct_portfolio": 15.6398
-            },
-            {
-              "ticker": "PYPL",
-              "identifier": "PYPL",
-              "cusip": "70450Y103",
-              "company": "PAYPAL HLDGS INC",
-              "market_value": 36715591000.0,
-              "shares": 628907.0,
-              "rank": 5,
-              "pct_portfolio": 12.2027
-            }
-          ],
-          "total_value": 300881601000.0,
-          "num_holdings": 5
-        },
-        {
-          "form": "13F-HR",
-          "company": "Punch Card Management L.P.",
-          "cik": "1631664",
           "filing_date": "2025-11-14",
           "file_name": "edgar/data/1631664/0001398344-25-020995.txt",
           "accession": "0001398344-25-020995",
@@ -175589,9 +175524,66 @@
           ],
           "total_value": 315103432000.0,
           "num_holdings": 4
+        },
+        {
+          "form": "13F-HR",
+          "company": "Punch Card Management L.P.",
+          "cik": "1631664",
+          "filing_date": "2024-11-14",
+          "file_name": "edgar/data/1631664/0001398344-24-020870.txt",
+          "accession": "0001398344-24-020870",
+          "period_end": "2024-09-30",
+          "quarter": "2024-Q3",
+          "submission_url": "https://www.sec.gov/Archives/edgar/data/1631664/0001398344-24-020870.txt",
+          "holdings": [
+            {
+              "ticker": "BRK-B",
+              "identifier": "BRK-B",
+              "cusip": "084670108",
+              "company": "BERKSHIRE HATHAWAY INC DEL",
+              "market_value": 241221820000.0,
+              "shares": 349.0,
+              "rank": 1,
+              "pct_portfolio": 72.1001
+            },
+            {
+              "ticker": "IWB",
+              "identifier": "IWB",
+              "cusip": "46436E718",
+              "company": "ISHARES TR",
+              "market_value": 58528392000.0,
+              "shares": 581100.0,
+              "rank": 2,
+              "pct_portfolio": 17.4939
+            },
+            {
+              "ticker": "WGO",
+              "identifier": "WGO",
+              "cusip": "974637100",
+              "company": "WINNEBAGO INDS INC",
+              "market_value": 23911103000.0,
+              "shares": 411480.0,
+              "rank": 3,
+              "pct_portfolio": 7.1469
+            },
+            {
+              "ticker": "SWBI",
+              "identifier": "SWBI",
+              "cusip": "831754106",
+              "company": "SMITH & WESSON BRANDS INC",
+              "market_value": 10903693000.0,
+              "shares": 840038.0,
+              "rank": 4,
+              "pct_portfolio": 3.2591
+            }
+          ],
+          "total_value": 334565008000.0,
+          "num_holdings": 4
         }
       ],
-      "filing_errors": []
+      "filing_errors": [
+        "0001398344-26-003291: could not fetch https://www.sec.gov/Archives/edgar/data/1631664/0001398344-26-003291.txt after 4 attempts: HTTP Error 502: Bad Gateway"
+      ]
     },
     {
       "name": "Mohnish Pabrai",
@@ -536603,9 +536595,7 @@
           "num_holdings": 94
         }
       ],
-      "filing_errors": [
-        "0001044797-24-000006: could not fetch https://www.sec.gov/Archives/edgar/data/1044797/0001044797-24-000006.txt after 4 attempts: HTTP Error 504: Gateway Time-out"
-      ]
+      "filing_errors": []
     },
     {
       "name": "Guy Spier",
