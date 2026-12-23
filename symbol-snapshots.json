@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T00:53:12.307667+00:00",
+  "generated_at": "2026-12-23T06:46:09.452110+00:00",
   "source": "mose-live-quote-snapshot",
   "symbols": {
     "AAPL": {
@@ -1124,7 +1124,7 @@
         "change_pct": -1.6344528656525408,
         "date": "2026-12-22",
         "time": "16:00:00",
-        "volume": 85053,
+        "volume": 85653,
         "week52_high": 3565.0,
         "week52_low": 2196.0
       },
@@ -5075,7 +5075,7 @@
         "prev_close": 677.88,
         "change_pct": -0.4233787691036769,
         "date": "2026-12-22",
-        "time": "18:49:54",
+        "time": "20:04:54",
         "volume": null,
         "week52_high": 721.63,
         "week52_low": 585.37
@@ -5515,13 +5515,13 @@
       "type": "Index",
       "quote": {
         "ticker": "^GSPC",
-        "price": 7349.16,
-        "change_pct": 0.6550861281437755,
+        "price": 7318.07,
+        "change_pct": 0.2292732967829119,
         "source": "yahoo"
       },
       "metrics": {},
       "profile": {
-        "vsExit": 11.487734947435493
+        "vsExit": 11.016095511157635
       },
       "source": "yahoo"
     },
@@ -5531,13 +5531,13 @@
       "type": "Index",
       "quote": {
         "ticker": "^DJI",
-        "price": 49799.8,
-        "change_pct": 0.4542648856470943,
+        "price": 49781.23,
+        "change_pct": 0.41680618703934,
         "source": "yahoo"
       },
       "metrics": {},
       "profile": {
-        "vsExit": 7.258985614530776
+        "vsExit": 7.218989482761937
       },
       "source": "yahoo"
     },
