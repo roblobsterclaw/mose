@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T07:22:55.744020+00:00",
+  "generated_at": "2026-12-25T15:21:16.894816+00:00",
   "source": "yahoo",
-  "market_status": "closed",
+  "market_status": "open",
   "indices": [
     {
       "name": "S&P 500",
@@ -30,8 +30,8 @@
     {
       "name": "Russell 2000",
       "ticker": "^RUT",
-      "price": 2701.397,
-      "change_pct": 0.4692462752623768,
+      "price": 2701.3967,
+      "change_pct": 0.4692425910072661,
       "vs_exit": null,
       "source": "yahoo"
     },
@@ -39,7 +39,7 @@
       "name": "VIX",
       "ticker": "^VIX",
       "price": 14.82,
-      "change_pct": -5.484693877551017,
+      "change_pct": 0,
       "vs_exit": null,
       "source": "yahoo"
     }
@@ -618,7 +618,7 @@
       "date": "2026-12-24",
       "time": "13:02:28",
       "volume": 3525869,
-      "week52_high": 136.635,
+      "week52_high": 136.64,
       "week52_low": 92.19
     },
     {
@@ -2082,7 +2082,7 @@
       "date": "2026-12-24",
       "time": "13:00:02",
       "volume": 1999941,
-      "week52_high": 447.45,
+      "week52_high": 447.54,
       "week52_low": 293.89
     },
     {
