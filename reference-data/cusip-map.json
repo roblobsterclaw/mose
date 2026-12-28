@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-21T20:42:32.536344+00:00",
+ "generated_at": "2026-12-28T21:52:03.862585+00:00",
  "source": "offline bootstrap (scripts/build_cusip_map.py) \u2014 replace/extend with OpenFIGI pass",
  "resolved": 2443,
  "total": 3273,
@@ -533,7 +533,7 @@
   "34964C106": {
    "ticker": "FBIN",
    "name": "FORTUNE BRANDS INNOVATIONS I",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "707569109": {
    "ticker": "PENN",
@@ -568,7 +568,7 @@
   "M8769Q102": {
    "ticker": "TEVA",
    "name": "TEVA PHARMACEUTICAL INDS LTD",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "05603J108": {
    "ticker": "BKV",
@@ -613,7 +613,7 @@
   "001026103": {
    "ticker": "ADIG",
    "name": "ADI GLOBAL DISTR INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "552953101": {
    "ticker": "MGM",
@@ -673,7 +673,7 @@
   "881624209": {
    "ticker": "TEVA",
    "name": "TEVA PHARMACEUTICAL INDS LTD",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "934423104": {
    "ticker": "WBD",
@@ -818,7 +818,7 @@
   "60744M106": {
    "ticker": "MBGL",
    "name": "MOBILITY GLOBAL INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "594918104": {
    "ticker": "MSFT",
@@ -1423,7 +1423,7 @@
   "37954A303": {
    "ticker": "XRN",
    "name": "CHIRON REAL ESTATE INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "30231G102": {
    "ticker": "XOM",
@@ -2893,7 +2893,7 @@
   "30609A109": {
    "ticker": "OKE",
    "name": "ONEOK INC NEW",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "G8994E103": {
    "ticker": "TT",
@@ -3473,7 +3473,7 @@
   "N52A8C105": {
    "ticker": "INIO",
    "name": "INNIO NV",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "G0250X149": {
    "ticker": "AMCCF",
@@ -3973,7 +3973,7 @@
   "31556C106": {
    "ticker": "FRVO",
    "name": "FERVO ENERGY CO",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "46429B267": {
    "ticker": "IWB",
@@ -3993,7 +3993,7 @@
   "16935C109": {
    "ticker": "CHYM",
    "name": "CHIME FINL INC",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "N6596X109": {
    "ticker": "NXPI",
@@ -4093,7 +4093,7 @@
   "K08588103": {
    "ticker": "ASND",
    "name": "ASCENDIS PHARMA A/S",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "92343V104": {
    "ticker": "VZ",
@@ -4278,7 +4278,7 @@
   "34631F102": {
    "ticker": "FPS",
    "name": "FORGENT POWER SOLUTIONS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "46429B663": {
    "ticker": "IWB",
@@ -4308,7 +4308,7 @@
   "471024109": {
    "ticker": "JAN",
    "name": "JANUS LIVING INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "781154109": {
    "ticker": "RBRK",
@@ -4393,7 +4393,7 @@
   "03823U102": {
    "ticker": "AAOI",
    "name": "APPLIED OPTOELECTRONICS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "21874C102": {
    "ticker": "CNM",
@@ -4468,7 +4468,7 @@
   "88080T104": {
    "ticker": "WULF",
    "name": "TERAWULF INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "G3223R108": {
    "ticker": "EG",
@@ -4478,7 +4478,7 @@
   "74768A104": {
    "ticker": "QNT",
    "name": "QUANTINUUM INC",
-   "method": "alias"
+   "method": "cusip-seed"
   },
   "756109104": {
    "ticker": "O",
@@ -4948,7 +4948,7 @@
   "378973507": {
    "ticker": "GSAT",
    "name": "GLOBALSTAR INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "464287648": {
    "ticker": "IWB",
@@ -5083,7 +5083,7 @@
   "020398707": {
    "ticker": "ALM",
    "name": "ALMONTY INDS INC",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "714266103": {
    "ticker": "PPTA",
@@ -5198,7 +5198,7 @@
   "Q4982L109": {
    "ticker": "IREN",
    "name": "IREN LIMITED",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "69888T207": {
    "ticker": "PARR",
@@ -5298,7 +5298,7 @@
   "667746101": {
    "ticker": "NWPX",
    "name": "NWPX INFRASTRUCTURE INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "918204108": {
    "ticker": "VFC",
@@ -5433,7 +5433,7 @@
   "316841105": {
    "ticker": "FIG",
    "name": "FIGMA INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "775133101": {
    "ticker": "ROG",
@@ -5453,7 +5453,7 @@
   "25400W102": {
    "ticker": "APPS",
    "name": "DIGITAL TURBINE INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "874054109": {
    "ticker": "TTWO",
@@ -5583,7 +5583,7 @@
   "29476L107": {
    "ticker": "VMRK",
    "name": "VIVMARK RESIDENTIAL",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "830879102": {
    "ticker": "SKYW",
@@ -5738,7 +5738,7 @@
   "98386P102": {
    "ticker": "XE",
    "name": "X-ENERGY INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "922908595": {
    "ticker": "VOO",
@@ -5808,7 +5808,7 @@
   "78475V103": {
    "ticker": "MWH",
    "name": "SOLV ENERGY INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "G9460G101": {
    "ticker": "VAL",
@@ -5888,7 +5888,7 @@
   "59356Q108": {
    "ticker": "MIAX",
    "name": "MIAMI INTL HLDGS INC",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "69007J304": {
    "ticker": "OUT",
@@ -5908,7 +5908,7 @@
   "501575104": {
    "ticker": "KYMR",
    "name": "KYMERA THERAPEUTICS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "830830105": {
    "ticker": "SKY",
@@ -5978,7 +5978,7 @@
   "75776W103": {
    "ticker": "RDW",
    "name": "REDWIRE CORPORATION",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "464288620": {
    "ticker": "IWB",
@@ -6178,7 +6178,7 @@
   "64049M209": {
    "ticker": "NEO",
    "name": "NEOGENOMICS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "000361105": {
    "ticker": "AIR",
@@ -6188,7 +6188,7 @@
   "Y10230103": {
    "ticker": "BWLP",
    "name": "BW LPG LTD",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "603158106": {
    "ticker": "MTX",
@@ -6268,7 +6268,7 @@
   "83671M105": {
    "ticker": "SOBO",
    "name": "SOUTH BOW CORP",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "929236107": {
    "ticker": "WDFC",
@@ -6283,7 +6283,7 @@
   "29382R107": {
    "ticker": "EVC",
    "name": "ENTRAVISION COMMUNICATIONS C",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "163072101": {
    "ticker": "CAKE",
@@ -6313,7 +6313,7 @@
   "383082104": {
    "ticker": "GRC",
    "name": "GORMAN RUPP CO",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "09290C665": {
    "ticker": "BLK",
@@ -6458,7 +6458,7 @@
   "74587B101": {
    "ticker": "PLSE",
    "name": "PULSE BIOSCIENCES INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "7591EP100": {
    "ticker": "RF",
@@ -6543,7 +6543,7 @@
   "624580106": {
    "ticker": "MOV",
    "name": "MOVADO GROUP INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "98422E103": {
    "ticker": "XERS",
@@ -6643,7 +6643,7 @@
   "59064R109": {
    "ticker": "MLAB",
    "name": "MESA LABS INC",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "27579R104": {
    "ticker": "EWBC",
@@ -6743,7 +6743,7 @@
   "10806X102": {
    "ticker": "BBIO",
    "name": "BRIDGEBIO PHARMA INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "29269R105": {
    "ticker": "EFXT",
@@ -6763,7 +6763,7 @@
   "126501105": {
    "ticker": "CTS",
    "name": "CTS CORP",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "501147102": {
    "ticker": "KRYS",
@@ -6893,7 +6893,7 @@
   "566330106": {
    "ticker": "MCS",
    "name": "MARCUS CORP DEL",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "377322102": {
    "ticker": "GKOS",
@@ -6923,7 +6923,7 @@
   "488445206": {
    "ticker": "ZVRA",
    "name": "ZEVRA THERAPEUTICS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "807066105": {
    "ticker": "SCHL",
@@ -6938,7 +6938,7 @@
   "893529107": {
    "ticker": "TRNS",
    "name": "TRANSCAT INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "464287374": {
    "ticker": "IWB",
@@ -7038,12 +7038,12 @@
   "55318A108": {
    "ticker": "MNTN",
    "name": "MNTN INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "G59665102": {
    "ticker": "MGTX",
    "name": "MEIRAGTX HLDGS PLC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "466032109": {
    "ticker": "JJSF",
@@ -7093,7 +7093,7 @@
   "71742Q106": {
    "ticker": "PAHC",
    "name": "PHIBRO ANIMAL HEALTH CORP",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "09739D100": {
    "ticker": "BCC",
@@ -7133,7 +7133,7 @@
   "500600101": {
    "ticker": "KOPN",
    "name": "KOPIN CORP",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "488401100": {
    "ticker": "KMPB",
@@ -7158,7 +7158,7 @@
   "01862Q107": {
    "ticker": "ALH",
    "name": "ALLIANCE LAUNDRY HLDGS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "29357K103": {
    "ticker": "ENVA",
@@ -7193,7 +7193,7 @@
   "761624105": {
    "ticker": "REX",
    "name": "REX AMERICAN RES CORP",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "554382101": {
    "ticker": "MAC",
@@ -7243,7 +7243,7 @@
   "00288U106": {
    "ticker": "ABCL",
    "name": "ABCELLERA BIOLOGICS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "464287275": {
    "ticker": "IWB",
@@ -7278,7 +7278,7 @@
   "92337C203": {
    "ticker": "VSTM",
    "name": "VERASTEM INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "88025T102": {
    "ticker": "TENB",
@@ -7298,7 +7298,7 @@
   "98401F105": {
    "ticker": "XNCR",
    "name": "XENCOR INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "302491303": {
    "ticker": "FMC",
@@ -7343,7 +7343,7 @@
   "46266A109": {
    "ticker": "IRMD",
    "name": "IRADIMED CORP",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "229899109": {
    "ticker": "CFR",
@@ -7383,7 +7383,7 @@
   "639057207": {
    "ticker": "NWG",
    "name": "NATWEST GROUP PLC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "45257U108": {
    "ticker": "IMNM",
@@ -7413,7 +7413,7 @@
   "404280406": {
    "ticker": "HBCYF",
    "name": "HSBC HLDGS PLC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "898202106": {
    "ticker": "TRUP",
@@ -7443,7 +7443,7 @@
   "68235P108": {
    "ticker": "OGS",
    "name": "ONE GAS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "03168L105": {
    "ticker": "AMRX",
@@ -7473,7 +7473,7 @@
   "00835T107": {
    "ticker": "AVEX",
    "name": "AEVEX CORP",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "18453H106": {
    "ticker": "CCO",
@@ -7533,7 +7533,7 @@
   "00436Q106": {
    "ticker": "ACEL",
    "name": "ACCEL ENTERTAINMENT INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "36352H100": {
    "ticker": "GAU",
@@ -7568,12 +7568,12 @@
   "65250K105": {
    "ticker": "NMAX",
    "name": "NEWSMAX INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "22717L101": {
    "ticker": "CRON",
    "name": "CRONOS GROUP INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "G1466R173": {
    "ticker": "BORR",
@@ -7593,7 +7593,7 @@
   "68236X100": {
    "ticker": "DFPH",
    "name": "STARLING ONCOLOGY INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "549498202": {
    "ticker": "LCID",
@@ -7603,12 +7603,12 @@
   "021513106": {
    "ticker": "ALTO",
    "name": "ALTO INGREDIENTS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "75508B104": {
    "ticker": "RYAM",
    "name": "RAYONIER ADVANCED MATLS INC",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "438333106": {
    "ticker": "HNST",
@@ -7658,7 +7658,7 @@
   "30050B101": {
    "ticker": "EVH",
    "name": "EVOLENT HEALTH INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "62914V106": {
    "ticker": "NIO",
@@ -7683,7 +7683,7 @@
   "91688R108": {
    "ticker": "URG",
    "name": "UR-ENERGY INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "76680V108": {
    "ticker": "REI",
@@ -7693,7 +7693,7 @@
   "682680103": {
    "ticker": "OKE",
    "name": "ONEOK INC NEW",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "827048109": {
    "ticker": "SLGN",
@@ -9368,7 +9368,7 @@
   "644393100": {
    "ticker": "NFE",
    "name": "NEW FORTRESS ENERGY INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "698813102": {
    "ticker": "PZZA",
@@ -9668,7 +9668,7 @@
   "15675D103": {
    "ticker": "CBRS",
    "name": "CEREBRAS SYSTEMS INC",
-   "method": "alias"
+   "method": "cusip-seed"
   },
   "Y4600W108": {
    "ticker": "KARO",
@@ -9678,7 +9678,7 @@
   "78392B206": {
    "ticker": "HXSCL",
    "name": "SK HYNIX INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "464288810": {
    "ticker": "IWB",
@@ -10233,12 +10233,12 @@
   "981064108": {
    "ticker": "WF",
    "name": "WOORI FINANCIAL - ADR",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "G6564A105": {
    "ticker": "NOMD",
    "name": "NOMAD FOODS",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "07556Q881": {
    "ticker": "BZH",
@@ -10433,7 +10433,7 @@
   "59739R104": {
    "ticker": "MFP",
    "name": "MIDERA FOOD PROCESSING INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "25609L105": {
    "ticker": "DCBO",
@@ -10673,7 +10673,7 @@
   "147448104": {
    "ticker": "CWST",
    "name": "CASELLA WASTE SYS INC",
-   "method": "name-expand"
+   "method": "cusip-seed"
   },
   "01644J108": {
    "ticker": "ALKT",
@@ -10788,7 +10788,7 @@
   "G9470A102": {
    "ticker": "VTEX",
    "name": "VTEX",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "500631106": {
    "ticker": "KEP",
@@ -10818,12 +10818,12 @@
   "M7516K103": {
    "ticker": "NVMI",
    "name": "Nova Ltd.",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "89834G547": {
    "ticker": "JQTY",
    "name": "Jensen U.S. Quality Index ETF",
-   "method": "fund"
+   "method": "cusip-seed"
   },
   "89788C104": {
    "ticker": "TRLV",
@@ -10878,7 +10878,7 @@
   "644393308": {
    "ticker": "NFE",
    "name": "NEW FORTRESS ENERGY INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "65441V200": {
    "ticker": "NINE",
@@ -11438,7 +11438,7 @@
   "64049MAB6": {
    "ticker": "NEO",
    "name": "NEOGENOMICS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "01609WBG6": {
    "ticker": "BABA",
@@ -11718,7 +11718,7 @@
   "10806XAD4": {
    "ticker": "BBIO",
    "name": "BRIDGEBIO PHARMA INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "682189AS4": {
    "ticker": "ON",
@@ -11783,7 +11783,7 @@
   "04351PAD3": {
    "ticker": "ASND",
    "name": "ASCENDIS PHARMA A/S",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "76680RAH0": {
    "ticker": "RNG",
@@ -11863,7 +11863,7 @@
   "10806XAB8": {
    "ticker": "BBIO",
    "name": "BRIDGEBIO PHARMA INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "94419LAP6": {
    "ticker": "W",
@@ -11878,7 +11878,7 @@
   "30050BAH4": {
    "ticker": "EVH",
    "name": "EVOLENT HEALTH INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "679295AD7": {
    "ticker": "OKTA",
@@ -12063,7 +12063,7 @@
   "64049MAA8": {
    "ticker": "NEO",
    "name": "NEOGENOMICS INC",
-   "method": "name-exact"
+   "method": "cusip-seed"
   },
   "018802AC2": {
    "ticker": "LNT",
